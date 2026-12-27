@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#132220">
+<title>الموسوعة التفاعلية — حصن المسلم والأصول الثلاثة وأحكام التجويد</title>
+<link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%88%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%D8%A9%22%2C%22short_name%22%3A%22%D8%AD%D8%B5%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D9%84%D9%85%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22ar%22%2C%22background_color%22%3A%22%230c1514%22%2C%22theme_color%22%3A%22%23132220%22%7D">
+<style>
+  :root{
+    --bg:#0c1514; --surface:#132220; --surface2:#1b302d;
+    --text:#f4f7f5; --muted:#9fb3ae; --accent:#c8a45d; --accent2:#2da68a;
+    --border:rgba(200,164,93,.22);
+    --fatha:#f59e0b; --damma:#38bdf8; --kasra:#34d399; --sukun:#cbd5e1; --shadda:#f472b6;
+    --sticky-h1:0px; --sticky-h2:0px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:"Amiri","Traditional Arabic",Tahoma,Arial,sans-serif;
+    background:radial-gradient(circle at top,#18302c,var(--bg) 70%);
+    color:var(--text); min-height:100vh; padding:18px 18px 86px;
+  }
+  .app{max-width:1100px; margin:0 auto;}
+  .hidden{display:none !important;}
+
+  .header{
+    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+    border:1px solid var(--border); border-radius:20px;
+    padding:14px 20px; margin-bottom:14px; box-shadow:0 14px 36px rgba(0,0,0,.35);
+    position:sticky; top:0; z-index:40; background:rgba(19,34,32,.97); backdrop-filter:blur(8px);
+  }
+  .header h1{margin:0; font-size:23px; color:var(--accent);}
+  .header small{color:var(--muted); font-family:Tahoma,sans-serif; font-size:12px; display:block;}
+  .header-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-family:Tahoma,sans-serif; font-size:12px;}
+  .role-pill{background:rgba(200,164,93,.15); color:var(--accent); border:1px solid var(--border); padding:5px 11px; border-radius:999px; font-weight:bold;}
+
+  .section-tabs{
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;
+    margin-bottom:12px; font-family:Tahoma,sans-serif;
+  }
+  @media(max-width:640px){ .section-tabs{grid-template-columns:1fr;} }
+  .section-tab-btn{
+    min-height:44px; border-radius:14px; font-weight:bold; font-size:13.5px;
+    background:var(--surface); border:1px solid var(--border);
+  }
+  .section-tab-btn.active{
+    background:linear-gradient(135deg,var(--accent2),#176b58);
+    color:#fff; border-color:transparent; box-shadow:0 8px 20px rgba(45,166,138,.28);
+  }
+
+  .search-bar{
+    display:flex; gap:8px; align-items:center;
+    border:1px solid var(--border); border-radius:16px;
+    padding:10px 14px; margin-bottom:14px; font-family:Tahoma,sans-serif; font-size:13px;
+    position:sticky; top:var(--sticky-h1); z-index:35; background:rgba(19,34,32,.97); backdrop-filter:blur(8px);
+  }
+  .search-bar input{flex:1; min-width:180px;}
+
+  .controls-bar{
+    display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+    background:var(--surface); border:1px solid var(--border); border-radius:16px;
+    padding:12px 16px; margin-bottom:16px; font-family:Tahoma,sans-serif; font-size:13px;
+  }
+  .app > .controls-bar{
+    position:sticky; top:var(--sticky-h2); z-index:30;
+    background:rgba(19,34,32,.97); backdrop-filter:blur(8px);
+    box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  .controls-bar label{display:flex; align-items:center; gap:8px; flex:1 1 260px; min-width:240px;}
+  select,input[type="text"],input[type="password"],input[type="number"],textarea{
+    font-family:Tahoma,sans-serif; border-radius:12px; border:1px solid var(--border);
+    background:var(--surface2); color:var(--text); padding:9px 13px; font-size:13px;
+  }
+  select{cursor:pointer;}
+  .controls-bar select{width:100%; max-width:440px;}
+  input,textarea{cursor:text;}
+
+  button{
+    font-family:Tahoma,sans-serif; border-radius:12px; border:1px solid var(--border);
+    background:var(--surface2); color:var(--text);
+    min-height:38px; padding:8px 14px; font-size:13px; line-height:1.2;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    cursor:pointer; white-space:nowrap;
+  }
+  button.primary{background:linear-gradient(135deg,var(--accent2),#176b58); color:#fff; border:none; font-weight:bold;}
+  button.gold{background:linear-gradient(135deg,var(--accent),#9b7733); color:#0c1514; border:none; font-weight:bold;}
+  button.danger{background:#5c1d24; color:#ffd6da; border:none;}
+  button.mini{min-height:32px; padding:6px 11px; font-size:12px; border-radius:10px;}
+  button.mini.fav-active{background:rgba(200,164,93,.22); border-color:var(--accent); color:var(--accent); font-weight:bold;}
+  button.toggle-pill{min-height:38px; padding:8px 14px; font-size:12.5px; border-radius:12px;}
+  button.toggle-pill.active{background:rgba(45,166,138,.25); border-color:var(--accent2); color:#e6fff8;}
+
+  .legend{display:flex; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-right:auto;}
+  .legend span i{font-style:normal; font-weight:bold; padding:0 3px;}
+
+  .card{
+    background:linear-gradient(180deg,rgba(23,41,38,.96),rgba(14,26,24,.98));
+    border:1px solid var(--border); border-radius:24px; padding:24px;
+    box-shadow:0 20px 50px rgba(0,0,0,.4); margin-bottom:16px;
+  }
+  .meta-row{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; font-family:Tahoma,sans-serif; font-size:12px; color:var(--muted);}
+  .chapter-badge{background:rgba(200,164,93,.14); color:var(--accent); border:1px solid var(--border); padding:4px 12px; border-radius:999px; font-weight:bold;}
+
+  .dhikr-row{display:grid; grid-template-columns:210px minmax(0,1fr); gap:18px; align-items:center; margin-bottom:16px;}
+  @media(max-width:700px){ .dhikr-row{grid-template-columns:1fr;} }
+  .tasbeeh-side{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    background:rgba(9,17,16,.65); border:1px solid var(--border); border-radius:20px; padding:14px 10px;
+  }
+  .tasbeeh-btn{
+    width:112px; height:112px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#34d399,#135e4d 72%);
+    border:3px solid var(--accent); color:#fff; font-size:24px; font-weight:bold;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow:0 10px 24px rgba(45,166,138,.32); transition:transform .1s; padding:0;
+  }
+  .tasbeeh-btn:active{transform:scale(.94);}
+  .tasbeeh-btn small{font-size:11px; opacity:.92; font-family:Tahoma,sans-serif;}
+  .mini-actions{display:flex; gap:5px; justify-content:center; flex-wrap:wrap;}
+  .progress-wrap{width:100%; height:7px; background:#09101d; border-radius:999px; overflow:hidden;}
+  .progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--accent2),var(--accent)); transition:width .25s;}
+
+  .dhikr-text{
+    font-size:28px; line-height:2.05; text-align:center; padding:18px 16px;
+    background:rgba(9,17,16,.55); border-radius:18px; border:1px solid rgba(255,255,255,.06);
+    word-break:break-word; white-space:pre-line;
+  }
+  .t-fatha{color:var(--fatha);} .t-damma{color:var(--damma);} .t-kasra{color:var(--kasra);} .t-sukun{color:var(--sukun);} .t-shadda{color:var(--shadda);}
+  .inline-icon{display:inline-flex; align-items:center; justify-content:center; padding:0 5px; font-size:1.05em; vertical-align:middle;}
+  .inline-link{
+    display:inline-flex; align-items:center; gap:5px; color:#7dd3fc; background:rgba(56,189,248,.12);
+    border:1px solid rgba(56,189,248,.35); padding:2px 10px; border-radius:999px; text-decoration:none;
+    font-family:Tahoma,sans-serif; font-size:14px; line-height:1.4; vertical-align:middle;
+  }
+  .daleel{background:rgba(27,48,45,.65); border-right:4px solid var(--accent); padding:12px 16px; border-radius:12px; font-family:Tahoma,sans-serif; font-size:13px; color:#d8e6e2; margin-bottom:12px; line-height:1.7; white-space:pre-line;}
+  .comment-box{background:rgba(15,29,27,.75); border-right:4px solid var(--accent2); padding:11px 16px; border-radius:12px; font-family:Tahoma,sans-serif; font-size:13px; color:#cbe8e1; margin-bottom:18px; line-height:1.7; white-space:pre-line;}
+  .nav-row{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-family:Tahoma,sans-serif;}
+
+  .page-footer{
+    position:fixed; left:0; right:0; bottom:0; z-index:45;
+    background:rgba(19,34,32,.97); backdrop-filter:blur(8px);
+    border-top:1px solid var(--border); padding:10px 18px;
+    font-family:Tahoma,sans-serif; font-size:12px; color:var(--muted);
+  }
+  .page-footer-inner{
+    max-width:1100px; margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+
+  .modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; align-items:center; justify-content:center; padding:16px; z-index:120; font-family:Tahoma,sans-serif;}
+  .modal-backdrop.open{display:flex;}
+  .modal{
+    width:min(920px,96vw); height:90vh; max-height:90vh;
+    display:flex; flex-direction:column; overflow:hidden;
+    background:var(--surface); border:1px solid var(--border); border-radius:20px;
+    padding:0; box-shadow:0 24px 60px rgba(0,0,0,.55);
+  }
+  .modal-head{
+    flex:0 0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px;
+    background:var(--surface); padding:14px 20px; border-bottom:1px solid var(--border);
+  }
+  .modal-head h3{margin:0; font-size:17px; color:var(--accent);}
+  .tabs{
+    flex:0 0 auto; display:flex; gap:6px; flex-wrap:wrap;
+    background:var(--surface); padding:8px 20px 10px; border-bottom:1px solid var(--border);
+  }
+  .tabs button.active{background:var(--accent2); color:#fff; border-color:transparent;}
+  .modal-body{flex:1 1 auto; min-height:0; overflow-y:auto; padding:16px 20px;}
+  .modal-footer{
+    flex:0 0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    background:var(--surface); padding:12px 20px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);
+  }
+  .pane{display:none;} .pane.active{display:block;}
+  .field{margin-bottom:11px;} .field label{display:block; font-size:12px; color:var(--muted); margin-bottom:5px;}
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px;}
+  .pw-wrap{position:relative; display:flex; align-items:center;} .pw-wrap input{width:100%; padding-left:44px;}
+  .pw-eye{position:absolute; left:6px; background:transparent; border:none; color:var(--muted); font-size:16px; min-height:28px; padding:2px 6px; cursor:pointer;}
+  .list-item{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; background:var(--surface2); border:1px solid var(--border); padding:10px 12px; border-radius:12px; margin-bottom:8px; font-size:12px;}
+  .edit-box{background:rgba(9,17,16,.65); border:1px solid var(--accent); border-radius:14px; padding:14px; margin-bottom:14px;}
+  .file-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--surface2); border:1px solid var(--border); border-radius:12px; min-height:38px; padding:8px 14px; font-size:13px; cursor:pointer; white-space:nowrap;}
+  audio{width:100%; margin-top:10px; display:none;}
+  .err{color:#fca5a5; font-size:12px; min-height:18px; margin-bottom:8px;}
+  .info-note{color:var(--accent); font-size:12px; margin-top:6px; min-height:18px;}
+
+  .rec-prompt-card{
+    background:rgba(9,17,16,.85); border:2px solid var(--accent); border-radius:16px;
+    padding:16px; margin-bottom:14px;
+  }
+  .rec-prompt-card.recording{
+    border-color:#ef4444; box-shadow:0 0 0 3px rgba(239,68,68,.22);
+  }
+  .rec-prompt-top{
+    display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    margin-bottom:10px; font-size:12px; color:var(--muted);
+  }
+  .rec-live-pill{
+    display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px;
+    background:rgba(239,68,68,.18); color:#fecaca; border:1px solid rgba(239,68,68,.5); font-weight:bold;
+  }
+  .rec-dot{width:8px; height:8px; border-radius:50%; background:#ef4444; animation:pulseDot .8s infinite alternate;}
+  @keyframes pulseDot{from{opacity:.35;}to{opacity:1;}}
+  .rec-prompt-text{
+    font-size:24px; line-height:1.95; text-align:center; padding:14px;
+    background:rgba(19,34,32,.75); border-radius:12px; border:1px solid rgba(255,255,255,.07);
+    max-height:260px; overflow-y:auto; white-space:pre-line;
+  }
+
+  #dhikrPane .edit-box{padding:16px; background:rgba(9,17,16,.78);}
+  #dhikrPane .edit-box #newText{height:120px; resize:none;}
+  #dhikrPane .edit-box #newComment{height:76px; resize:none;}
+  #dhikrPane .edit-box .action-strip{display:grid; grid-template-columns:repeat(auto-fit,minmax(66px,1fr)); gap:6px;}
+  #dhikrPane .edit-box .btn-tile{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:54px; padding:6px 4px; border-radius:11px;}
+  #dhikrPane .edit-box .btn-tile .btn-ico{font-size:15px;}
+  #dhikrPane .edit-box .btn-tile .btn-note{font-size:10px;}
+
+  .toast{position:fixed; bottom:66px; left:50%; transform:translateX(-50%); background:var(--surface2); border:1px solid var(--accent); color:#fff; padding:10px 18px; border-radius:999px; font-family:Tahoma,sans-serif; font-size:13px; z-index:200;}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header" id="mainHeader">
+    <div>
+      <h1>📿 الموسوعة التفاعلية</h1>
+      <small id="countSummary">حصن المسلم • الأصول الثلاثة • أحكام التجويد</small>
+    </div>
+    <div class="header-actions">
+      <span id="roleBadge" class="role-pill">زائر</span>
+      <span id="offlineBadge" class="role-pill">متصل</span>
+      <button id="autoAdvanceBtn" class="toggle-pill active">انتقال تلقائي: نعم</button>
+      <button id="openSettingsBtn" class="gold hidden">⚙️ الإعدادات والتعديل</button>
+      <button id="openLoginBtn" class="primary">دخول</button>
+      <button id="logoutBtn" class="mini danger hidden">خروج</button>
+    </div>
+  </div>
+
+  <div class="section-tabs" role="tablist" aria-label="الأقسام الرئيسية">
+    <button type="button" class="section-tab-btn active" data-section="hisn">📿 حصن المسلم</button>
+    <button type="button" class="section-tab-btn" data-section="uso">📘 الأصول الثلاثة</button>
+    <button type="button" class="section-tab-btn" data-section="taj">🎙️ أحكام التجويد</button>
+  </div>
+
+  <div class="search-bar" id="mainSearchBar">
+    <span>🔍</span>
+    <input id="topSearchInput" type="text" placeholder="ابحث في القسم الحالي (بدون تشكيل)...">
+    <button id="clearTopSearchBtn" class="mini">مسح</button>
+  </div>
+
+  <div class="controls-bar" id="mainControlsBar">
+    <label>التبويب:
+      <select id="chapterCombo" aria-label="التبويبات"></select>
+    </label>
+    <label>العنصر داخل التبويب:
+      <select id="dhikrSelect" aria-label="العناصر داخل التبويب"></select>
+    </label>
+    <div class="legend">
+      <span><i style="color:var(--fatha)">َ</i> فتحة</span>
+      <span><i style="color:var(--damma)">ُ</i> ضمة</span>
+      <span><i style="color:var(--kasra)">ِ</i> كسرة</span>
+      <span><i style="color:var(--sukun)">ْ</i> سكون</span>
+      <span><i style="color:var(--shadda)">ّ</i> شدة</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="meta-row">
+      <span id="chapterBadge" class="chapter-badge">التبويب</span>
+      <span id="indexLabel">1 / 1</span>
+    </div>
+
+    <div class="dhikr-row">
+      <div class="tasbeeh-side">
+        <button id="tasbeehBtn" class="tasbeeh-btn">
+          <span id="countNum">0</span>
+          <small id="targetLabel">من 1</small>
+        </button>
+        <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+        <div class="mini-actions">
+          <button id="resetBtn" class="mini">تصفير</button>
+          <button id="shareBtn" class="mini primary">مشاركة</button>
+          <button id="repeatToggleBtn" class="mini">تكرار: لا</button>
+          <button id="tasbeehPlayBtn" class="mini gold">▶ صوت</button>
+          <button id="favToggleBtn" class="mini" title="إضافة أو إزالة من المفضلة">☆ مفضلة</button>
+        </div>
+      </div>
+
+      <div id="dhikrText" class="dhikr-text"></div>
+    </div>
+
+    <div id="daleelBox" class="daleel"></div>
+    <div id="commentBox" class="comment-box hidden"></div>
+
+    <div id="readerAudioBox" class="controls-bar hidden">
+      <button id="readerPlayBtn" class="primary">▶ استماع لصوت البطاقة</button>
+      <span id="readerAudioStatus" style="font-size:12px;color:var(--muted);"></span>
+    </div>
+
+    <div class="nav-row">
+      <button id="prevBtn">⬅ السابق</button>
+      <button id="nextBtn" class="primary">التالي ➔</button>
+    </div>
+  </div>
+</div>
+
+<footer class="page-footer" id="mainPageFooter">
+  <div class="page-footer-inner">
+    <span id="footerSectionInfo">الموسوعة التفاعلية — وضع أوفلاين محلي</span>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="mini" id="footerPrevBtn">⬅ السابق</button>
+      <button type="button" class="mini primary" id="footerNextBtn">التالي ➔</button>
+    </div>
+  </div>
+</footer>
+
+<!-- تسجيل الدخول -->
+<div id="loginModal" class="modal-backdrop">
+  <div class="modal" style="max-width:420px; height:auto; max-height:88vh;">
+    <div class="modal-head">
+      <h3>🔐 تسجيل الدخول</h3>
+      <button id="closeLoginBtn" class="mini">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>اسم المستخدم</label>
+        <input id="loginUser" type="text" placeholder="admin أو editor" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <div class="pw-wrap">
+          <input id="loginPass" type="password" placeholder="••••" autocomplete="current-password">
+          <button type="button" id="toggleLoginPassBtn" class="pw-eye">👁️</button>
+        </div>
+      </div>
+      <div id="loginError" class="err"></div>
+      <button id="loginSubmitBtn" class="primary" style="width:100%;">دخول</button>
+    </div>
+    <div class="modal-footer">
+      <span>صلاحيات الدخول المحلية</span>
+      <button type="button" class="mini" onclick="document.getElementById('closeLoginBtn').click()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- الإعدادات -->
+<div id="settingsModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="settingsTitle">⚙️ الإعدادات وإدارة التعديلات</h3>
+      <button id="closeSettingsBtn" class="mini">✖</button>
+    </div>
+    <div class="tabs">
+      <button class="active" data-pane="tabsPane">📁 التبويبات</button>
+      <button data-pane="dhikrPane">📖 المحتوى</button>
+      <button data-pane="audioPane">🎙️ الأصوات</button>
+      <button id="usersTabBtn" data-pane="usersPane">👥 المستخدمون</button>
+    </div>
+
+    <div class="modal-body">
+      <div id="tabsPane" class="pane active">
+        <div class="edit-box">
+          <h4 id="chapterFormTitle" style="margin:0 0 10px;color:var(--accent);">➕ إضافة تبويب جديد</h4>
+          <div class="field">
+            <label>اسم التبويب *</label>
+            <input id="chapterNameInput" type="text" placeholder="اكتب اسم التبويب...">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="saveChapterBtn" class="primary">💾 حفظ التبويب</button>
+            <button id="cancelEditChapterBtn" class="mini hidden">إلغاء التعديل</button>
+          </div>
+        </div>
+        <div class="field"><input id="chapterSearchInput" type="text" placeholder="🔍 ابحث في تبويبات القسم الحالي..."></div>
+        <div id="chapterManageList"></div>
+      </div>
+
+      <div id="dhikrPane" class="pane">
+        <div class="edit-box">
+          <h4 id="dhikrFormTitle" style="margin:0 0 10px;color:var(--accent);">➕ إضافة بطاقة جديدة</h4>
+          <div class="grid2">
+            <select id="existingChapterSelect" aria-label="التبويب"></select>
+            <input id="newCount" type="number" min="1" value="1" placeholder="العدد" aria-label="العدد">
+          </div>
+          <div class="grid2" style="margin-top:6px;">
+            <textarea id="newText" placeholder="النص الأساسي *" aria-label="النص"></textarea>
+            <input id="newDaleel" type="text" placeholder="الدليل / المصدر" aria-label="الدليل">
+          </div>
+          <div class="grid2" style="margin-top:6px;">
+            <textarea id="newComment" placeholder="الشرح / فائدة" aria-label="الشرح"></textarea>
+            <div class="action-strip">
+              <button type="button" class="mini btn-tile" data-insert-target="newText" data-snippet="\n"><span class="btn-ico">↵</span><span class="btn-note">سطر</span></button>
+              <button type="button" class="mini btn-tile" data-insert-target="newText" data-snippet="[icon:✨]"><span class="btn-ico">✨</span><span class="btn-note">أيقونة</span></button>
+              <button type="button" class="mini btn-tile" data-insert-target="newComment" data-snippet="[link:المصدر|https://example.com]"><span class="btn-ico">🔗</span><span class="btn-note">رابط</span></button>
+              <button id="saveDhikrBtn" class="primary btn-tile"><span class="btn-ico">💾</span><span class="btn-note">حفظ</span></button>
+              <button id="exportJsonBtn" class="gold btn-tile"><span class="btn-ico">📤</span><span class="btn-note">تصدير</span></button>
+              <label class="file-btn btn-tile"><span class="btn-ico">📥</span><span class="btn-note">استيراد</span><input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;"></label>
+              <button id="cancelEditDhikrBtn" class="mini danger btn-tile hidden"><span class="btn-ico">✖</span><span class="btn-note">إلغاء</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="field"><input id="dhikrSearchInput" type="text" placeholder="🔍 ابحث في عناصر القسم الحالي..."></div>
+        <div id="dhikrManageList"></div>
+      </div>
+
+      <div id="audioPane" class="pane">
+        <div class="field">
+          <label>اختر البطاقة المقصودة لربط الصوت *</label>
+          <select id="audioTargetDhikrSelect"></select>
+          <div id="audioTargetBadge" class="info-note"></div>
+        </div>
+
+        <div id="liveRecBanner" class="rec-prompt-card">
+          <div class="rec-prompt-top">
+            <span id="recPromptMeta">الذكر المحدد للقراءة أثناء التسجيل</span>
+            <span id="recLiveIndicator" class="rec-live-pill hidden"><span class="rec-dot"></span>جارٍ التسجيل...</span>
+          </div>
+          <div id="recPromptText" class="rec-prompt-text">اختر بطاقة لعرض الذكر كاملاً هنا.</div>
+          <div id="recPromptDaleel" class="info-note"></div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button id="adminPlayBtn" class="primary">▶ تشغيل</button>
+          <label class="file-btn">📁 ملف صوتي <input id="audioFileInput" type="file" accept="audio/*" style="display:none;"></label>
+          <button id="recordBtn" class="gold">⏺ تسجيل</button>
+          <button id="clearAudioBtn" class="danger">حذف الصوت</button>
+        </div>
+        <audio id="audioPlayer" controls></audio>
+      </div>
+
+      <div id="usersPane" class="pane">
+        <div class="edit-box">
+          <h4 id="userFormTitle" style="margin:0 0 10px;color:var(--accent);">➕ إضافة مستخدم</h4>
+          <div class="grid2">
+            <div class="field"><label>اسم المستخدم</label><input id="uName" type="text"></div>
+            <div class="field"><label>كلمة المرور</label><input id="uPass" type="password"></div>
+            <div class="field"><label>الاسم المعروض</label><input id="uLabel" type="text"></div>
+            <div class="field">
+              <label>الصلاحية</label>
+              <select id="uRole">
+                <option value="editor">محرر</option>
+                <option value="admin">مدير</option>
+                <option value="user">مستخدم</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="addUserBtn" class="primary">💾 حفظ المستخدم</button>
+            <button id="cancelEditUserBtn" class="mini hidden">إلغاء التعديل</button>
+          </div>
+        </div>
+        <div id="usersList"></div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <span id="settingsFooterNote">التعديلات والأصوات تُحفظ محلياً (IndexedDB / localStorage)</span>
+      <button type="button" class="mini" onclick="document.getElementById('closeSettingsBtn').click()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const HISN_BUNDLE = {
+  "chapters": [
+    "1. الْمُقَدِّمَةُ","2. فَضْلُ الذِّكْرِ","3. أَذْكَارُ الِاسْتِيقَاظِ مِنَ النَّوْمِ","4. دُعَاءُ لُبْسِ الثَّوْبِ",
+    "5. دُعَاءُ دُخُولِ و الْخُرُوجِ الْخَلَاءِ","7. اذِّكْارُ الْوُضُوءِ","9. الذِّكْرُ عِنْدَ الدُخُولِ وَْ الْخُرُوجِ مِنَ الْمَنْزِلِ",
+    "11. دُعَاءُ الذَّهَابِ إِلَى الْمَسْجِدِ وَالْعَوْدَةِ مِنْهُ","14. أَذْكَارُ الْأَذَانِ","15. دُعَاءُ الِاسْتِفْتَاحِ",
+    "19. دُعَاءُ الرُّكُوعِو الرَّفْعِ مِنَ الرُّكُوعِ","21. دُعَاءُ السُّجُودِ","22. دُعَاءُ الْجِلْسَةِ بَيْنَ السَّجْدَتَيْنِ",
+    "23. دُعَاءُ سُجُودِ التِّلَاوَةِ","24. التَّشَهُّدُ - الصَّلَاةُ عَلَى النَّبِيِّ ﷺ - الدُّعَاءُ قَبْلَ السَّلَامِ",
+    "27. الْأَذْكَارُ بَعْدَ السَّلَامِ مِنَ الصَّلَاةِ","28. دُعَاءُ صَلَاةِ الِاسْتِخَارَةِ","29. أَذْكَارُ الصَّبَاحِ وَالْمَسَاءِ",
+    "30. أَذْكَارُ النَّوْمِ","34. دُعَاءُ قُنُوتِ الْوِتْرِ","36. دُعَاءُ الْهَمِّ وَالْحُزْنِ","37. دُعَاءُ الْكَرْبِ",
+    "38. دُعَاءُ لِقَاءِ الْعَدُوِّ وَذِي السُّلْطَانِ","42. دُعَاءُ مَنْ أَصَابَهُ وَسْوَسَةٌ فِي الْإِيمَانِ","43. دُعَاءُ قَضَاءِ الدَّيْنِ",
+    "44. دُعَاءُ الْوَسْوَسَةِ فِي الصَّلَاةِ وَالْقِرَاءَةِ","45. دُعَاءُ مَنِ اسْتَصْعَبَ عَلَيْهِ أَمْرٌ","46. مَا يَقُولُ وَيَفْعَلُ مَنْ أَذْنَبَ ذَنْبًا",
+    "47. دُعَاءُ طَرْدِ الشَّيْطَانِ وَوَسَاوِسِهِ","48. الدُّعَاءُ حِينَمَا يَقَعُ مَا لَا يَرْضَاهُ أَوْ غُلِبَ عَلَى أَمْرِهِ",
+    "49. تَهْنِئَةُ الْمَوْلُودِ لَهُ وَجَوَابُهُ","50. مَا يُعَوَّذُ بِهِ الْأَوْلَادُ","51. الدُّعَاءُ لِلْمَرِيضِ فِي عِيَادَتِهِ",
+    "54. تَلْقِينُ الْمُحْتَضَرِ","55. دُعَاءُ مَنْ أُصِيبَ بِمُصِيبَةٍ","56. أَذْكَارُ الصَّلَاةِ عَلَى الْمَيِّتِ وَآدَابُهُ",
+    "63. دُعَاءُ الرِّيحِ","64. دُعَاءُ الرَّعْدِ","65. مِنْ أَدْعِيَةِ الِاسْتِسْقَاءِ","66. الدُّعَاءُ إِذَا رَأَى او نُزُولِ الْمَطَرَ",
+    "69. دُعَاءُ رُؤْيَةِ الْهِلَالِ","71. أَدْعِيَةُ الطَّعَامِ وَشُكْرُ النِّعَمِ","78. الدُّعَاءُ عِنْدَ رُؤْيَةِ بَاكُورَةِ الثَّمَرِ",
+    "79. دُعَاءُ الْعُطَاسِ","81. الدُّعَاءُ لِلْمُتَزَوِّجِ","84. دُعَاءُ الْغَضَبِ","85. دُعَاءُ مَنْ رَأَى مُبْتَلًى",
+    "86. مَا يُقَالُ فِي الْمَجْلِسِ و كَفَّارَتُهُ","90. مَا يَعْصِمُ اللَّهُ بِهِ مِنَ الدَّجَّالِ","94. دُعَاءُ الْخَوْفِ مِنَ الشِّرْكِ",
+    "96. دُعَاءُ كَرَاهِيَةِ الطِّيَرَةِ","97. دُعَاءُ الرُّكُوبِ و السَّفَرِ","101. الدُّعَاءُ إِذَا تَعِسَ الْمَرْكُوبُ",
+    "102. دُعَاءُ الْمُسَافِرِ لِلْمُقِيمِ و الْمُقِيمِ لِلْمُسَافِرِ","104. التَّكْبِيرُ وَالتَّسْبِيحُ فِي سَيْرِ السَّفَرِ",
+    "108. مَا يَقُولُ مَنْ أَتَاهُ أَمْرٌ يَسُرُّهُ أَوْ يَكْرَهُهُ","109. فَضْلُ الصَّلَاةِ عَلَى النَّبِيِّ ﷺ","110. إِفْشَاءُ السَّلَامِ والرد",
+    "112. الدُّعَاءُ عِنْدَ سَمَاعِ صِيَاحِ الدِّيكِ وَنَهِيقِ الْحِمَارِ","113. الدُّعَاءُ عِنْدَ سَمَاعِ نُبَاحِ الْكِلَابِ بِاللَّيْلِ",
+    "114. الدُّعَاءُ لِمَنْ سَبَبْتَهُ","115. مَا يَقُولُ الْمُسْلِمُ إِذَا مَدَحَ الْمُسْلِمَ","116. مَا يَقُولُ الْمُسْلِمُ إِذَا زُكِّيَ",
+    "117. كَيْفَ يُلَبِّي الْمُحْرِمُ فِي الْحَجِّ أَوِ الْعُمْرَةِ","118. التَّكْبِيرُ إِذَا أَتَى الْحَجَرَ الْأَسْوَدَ",
+    "119. الدُّعَاءُ بَيْنَ الرُّكْنِ الْيَمَانِيِّ وَالْحَجَرِ الْأَسْوَدِ","120. دُعَاءُ الْوُقُوفِ عَلَى الصَّفَا وَالْمَرْوَةِ",
+    "121. الدُّعَاءُ يَوْمَ عَرَفَةَ","122. الذِّكْرُ عِنْدَ الْمَشْعَرِ الْحَرَامِ","123. التَّكْبِيرُ عِنْدَ رَمْيِ الْجِمَارِ مَعَ كُلِّ حَصَاةٍ",
+    "124. دُعَاءُ التَّعَجُّبِ وَالْأَمْرِ السَّارِّ","125. مَا يَفْعَلُ مَنْ أَتَاهُ أَمْرٌ يَسُرُّهُ",
+    "126. مَا يَفْعَلُ وَيَقُولُ مَنْ أَحَسَّ وَجَعًا فِي جَسَدِهِ","127. دُعَاءُ مَنْ خَشِيَ أَنْ يُصِيبَ شَيْئًا بِعَيْنِهِ",
+    "129. مَا يَقُولُ عِنْدَ الذَّبْحِ أَوِ النَّحْرِ","130. مَا يَقُولُ لِرَدِّ كَيْدِ مَرَدَةِ الشَّيَاطِينِ",
+    "131. الِاسْتِغْفَارُ وَالتَّوْبَةُ","132. فَضْلُ التَّسْبِيحِ وَالتَّحْمِيدِ وَالتَّهْلِيلِ وَالتَّكْبِيرِ",
+    "134. مِنْ أَنْوَاعِ الْخَيْرِ وَالْآدَابِ الْجَامِعَةِ"
+  ],
+  "items": [
+    {
+      "id": "hisn_1",
+      "chapter": "1. الْمُقَدِّمَةُ",
+      "text": "إِنَّ الحَمْدَ للَّهِ، نَحْمَدُهُ، وَنَسْتَعِينُهُ، وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا، وَسَيِّئَاتِ أَعْمَالِنَا، مَنْ يَهْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ، وَمَنْ يُضْلِلْ فَلَا هَادِيَ لَهُ، وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، صَلَّى اللَّهُ عَلَيْهِ وَعَلَى آلِهِ وَأَصْحَابِهِ، وَمَنْ تَبِعَهُمْ بِإِحْسَانٍ إِلَى يَوْمِ الدِّينِ، وَسَلَّمَ تَسْلِيمًَا كَثِيرًَا، أَمَّا بَعْدُ:\nوَقَدِ اقْتَصَرْتُ عَلَى مَتْنِ الذِّكْرِ، وَاكْتَفَيْتُ فِي تَخْرِيجِهِ بِذِكْرِ مَصْدَرٍ أَوْ مَصْدَرَيْنِ مِمَّا وُجِدَ فِي الأَصْلِ، وَمَنْ أَرَادَ مَعْرِفَةَ الصَّحَابِيِّ أَوْ زِيَادَةً فِي التَّخِرِيجِ فَعَلَيْهِ بِالرُّجُوعِ إِلَى الأَصْلِ، وَأَسْأَلُ اللَّهَ عزَّ وجلَّ بِأَسْمَائِهِ الحُسْنَى، وَصِفَاتِهِ العُلَا أَنْ يَجْعَلَهُ خَالِصًَا لِوَجْهِهِ الكَرِيمِ، وَأَنْ يَنْفَعَنِي بِهِ فِي حَيَاتِي، وَبَعْدَ مَمَاتِي، وَأَنْ يَنْفَعَ بِهِ مَنْ قَرَأَهُ، أَوْ طَبَعَهُ، أَوْ كَانَ سَبَبًا فِي نَشْرِهِ؛ إِنَّهُ سُبْحَانَهُ وَلِيُّ ذَلِكَ، وَالقَادِرُ عَلَيْهِ. وَصَلَّى اللَّهُ وَسَلَّمَ عَلَى نَبِيِّنَا مُحَمَّدٍ، وَعَلَى آلِهِ وَأَصْحَابِهِ، وَمَنْ تَبِعَهُمْ بِإِحْسَانٍ إِلَى يَوْمِ الدِّيْنِ\nالمؤلف  /  الفقير إلى اللَّهِ تعالى --- محمد طه المساوى\nحرر في شهر رجب 1448ه",
+      "count": 1,
+      "daleel": "مقدمة المؤلف",
+      "comment": ""
+    },
+    {"id":"hisn_1798310861806","chapter":"2. فَضْلُ الذِّكْرِ","text":"قال الله تعالى:{ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُواْ لِي وَلاَ تَكْفُرُونِ }[1]","count":1,"daleel":"[1] - سورة البقرة آية :152","comment":""},
+    {"id":"hisn_1798311100214","chapter":"2. فَضْلُ الذِّكْرِ","text":"قال الله تعالى:{ يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللَّهَ ذِكْراً كَثِيراً}[2]","count":1,"daleel":"[2] - سورة الأحزاب آية : 41","comment":""},
+    {"id":"hisn_1798311103927","chapter":"2. فَضْلُ الذِّكْرِ","text":"قال الله تعالى:{ وَالذَّاكِرِينَ اللَّهَ كَثِيراً وَالذَّاكِرَاتِ أَعَدَّ اللَّهُ لَهُم مَّغْفِرَةً وَأَجْراً عَظِيماً}[3]","count":1,"daleel":"[3] - سورة الأحزاب آية :35","comment":""},
+    {"id":"hisn_1798311112110","chapter":"2. فَضْلُ الذِّكْرِ","text":"قال الله تعالى:{ وَاذْكُر رَّبَّكَ فِي نَفْسِكَ تَضَرُّعاً وَخِيفَةً وَدُونَ الْجَهْرِ مِنَ الْقَوْلِ بِالْغُدُوِّ وَالآصَالِ وَلاَ تَكُن مِّنَ الْغَافِلِينَ }[4]","count":1,"daleel":"[4] - سورة الأعراف ،آية :205","comment":""},
+    {"id":"hisn_3","chapter":"3. أَذْكَارُ الِاسْتِيقَاظِ مِنَ النَّوْمِ","text":"1- \" الحَمْدُ لله الذِي أحْيَانا بَعْدَ مَا أمَاتَنَا* وإلَيْهِ النَشُور*  \"[1]","count":1,"daleel":"1- البخاري مع الفتح 11/ 113 ومسلم 4/ 2083.","comment":""}
+  ],
+  "favorites": []
+};
+
+const DEFAULT_USERS = [
+  { id:"u1", username:"admin", password:"admin", role:"admin", label:"المدير" },
+  { id:"u2", username:"editor", password:"editor", role:"editor", label:"محرر" }
+];
+const ROLE_PERMS = {
+  admin:{ canSettings:true, canManageUsers:true, label:"المدير" },
+  editor:{ canSettings:true, canManageUsers:false, label:"محرر" },
+  user:{ canSettings:false, canManageUsers:false, label:"مستخدم" }
+};
+
+const SECTIONS = {
+  hisn: { key:"hisn", title:"حصن المسلم", icon:"📿", chapters: [...HISN_BUNDLE.chapters], seeds: {} },
+  uso: {
+    key:"uso", title:"الأصول الثلاثة", icon:"📘",
+    chapters: [
+      "1. الْمُقَدِّمَةُ وَالْمَسَائِلُ الْأَرْبَعُ",
+      "2. الثَّلَاثُ مَسَائِلَ الْوَاجِبَةِ",
+      "3. الْأَصْلُ الْأَوَّلُ: مَعْرِفَةُ اللَّهِ",
+      "4. الْأَصْلُ الثَّانِي: مَعْرِفَةُ دِينِ الْإِسْلَامِ",
+      "5. الْأَصْلُ الثَّالِثُ: مَعْرِفَةُ نَبِيِّكُمْ مُحَمَّدٍ ﷺ",
+      "6. الْبَعْثُ وَالْخَاتِمَةُ"
+    ],
+    seeds: {
+      "1. الْمُقَدِّمَةُ وَالْمَسَائِلُ الْأَرْبَعُ": {
+        text:"بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. اعْلَمْ رَحِمَكَ اللَّهُ أَنَّهُ يَجِبُ عَلَيْنَا تَعَلُّمُ أَرْبَعِ مَسَائِلَ: الْعِلْمُ، وَالْعَمَلُ بِهِ، وَالدَّعْوَةُ إِلَيْهِ، وَالصَّبْرُ عَلَى الْأَذَى فِيهِ.",
+        count:1, daleel:"متن الأصول الثلاثة — الإمام محمد بن عبد الوهاب.", comment:"يُستفتح بها المتن لبيان منزلة العلم والعمل."
+      }
+    }
+  },
+  taj: {
+    key:"taj", title:"أحكام التجويد", icon:"🎙️",
+    chapters: [
+      "1. آدَابُ التِّلَاوَةِ وَالِاسْتِعَاذَةُ وَالْبَسْمَلَةُ",
+      "2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ",
+      "3. أَحْكَامُ الْمِيمِ السَّاكِنَةِ",
+      "4. أَحْكَامُ الْمُدُودِ",
+      "5. التَّفْخِيمُ وَالتَّرْقِيقُ",
+      "6. الْقَلْقَلَةُ وَالْوَقْفُ وَالِابْتِدَاءُ"
+    ],
+    seeds: {
+      "2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ": {
+        text:"لِلنُّونِ إِنْ تَسْكُنْ وَلِلتَّنْوِينِ — أَرْبَعُ أَحْكَامٍ فَخُذْ تَبْيِينِي: إِظْهَارٌ، إِدْغَامٌ، إِقْلَابٌ، إِخْفَاءٌ.",
+        count:3, daleel:"تحفة الأطفال — الشيخ سليمان الجمزوري.", comment:"حروف الإظهار ستة (ء، هـ، ع، ح، غ، خ)."
+      }
+    }
+  }
+};
+
+const USERS_KEY="hisnUsersV16", SESSION_KEY="hisnSessionV16", PREFS_KEY="hisnPrefsV16";
+const DB_NAME="EncyclopediaAudioDB_V16", AUDIO_STORE="audioFiles";
+const FAV_CHAPTER_VALUE="__FAVORITES__";
+
+let activeSection="hisn", sectionState={}, users=[...DEFAULT_USERS], currentUser=null;
+let autoRepeatCurrent=false, autoAdvanceEnabled=true, topSearchQuery="";
+let mediaRecorder=null, chunks=[], audioMeta={};
+let editingChapterName=null, editingDhikrId=null, activeObjectUrl=null, dbInstance=null;
+
+function buildInitialItems(sec){
+  if(sec.key==="hisn"){
+    const map=new Map();
+    (HISN_BUNDLE.items||[]).forEach(it=>{ if(it && it.id) map.set(String(it.id), {...it}); });
+    return Array.from(map.values());
+  }
+  return sec.chapters.map((ch, idx)=>{
+    const seed=sec.seeds?.[ch];
+    return {
+      id:`${sec.key}_${idx+1}`, chapter:ch,
+      text:seed?seed.text:`باب (${ch}) — أضف النص أو المتن أو القاعدة من تبويب المحتوى أو عبر استيراد JSON.`,
+      count:seed?seed.count:1, daleel:seed?seed.daleel:`مرجع: ${sec.title}.`, comment:seed?seed.comment:""
+    };
+  });
+}
+
+function mergeHisnBundleIntoSection(st){
+  const mergedChapters=[...st.chapters];
+  (HISN_BUNDLE.chapters||[]).forEach(ch=>{ if(ch && !mergedChapters.includes(ch)) mergedChapters.push(ch); });
+  st.chapters=mergedChapters;
+
+  const byId=new Map();
+  st.items.forEach(d=>{ if(d && d.id) byId.set(String(d.id), {...d}); });
+  (HISN_BUNDLE.items||[]).forEach(d=>{
+    if(!d || !d.id) return;
+    const key=String(d.id);
+    if(!byId.has(key)) byId.set(key, {...d});
+  });
+  st.items=Array.from(byId.values());
+
+  if(Array.isArray(HISN_BUNDLE.favorites)){
+    HISN_BUNDLE.favorites.forEach(id=>{
+      const s=String(id);
+      if(!st.favorites.includes(s)) st.favorites.push(s);
+    });
+  }
+}
+
+function loadSectionsState(){
+  Object.keys(SECTIONS).forEach(k=>{
+    const sec=SECTIONS[k];
+    const chKey=`encChaptersV16_${k}`, dKey=`encDataV16_${k}`, fKey=`encFavV16_${k}`;
+    let chapters=[...sec.chapters], items=buildInitialItems(sec), favs=[];
+    try{ const sc=JSON.parse(localStorage.getItem(chKey)||"null"); if(Array.isArray(sc)&&sc.length) chapters=sc; }catch(e){}
+    try{ const sd=JSON.parse(localStorage.getItem(dKey)||"null"); if(Array.isArray(sd) && sd.length) items=sd; }catch(e){}
+    try{ const sf=JSON.parse(localStorage.getItem(fKey)||"[]"); if(Array.isArray(sf)) favs=sf.map(String); }catch(e){}
+    const st={ chapters, items, favorites:favs, activeChapter:chapters[0]||FAV_CHAPTER_VALUE, currentIdx:0, counts:{} };
+    if(k==="hisn") mergeHisnBundleIntoSection(st);
+    sectionState[k]=st;
+    saveSection(k);
+  });
+}
+loadSectionsState();
+
+try{ const u=JSON.parse(localStorage.getItem(USERS_KEY)||"null"); if(Array.isArray(u)&&u.length) users=u; }catch(e){}
+try{ const p=JSON.parse(localStorage.getItem(PREFS_KEY)||"{}"); if(typeof p.autoAdvance==="boolean") autoAdvanceEnabled=p.autoAdvance; }catch(e){}
+
+function curSec(){ return sectionState[activeSection]; }
+function saveSection(k=activeSection){
+  const st=sectionState[k]; if(!st) return;
+  try{
+    localStorage.setItem(`encChaptersV16_${k}`, JSON.stringify(st.chapters));
+    localStorage.setItem(`encDataV16_${k}`, JSON.stringify(st.items));
+    localStorage.setItem(`encFavV16_${k}`, JSON.stringify(st.favorites));
+  }catch(e){}
+}
+function saveUsers(){ try{ localStorage.setItem(USERS_KEY,JSON.stringify(users)); }catch(e){} }
+function savePrefs(){ try{ localStorage.setItem(PREFS_KEY,JSON.stringify({autoAdvance:autoAdvanceEnabled})); }catch(e){} }
+
+function toast(msg){ const el=document.createElement("div"); el.className="toast"; el.textContent=msg; document.body.appendChild(el); setTimeout(()=>el.remove(),2200); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function normalizeArabic(str){
+  return String(str||"").toLowerCase().replace(/[\u0610-\u061A\u064B-\u065F\u0670\u0640]/g,"")
+    .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
+}
+function sanitizeUrl(url){ const u=String(url||"").trim(); return /^https?:\/\//i.test(u)?u:"#"; }
+function canSettings(){ return !!(currentUser && ROLE_PERMS[currentUser.role]?.canSettings); }
+function canManageUsers(){ return !!(currentUser && ROLE_PERMS[currentUser.role]?.canManageUsers); }
+
+function openAudioDB(){
+  return new Promise((resolve, reject)=>{
+    if(dbInstance) return resolve(dbInstance);
+    if(!("indexedDB" in window)) return reject(new Error("IndexedDB غير مدعوم"));
+    const req=indexedDB.open(DB_NAME,1);
+    req.onupgradeneeded=()=>{ const db=req.result; if(!db.objectStoreNames.contains(AUDIO_STORE)) db.createObjectStore(AUDIO_STORE,{keyPath:"id"}); };
+    req.onsuccess=()=>{ dbInstance=req.result; resolve(dbInstance); };
+    req.onerror=()=>reject(req.error);
+  });
+}
+function audioKey(id){ return `${activeSection}:${id}`; }
+async function saveAudioBlob(id, blob){
+  const db=await openAudioDB(), key=audioKey(id);
+  return new Promise((resolve, reject)=>{
+    const tx=db.transaction(AUDIO_STORE,"readwrite"); tx.objectStore(AUDIO_STORE).put({id:key, blob, updatedAt:Date.now()});
+    tx.oncomplete=()=>{ audioMeta[key]=true; resolve(); }; tx.onerror=()=>reject(tx.error);
+  });
+}
+async function getAudioBlob(id){
+  const db=await openAudioDB(), key=audioKey(id);
+  return new Promise((resolve, reject)=>{
+    const tx=db.transaction(AUDIO_STORE,"readonly"); const req=tx.objectStore(AUDIO_STORE).get(key);
+    req.onsuccess=()=>resolve(req.result?.blob||null); req.onerror=()=>reject(req.error);
+  });
+}
+async function deleteAudioBlob(id){
+  const db=await openAudioDB(), key=audioKey(id);
+  return new Promise((resolve, reject)=>{
+    const tx=db.transaction(AUDIO_STORE,"readwrite"); tx.objectStore(AUDIO_STORE).delete(key);
+    tx.oncomplete=()=>{ delete audioMeta[key]; resolve(); }; tx.onerror=()=>reject(tx.error);
+  });
+}
+async function refreshAudioMeta(){
+  try{
+    const db=await openAudioDB();
+    const keys=await new Promise((resolve, reject)=>{
+      const tx=db.transaction(AUDIO_STORE,"readonly"); const req=tx.objectStore(AUDIO_STORE).getAllKeys();
+      req.onsuccess=()=>resolve(req.result||[]); req.onerror=()=>reject(req.error);
+    });
+    audioMeta={}; keys.forEach(k=>{ audioMeta[String(k)]=true; });
+  }catch(e){}
+}
+function hasAudio(id){ return !!audioMeta[audioKey(id)]; }
+async function setPlayerAudioForDhikr(id, showIfAllowed=false){
+  const player=document.getElementById("audioPlayer");
+  if(activeObjectUrl){ URL.revokeObjectURL(activeObjectUrl); activeObjectUrl=null; }
+  if(!id || !hasAudio(id)){ player.removeAttribute("src"); player.style.display="none"; return false; }
+  const blob=await getAudioBlob(id);
+  if(!blob){ player.removeAttribute("src"); player.style.display="none"; return false; }
+  activeObjectUrl=URL.createObjectURL(blob); player.src=activeObjectUrl;
+  if(showIfAllowed && canSettings()) player.style.display="block";
+  return true;
+}
+
+function updateStickyOffsets(){
+  const h1=document.getElementById("mainHeader")?.getBoundingClientRect().height||76;
+  const h2=document.getElementById("mainSearchBar")?.getBoundingClientRect().height||54;
+  document.documentElement.style.setProperty("--sticky-h1", `${Math.ceil(h1+10)}px`);
+  document.documentElement.style.setProperty("--sticky-h2", `${Math.ceil(h1+h2+20)}px`);
+}
+window.addEventListener("resize", updateStickyOffsets);
+
+function registerOfflineSupport(){
+  const badge=document.getElementById("offlineBadge");
+  const syncNet=()=>{ badge.textContent=navigator.onLine?"متصل":"أوفلاين"; };
+  window.addEventListener("online",syncNet); window.addEventListener("offline",syncNet); syncNet();
+  if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")){
+    navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+  }
+}
+
+function getChapters(){
+  const st=curSec(), list=[...st.chapters];
+  st.items.forEach(d=>{ if(d.chapter && !list.includes(d.chapter)) list.push(d.chapter); });
+  return list;
+}
+function isFavorite(id){ return curSec().favorites.includes(String(id)); }
+function getFilteredChapters(){
+  const st=curSec(), q=normalizeArabic(topSearchQuery), chapters=getChapters();
+  if(!q) return chapters;
+  return chapters.filter(ch=>normalizeArabic(ch).includes(q) || st.items.some(d=>d.chapter===ch && normalizeArabic(`${d.text||""} ${d.daleel||""} ${d.comment||""}`).includes(q)));
+}
+function getChapterItems(ch=curSec().activeChapter){
+  const st=curSec(), q=normalizeArabic(topSearchQuery);
+  if(ch===FAV_CHAPTER_VALUE){
+    const favs=st.items.filter(d=>isFavorite(d.id));
+    return q?favs.filter(d=>normalizeArabic(`${d.chapter||""} ${d.text||""} ${d.daleel||""} ${d.comment||""}`).includes(q)):favs;
+  }
+  const items=st.items.filter(d=>d.chapter===ch);
+  if(!q || normalizeArabic(ch).includes(q)) return items;
+  const matched=items.filter(d=>normalizeArabic(`${d.text||""} ${d.daleel||""} ${d.comment||""}`).includes(q));
+  return matched.length?matched:items;
+}
+
+function colorizeTashkeelSegment(text){
+  const map={"\u064E":"t-fatha","\u0650":"t-kasra","\u064F":"t-damma","\u0652":"t-sukun","\u0651":"t-shadda","\u064B":"t-fatha","\u064D":"t-kasra","\u064C":"t-damma"};
+  let out="";
+  for(const ch of String(text||"")){ out+=ch==="\n"?"<br>":(map[ch]?`<span class="${map[ch]}">${escapeHtml(ch)}</span>`:escapeHtml(ch)); }
+  return out;
+}
+function formatRichDhikr(text){
+  const tokenRegex=/(\[icon:[^\]]+\]|\[link:[^\]|]+\|[^\]]+\]|\n)/g;
+  return String(text||"").split(tokenRegex).map(part=>{
+    if(!part) return "";
+    if(part==="\n") return "<br>";
+    const im=part.match(/^\[icon:([^\]]+)\]$/); if(im) return `<span class="inline-icon">${escapeHtml(im[1].trim())}</span>`;
+    const lm=part.match(/^\[link:([^\]|]+)\|([^\]]+)\]$/); if(lm) return `<a class="inline-link" href="${escapeHtml(sanitizeUrl(lm[2].trim()))}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(lm[1].trim())}</a>`;
+    return colorizeTashkeelSegment(part);
+  }).join("");
+}
+
+function syncHeaderAuth(){
+  const logged=!!currentUser, st=curSec(), secMeta=SECTIONS[activeSection];
+  document.getElementById("roleBadge").textContent = logged ? (currentUser.label||ROLE_PERMS[currentUser.role]?.label||currentUser.role) : "زائر";
+  const summary=`${secMeta.icon} ${secMeta.title} • ${getChapters().length} تبويب • ${st.items.length} بطاقة`;
+  document.getElementById("countSummary").textContent = summary;
+  document.getElementById("footerSectionInfo").textContent = summary;
+  const autoBtn=document.getElementById("autoAdvanceBtn");
+  autoBtn.textContent=`انتقال تلقائي: ${autoAdvanceEnabled?"نعم":"لا"}`;
+  autoBtn.classList.toggle("active",autoAdvanceEnabled);
+  document.getElementById("openSettingsBtn").classList.toggle("hidden", !canSettings());
+  document.getElementById("openLoginBtn").classList.toggle("hidden", logged);
+  document.getElementById("logoutBtn").classList.toggle("hidden", !logged);
+  document.getElementById("usersTabBtn").classList.toggle("hidden", !canManageUsers());
+  document.querySelectorAll(".section-tab-btn").forEach(b=>b.classList.toggle("active", b.dataset.section===activeSection));
+  updateStickyOffsets();
+}
+
+function renderChapterCombo(){
+  const st=curSec(), chapters=getFilteredChapters(), combo=document.getElementById("chapterCombo");
+  const favCount=st.items.filter(d=>isFavorite(d.id)).length;
+  const favOption=`<option value="${FAV_CHAPTER_VALUE}">★ المفضلة (${favCount})</option>`;
+  if(!chapters.length && favCount===0){ combo.innerHTML=`<option value="">لا توجد نتائج</option>`; return; }
+  if(st.activeChapter!==FAV_CHAPTER_VALUE && !chapters.includes(st.activeChapter)) st.activeChapter=chapters[0]||FAV_CHAPTER_VALUE;
+  combo.innerHTML=favOption + chapters.map(ch=>`<option value="${escapeHtml(ch)}">${escapeHtml(ch)} (${st.items.filter(d=>d.chapter===ch).length})</option>`).join("");
+  combo.value=st.activeChapter;
+}
+
+function renderDhikrSelect(){
+  const st=curSec(), items=getChapterItems(), sel=document.getElementById("dhikrSelect");
+  if(!items.length){ st.currentIdx=0; sel.innerHTML=`<option value="">لا توجد عناصر</option>`; return; }
+  if(st.currentIdx>=items.length) st.currentIdx=0;
+  sel.innerHTML=items.map((d,i)=>`<option value="${i}">${isFavorite(d.id)?"★ ":""}${i+1} (${d.count}) — ${escapeHtml((d.text||"").replace(/\s+/g," ").slice(0,38))}</option>`).join("");
+  sel.value=st.currentIdx;
+}
+
+function renderDhikr(){
+  const st=curSec(), items=getChapterItems(), commentBox=document.getElementById("commentBox"), favBtn=document.getElementById("favToggleBtn");
+  document.getElementById("chapterCombo").value=st.activeChapter;
+  if(!items.length){
+    st.currentIdx=0;
+    document.getElementById("chapterBadge").textContent=st.activeChapter===FAV_CHAPTER_VALUE?"★ المفضلة":st.activeChapter;
+    document.getElementById("indexLabel").textContent="0 / 0";
+    document.getElementById("dhikrText").textContent="لا توجد عناصر في هذا التبويب حالياً.";
+    document.getElementById("daleelBox").innerHTML=""; commentBox.innerHTML=""; commentBox.classList.add("hidden");
+    document.getElementById("countNum").textContent="0"; document.getElementById("targetLabel").textContent="من 0";
+    document.getElementById("progressBar").style.width="0%"; document.getElementById("readerAudioBox").classList.add("hidden");
+    favBtn.textContent="☆ مفضلة"; favBtn.classList.remove("fav-active");
+    setPlayerAudioForDhikr(null,false); return;
+  }
+  if(st.currentIdx>=items.length) st.currentIdx=0;
+  const d=items[st.currentIdx], cur=st.counts[d.id]||0;
+  document.getElementById("dhikrSelect").value=st.currentIdx;
+  document.getElementById("chapterBadge").textContent=st.activeChapter===FAV_CHAPTER_VALUE?`★ المفضلة • ${d.chapter}`:d.chapter;
+  document.getElementById("indexLabel").textContent=`${st.currentIdx+1} / ${items.length}`;
+  document.getElementById("dhikrText").innerHTML=formatRichDhikr(d.text);
+  document.getElementById("daleelBox").innerHTML=`<strong>الدليل:</strong> ${formatRichDhikr(d.daleel||"")}`;
+  if(d.comment && String(d.comment).trim()){ commentBox.innerHTML=`<strong>الشرح:</strong> ${formatRichDhikr(d.comment)}`; commentBox.classList.remove("hidden"); }
+  else { commentBox.innerHTML=""; commentBox.classList.add("hidden"); }
+  document.getElementById("countNum").textContent=cur; document.getElementById("targetLabel").textContent=`من ${d.count}`;
+  document.getElementById("progressBar").style.width=`${Math.min(100,(cur/d.count)*100)}%`;
+  const activeFav=isFavorite(d.id);
+  favBtn.textContent=activeFav?"★ مفضلة":"☆ مفضلة"; favBtn.classList.toggle("fav-active",activeFav);
+  const exists=hasAudio(d.id);
+  document.getElementById("readerAudioBox").classList.toggle("hidden",!exists);
+  document.getElementById("readerAudioStatus").textContent=exists?"تسجيل صوتي متاح (IndexedDB)":"";
+  setPlayerAudioForDhikr(d.id,false);
+}
+
+function goPrev(){ const st=curSec(); if(st.currentIdx>0){ st.currentIdx--; renderDhikr(); } }
+function goNext(){
+  const st=curSec(), items=getChapterItems();
+  if(st.currentIdx<items.length-1){ st.currentIdx++; renderDhikr(); return; }
+  const chapters=getFilteredChapters(), idx=chapters.indexOf(st.activeChapter);
+  if(idx<chapters.length-1){ st.activeChapter=chapters[idx+1]; st.currentIdx=0; renderChapterCombo(); renderDhikrSelect(); renderDhikr(); }
+  else toast("أتممت جميع عناصر القسم 🎉");
+}
+
+function switchSection(secKey){
+  if(!SECTIONS[secKey] || secKey===activeSection) return;
+  activeSection=secKey; editingChapterName=null; editingDhikrId=null;
+  syncHeaderAuth(); renderChapterCombo(); renderDhikrSelect(); renderDhikr();
+  if(document.getElementById("settingsModal").classList.contains("open")){
+    document.getElementById("settingsTitle").textContent=`⚙️ الإعدادات — ${SECTIONS[activeSection].title}`;
+    syncExistingChapterSelect(curSec().activeChapter);
+    renderChapterManageList(); renderDhikrManageList(); syncAudioDhikrSelect(true);
+  }
+}
+
+document.querySelectorAll(".section-tab-btn").forEach(btn=>{ btn.onclick=()=>switchSection(btn.dataset.section); });
+
+function syncExistingChapterSelect(selectedCh=""){
+  const chapters=getChapters(), sel=document.getElementById("existingChapterSelect");
+  sel.innerHTML=chapters.map(ch=>`<option value="${escapeHtml(ch)}">${escapeHtml(ch)}</option>`).join("");
+  if(selectedCh && chapters.includes(selectedCh)) sel.value=selectedCh;
+}
+function getSelectedAudioDhikr(){
+  const id=document.getElementById("audioTargetDhikrSelect")?.value||"";
+  if(!id){ toast("اختر البطاقة أولاً"); return null; }
+  return curSec().items.find(d=>d.id===id)||null;
+}
+function renderLiveRecordingPrompt(target){
+  const meta=document.getElementById("recPromptMeta");
+  const textEl=document.getElementById("recPromptText");
+  const daleelEl=document.getElementById("recPromptDaleel");
+  if(!target){
+    meta.textContent="الذكر المحدد للقراءة أثناء التسجيل";
+    textEl.textContent="اختر بطاقة لعرض الذكر كاملاً هنا.";
+    daleelEl.textContent="";
+    return;
+  }
+  meta.textContent=`${target.chapter} • العدد المطلوب: ${target.count} • ${hasAudio(target.id)?"يوجد تسجيل سابق":"بدون تسجيل"}`;
+  textEl.innerHTML=formatRichDhikr(target.text||"");
+  daleelEl.textContent=target.daleel?`الدليل: ${target.daleel}`:"";
+}
+function syncAudioDhikrSelect(preferCurrent=true){
+  const st=curSec(), sel=document.getElementById("audioTargetDhikrSelect");
+  const curD=getChapterItems()[st.currentIdx], prevId=preferCurrent?curD?.id:(sel.value||curD?.id);
+  sel.innerHTML=`<option value="">-- اختر البطاقة --</option>`+st.items.map((d,i)=>`<option value="${d.id}">${i+1}. [${escapeHtml(d.chapter)}] ${escapeHtml((d.text||"").replace(/\s+/g," ").slice(0,40))}${hasAudio(d.id)?" 🔊":""}</option>`).join("");
+  if(prevId && st.items.some(d=>d.id===prevId)) sel.value=prevId;
+  refreshAudioPanePreview();
+}
+async function refreshAudioPanePreview(){
+  const target=curSec().items.find(d=>d.id===document.getElementById("audioTargetDhikrSelect").value);
+  const badge=document.getElementById("audioTargetBadge");
+  renderLiveRecordingPrompt(target);
+  if(!target){ badge.textContent="لم يتم اختيار بطاقة."; await setPlayerAudioForDhikr(null,false); return; }
+  badge.textContent=`${target.chapter} — ${hasAudio(target.id)?"يوجد صوت محفوظ":"لا يوجد صوت"}`;
+  await setPlayerAudioForDhikr(target.id,true);
+}
+document.getElementById("audioTargetDhikrSelect").onchange=refreshAudioPanePreview;
+
+function resetChapterForm(){ editingChapterName=null; document.getElementById("chapterFormTitle").textContent="➕ إضافة تبويب جديد"; document.getElementById("chapterNameInput").value=""; document.getElementById("cancelEditChapterBtn").classList.add("hidden"); }
+function renderChapterManageList(){
+  if(!canSettings()) return;
+  const st=curSec(), q=normalizeArabic(document.getElementById("chapterSearchInput")?.value||""), list=getChapters();
+  const rows=list.map((ch,i)=>({ch,i})).filter(({ch})=>!q || normalizeArabic(ch).includes(q));
+  document.getElementById("chapterManageList").innerHTML=rows.map(({ch,i})=>`
+    <div class="list-item">
+      <div><strong>${i+1}. ${escapeHtml(ch)}</strong> <span style="color:var(--muted);">(${st.items.filter(d=>d.chapter===ch).length})</span></div>
+      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+        <input type="number" min="1" max="${list.length}" value="${i+1}" style="width:60px;padding:4px 6px;font-size:11px;" onchange="moveChapterToPos(${i},this.value)">
+        <button class="mini" onclick="moveChapterByIdx(${i},-1)" ${i===0?"disabled":""}>⬆</button>
+        <button class="mini" onclick="moveChapterByIdx(${i},1)" ${i===list.length-1?"disabled":""}>⬇</button>
+        <button class="mini gold" onclick="startEditChapter(${i})">تعديل</button>
+        <button class="mini danger" onclick="deleteChapterByEncoded('${encodeURIComponent(ch)}')" ${list.length<=1?"disabled":""}>حذف</button>
+      </div>
+    </div>`).join("");
+}
+window.moveChapterByIdx=(i,delta)=>{
+  const st=curSec(), list=getChapters(), ch=list[i]; if(!ch) return;
+  const target=i+delta; if(target<0 || target>=list.length) return;
+  const upd=[...list]; const [m]=upd.splice(i,1); upd.splice(target,0,m);
+  st.chapters=upd; saveSection(); renderChapterCombo(); syncExistingChapterSelect(st.activeChapter); renderChapterManageList(); toast("تم تحديث ترتيب التبويبات");
+};
+window.moveChapterToPos=(i,pos)=>{
+  const st=curSec(), list=getChapters(), target=Math.max(0,Math.min(list.length-1,(parseInt(pos,10)||1)-1));
+  if(target===i) return;
+  const upd=[...list]; const [m]=upd.splice(i,1); upd.splice(target,0,m);
+  st.chapters=upd; saveSection(); renderChapterCombo(); syncExistingChapterSelect(st.activeChapter); renderChapterManageList(); toast("تم نقل التبويب");
+};
+window.startEditChapter=(i)=>{ const ch=getChapters()[i]; if(!ch) return; editingChapterName=ch; document.getElementById("chapterFormTitle").textContent="✏️ تعديل اسم التبويب"; document.getElementById("chapterNameInput").value=ch; document.getElementById("cancelEditChapterBtn").classList.remove("hidden"); };
+document.getElementById("cancelEditChapterBtn").onclick=resetChapterForm;
+document.getElementById("chapterSearchInput").oninput=renderChapterManageList;
+document.getElementById("saveChapterBtn").onclick=()=>{
+  if(!canSettings()) return;
+  const st=curSec(), name=document.getElementById("chapterNameInput").value.trim(); if(!name) return toast("أدخل اسم التبويب");
+  const list=getChapters();
+  if(editingChapterName){
+    const idx=list.indexOf(editingChapterName); if(idx!==-1) st.chapters[idx]=name;
+    st.items.forEach(d=>{ if(d.chapter===editingChapterName) d.chapter=name; });
+    if(st.activeChapter===editingChapterName) st.activeChapter=name;
+  } else {
+    if(list.includes(name)) return toast("التبويب موجود");
+    st.chapters=[...list,name]; st.activeChapter=name; st.currentIdx=0;
+  }
+  saveSection(); resetChapterForm(); renderChapterCombo(); renderDhikrSelect(); syncExistingChapterSelect(st.activeChapter); renderChapterManageList(); renderDhikr(); syncHeaderAuth();
+};
+window.deleteChapterByEncoded=async(enc)=>{
+  if(!canSettings()) return;
+  const st=curSec(), ch=decodeURIComponent(enc||""), list=getChapters();
+  if(!list.includes(ch) || list.length<=1) return toast("تعذّر الحذف");
+  const ids=st.items.filter(d=>d.chapter===ch).map(d=>String(d.id));
+  if(!confirm(`حذف التبويب "${ch}" (${ids.length} بطاقة)؟`)) return;
+  st.chapters=list.filter(x=>x!==ch); st.items=st.items.filter(d=>d.chapter!==ch);
+  st.favorites=st.favorites.filter(id=>!ids.includes(String(id)));
+  for(const id of ids){ try{ await deleteAudioBlob(id); }catch(e){} }
+  if(st.activeChapter===ch){ st.activeChapter=getChapters()[0]||FAV_CHAPTER_VALUE; st.currentIdx=0; }
+  saveSection(); renderChapterCombo(); renderDhikrSelect(); syncExistingChapterSelect(st.activeChapter); renderChapterManageList(); renderDhikrManageList(); syncAudioDhikrSelect(false); renderDhikr(); syncHeaderAuth();
+};
+
+function resetDhikrForm(){ editingDhikrId=null; document.getElementById("dhikrFormTitle").textContent="➕ إضافة بطاقة جديدة"; syncExistingChapterSelect(curSec().activeChapter); document.getElementById("newCount").value="1"; document.getElementById("newText").value=""; document.getElementById("newDaleel").value=""; document.getElementById("newComment").value=""; document.getElementById("cancelEditDhikrBtn").classList.add("hidden"); }
+function moveDhikrInGlobal(id, delta){
+  if(!canSettings()) return toast("غير مصرح");
+  const st=curSec(), idx=st.items.findIndex(x=>x.id===id); if(idx===-1) return;
+  const target=idx+delta; if(target<0 || target>=st.items.length) return;
+  const updated=[...st.items]; const [moved]=updated.splice(idx,1); updated.splice(target,0,moved);
+  st.items=updated; saveSection();
+  renderDhikrSelect(); syncAudioDhikrSelect(false); renderDhikr(); renderDhikrManageList();
+  toast("تم تغيير موقع البطاقة");
+}
+window.moveDhikrById=(id,delta)=>moveDhikrInGlobal(id,delta);
+window.moveDhikrToPos=(id,newPos)=>{
+  if(!canSettings()) return toast("غير مصرح");
+  const st=curSec(), idx=st.items.findIndex(x=>x.id===id); if(idx===-1) return;
+  const target=Math.max(0,Math.min(st.items.length-1,(parseInt(newPos,10)||1)-1));
+  if(target===idx) return;
+  const updated=[...st.items]; const [moved]=updated.splice(idx,1); updated.splice(target,0,moved);
+  st.items=updated; saveSection();
+  renderDhikrSelect(); syncAudioDhikrSelect(false); renderDhikr(); renderDhikrManageList();
+  toast("تم نقل البطاقة");
+};
+function renderDhikrManageList(){
+  if(!canSettings()) return;
+  const st=curSec(), q=normalizeArabic(document.getElementById("dhikrSearchInput")?.value||"");
+  const rows=st.items.map((d,i)=>({d,i})).filter(({d})=>!q || normalizeArabic(`${d.chapter} ${d.text} ${d.daleel} ${d.comment||""}`).includes(q));
+  document.getElementById("dhikrManageList").innerHTML=rows.map(({d,i})=>`
+    <div class="list-item">
+      <div><strong>${i+1}. ${escapeHtml((d.text||"").replace(/\n+/g," ").slice(0,55))}</strong> <span style="color:var(--accent);">[${escapeHtml(d.chapter)}]</span> <span style="color:var(--muted);">(${d.count})</span></div>
+      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+        <input type="number" min="1" max="${st.items.length}" value="${i+1}" style="width:60px;padding:4px 6px;font-size:11px;" onchange="moveDhikrToPos('${d.id}',this.value)">
+        <button class="mini" onclick="moveDhikrById('${d.id}',-1)" ${i===0?"disabled":""}>⬆</button>
+        <button class="mini" onclick="moveDhikrById('${d.id}',1)" ${i===st.items.length-1?"disabled":""}>⬇</button>
+        <button class="mini gold" onclick="startEditDhikr('${d.id}')">تعديل</button>
+        <button class="mini danger" onclick="deleteDhikr('${d.id}')">حذف</button>
+      </div>
+    </div>`).join("");
+}
+window.startEditDhikr=(id)=>{ const d=curSec().items.find(x=>x.id===id); if(!d) return; editingDhikrId=id; document.getElementById("dhikrFormTitle").textContent="✏️ تعديل البطاقة"; syncExistingChapterSelect(d.chapter); document.getElementById("newCount").value=d.count; document.getElementById("newText").value=d.text; document.getElementById("newDaleel").value=d.daleel||""; document.getElementById("newComment").value=d.comment||""; document.getElementById("cancelEditDhikrBtn").classList.remove("hidden"); };
+window.deleteDhikr=async(id)=>{
+  if(!canSettings()) return;
+  const st=curSec(); st.items=st.items.filter(x=>x.id!==id); st.favorites=st.favorites.filter(x=>x!==String(id));
+  try{ await deleteAudioBlob(id); }catch(e){}
+  saveSection(); renderChapterCombo(); renderDhikrSelect(); renderDhikrManageList(); syncAudioDhikrSelect(false); renderDhikr(); syncHeaderAuth();
+};
+
+document.querySelectorAll("[data-insert-target]").forEach(btn=>{
+  btn.onclick=()=>{
+    const el=document.getElementById(btn.dataset.insertTarget); if(!el) return;
+    let sn=btn.dataset.snippet||"";
+    if(sn.startsWith("[link:")){ const l=prompt("نص الرابط:","المصدر"); if(l===null) return; const u=prompt("الرابط:","https://"); if(!u) return; sn=`[link:${l}|${sanitizeUrl(u)}]`; }
+    else if(sn.startsWith("[icon:")){ const ic=prompt("الأيقونة:","✨"); if(!ic) return; sn=`[icon:${ic}]`; }
+    const s=el.selectionStart??el.value.length, e=el.selectionEnd??el.value.length;
+    el.value=el.value.slice(0,s)+sn+el.value.slice(e); el.focus();
+  };
+});
+
+document.getElementById("saveDhikrBtn").onclick=()=>{
+  if(!canSettings()) return;
+  const st=curSec(), chapter=document.getElementById("existingChapterSelect").value, text=document.getElementById("newText").value.trim();
+  const count=Math.max(1,parseInt(document.getElementById("newCount").value,10)||1), daleel=document.getElementById("newDaleel").value.trim(), comment=document.getElementById("newComment").value.trim();
+  if(!chapter || !text) return toast("اختر التبويب وأدخل النص");
+  if(editingDhikrId){ const t=st.items.find(x=>x.id===editingDhikrId); if(t) Object.assign(t,{chapter,text,count,daleel,comment}); }
+  else { st.items.push({id:`${activeSection}_${Date.now()}`,chapter,text,count,daleel,comment}); st.currentIdx=Math.max(0,getChapterItems(chapter).length-1); }
+  st.activeChapter=chapter; saveSection(); resetDhikrForm(); renderChapterCombo(); renderDhikrSelect(); renderDhikrManageList(); syncAudioDhikrSelect(false); renderDhikr(); syncHeaderAuth(); toast("تم الحفظ");
+};
+document.getElementById("cancelEditDhikrBtn").onclick=resetDhikrForm;
+document.getElementById("dhikrSearchInput").oninput=renderDhikrManageList;
+
+document.getElementById("exportJsonBtn").onclick=()=>{
+  if(!canSettings()) return;
+  const st=curSec(), blob=new Blob([JSON.stringify({section:activeSection,chapters:st.chapters,items:st.items,favorites:st.favorites},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob), a=document.createElement("a"); a.href=url; a.download=`${activeSection}-backup.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+document.getElementById("importJsonInput").onchange=(e)=>{
+  if(!canSettings()) return;
+  const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const p=JSON.parse(ev.target.result), st=curSec(), arr=Array.isArray(p)?p:(Array.isArray(p?.items)?p.items:[]);
+      if(Array.isArray(p?.chapters)) p.chapters.forEach(c=>{ if(c && !st.chapters.includes(c)) st.chapters.push(c); });
+      arr.forEach((x,i)=>{ if(!x?.text) return; const id=String(x.id||`imp_${Date.now()}_${i}`); const rec={id,chapter:x.chapter||st.chapters[0],text:String(x.text),count:Math.max(1,parseInt(x.count,10)||1),daleel:String(x.daleel||""),comment:String(x.comment||"")}; const idx=st.items.findIndex(m=>m.id===id); if(idx>=0) st.items[idx]=rec; else st.items.push(rec); });
+      saveSection(); renderChapterCombo(); renderDhikrSelect(); renderDhikrManageList(); syncAudioDhikrSelect(true); renderDhikr(); syncHeaderAuth(); toast("تم الاستيراد");
+    }catch(err){ toast("ملف JSON غير صالح"); }
+  }; r.readAsText(f); e.target.value="";
+};
+
+document.getElementById("topSearchInput").oninput=(e)=>{ topSearchQuery=e.target.value||""; curSec().currentIdx=0; renderChapterCombo(); renderDhikrSelect(); renderDhikr(); };
+document.getElementById("clearTopSearchBtn").onclick=()=>{ document.getElementById("topSearchInput").value=""; topSearchQuery=""; curSec().currentIdx=0; renderChapterCombo(); renderDhikrSelect(); renderDhikr(); };
+document.getElementById("chapterCombo").onchange=(e)=>{ curSec().activeChapter=e.target.value; curSec().currentIdx=0; renderDhikrSelect(); renderDhikr(); };
+document.getElementById("dhikrSelect").onchange=(e)=>{ curSec().currentIdx=Number(e.target.value); renderDhikr(); };
+document.getElementById("autoAdvanceBtn").onclick=()=>{ autoAdvanceEnabled=!autoAdvanceEnabled; savePrefs(); syncHeaderAuth(); };
+document.getElementById("repeatToggleBtn").onclick=(e)=>{ autoRepeatCurrent=!autoRepeatCurrent; e.target.textContent=`تكرار: ${autoRepeatCurrent?"نعم":"لا"}`; };
+
+document.getElementById("tasbeehBtn").onclick=()=>{
+  const st=curSec(), d=getChapterItems()[st.currentIdx]; if(!d) return;
+  let cur=(st.counts[d.id]||0)+1; if(navigator.vibrate) navigator.vibrate(15);
+  if(cur>=d.count){ st.counts[d.id]=d.count; renderDhikr(); toast("اكتمل"); if(autoRepeatCurrent){ st.counts[d.id]=0; renderDhikr(); } else if(autoAdvanceEnabled) goNext(); return; }
+  st.counts[d.id]=cur; renderDhikr();
+};
+document.getElementById("resetBtn").onclick=()=>{ const st=curSec(), d=getChapterItems()[st.currentIdx]; if(!d) return; st.counts[d.id]=0; renderDhikr(); };
+document.getElementById("favToggleBtn").onclick=()=>{
+  const st=curSec(), d=getChapterItems()[st.currentIdx]; if(!d) return;
+  const id=String(d.id);
+  if(isFavorite(id)) st.favorites=st.favorites.filter(x=>x!==id); else st.favorites.push(id);
+  saveSection(); renderChapterCombo(); renderDhikrSelect(); renderDhikr();
+};
+document.getElementById("shareBtn").onclick=async()=>{
+  const d=getChapterItems()[curSec().currentIdx]; if(!d) return;
+  const txt=`${d.chapter}\n\n${d.text}\n\n${d.daleel||""}`;
+  if(navigator.share){ try{ await navigator.share({title:d.chapter,text:txt}); return; }catch(e){} }
+  try{ await navigator.clipboard.writeText(txt); toast("تم النسخ"); }catch(e){}
+};
+document.getElementById("prevBtn").onclick=goPrev;
+document.getElementById("nextBtn").onclick=goNext;
+document.getElementById("footerPrevBtn").onclick=goPrev;
+document.getElementById("footerNextBtn").onclick=goNext;
+
+async function playCurrent(){ const d=getChapterItems()[curSec().currentIdx]; if(!d||!hasAudio(d.id)) return toast("لا يوجد صوت"); const ok=await setPlayerAudioForDhikr(d.id,true); if(ok) document.getElementById("audioPlayer").play().catch(()=>{}); }
+document.getElementById("tasbeehPlayBtn").onclick=playCurrent;
+document.getElementById("readerPlayBtn").onclick=playCurrent;
+document.getElementById("adminPlayBtn").onclick=async()=>{ const t=getSelectedAudioDhikr(); if(!t||!hasAudio(t.id)) return toast("لا يوجد صوت"); const ok=await setPlayerAudioForDhikr(t.id,true); if(ok) document.getElementById("audioPlayer").play().catch(()=>{}); };
+document.getElementById("audioFileInput").onchange=async(e)=>{ const t=getSelectedAudioDhikr(), f=e.target.files[0]; if(!t||!f) return; await saveAudioBlob(t.id,f); syncAudioDhikrSelect(false); renderDhikr(); e.target.value=""; toast("تم الحفظ"); };
+document.getElementById("clearAudioBtn").onclick=async()=>{ const t=getSelectedAudioDhikr(); if(!t) return; await deleteAudioBlob(t.id); syncAudioDhikrSelect(false); renderDhikr(); toast("تم الحذف"); };
+document.getElementById("recordBtn").onclick=async(e)=>{
+  const btn=e.target, card=document.getElementById("liveRecBanner"), liveInd=document.getElementById("recLiveIndicator");
+  if(mediaRecorder?.state==="recording"){
+    mediaRecorder.stop(); btn.textContent="⏺ تسجيل";
+    card.classList.remove("recording"); liveInd.classList.add("hidden");
+    return;
+  }
+  const t=getSelectedAudioDhikr(); if(!t) return;
+  renderLiveRecordingPrompt(t);
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true}); chunks=[]; mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=ev=>{ if(ev.data.size>0) chunks.push(ev.data); };
+    mediaRecorder.onstop=async()=>{
+      stream.getTracks().forEach(x=>x.stop());
+      card.classList.remove("recording"); liveInd.classList.add("hidden");
+      await saveAudioBlob(t.id,new Blob(chunks,{type:mediaRecorder.mimeType||"audio/webm"}));
+      syncAudioDhikrSelect(false); renderDhikr(); toast("تم حفظ التسجيل");
+    };
+    mediaRecorder.start(); btn.textContent="⏹ إيقاف";
+    card.classList.add("recording"); liveInd.classList.remove("hidden");
+  }catch(err){
+    card.classList.remove("recording"); liveInd.classList.add("hidden");
+    toast("تعذّر الوصول للميكروفون");
+  }
+};
+
+function submitLogin(){
+  const u=document.getElementById("loginUser").value.trim(), p=document.getElementById("loginPass").value;
+  const errEl=document.getElementById("loginError");
+  const f=users.find(x=>x.username===u&&x.password===p);
+  if(!f){ errEl.textContent="بيانات غير صحيحة"; return; }
+  currentUser=f; localStorage.setItem(SESSION_KEY,JSON.stringify({id:f.id,username:f.username,role:f.role}));
+  errEl.textContent=""; document.getElementById("loginModal").classList.remove("open");
+  syncHeaderAuth(); renderDhikr(); toast(`مرحباً ${f.label||f.username}`);
+}
+document.getElementById("openLoginBtn").onclick=()=>{ document.getElementById("loginError").textContent=""; document.getElementById("loginModal").classList.add("open"); document.getElementById("loginUser").focus(); };
+document.getElementById("closeLoginBtn").onclick=()=>document.getElementById("loginModal").classList.remove("open");
+document.getElementById("toggleLoginPassBtn").onclick=()=>{ const i=document.getElementById("loginPass"); i.type=i.type==="password"?"text":"password"; };
+document.getElementById("loginSubmitBtn").onclick=submitLogin;
+["loginUser","loginPass"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) el.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); submitLogin(); } });
+});
+document.getElementById("logoutBtn").onclick=()=>{ currentUser=null; localStorage.removeItem(SESSION_KEY); document.getElementById("settingsModal").classList.remove("open"); syncHeaderAuth(); renderDhikr(); };
+document.getElementById("openSettingsBtn").onclick=()=>{
+  if(!canSettings()) return;
+  document.getElementById("settingsTitle").textContent=`⚙️ الإعدادات — ${SECTIONS[activeSection].title}`;
+  resetChapterForm(); resetDhikrForm(); renderChapterManageList(); renderDhikrManageList(); renderUsersList(); syncAudioDhikrSelect(true);
+  document.getElementById("settingsModal").classList.add("open");
+};
+document.getElementById("closeSettingsBtn").onclick=()=>document.getElementById("settingsModal").classList.remove("open");
+document.querySelectorAll(".tabs button").forEach(btn=>{
+  btn.onclick=()=>{
+    if(btn.dataset.pane==="usersPane" && !canManageUsers()) return;
+    document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b===btn));
+    document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.pane));
+    if(btn.dataset.pane==="tabsPane") renderChapterManageList();
+    if(btn.dataset.pane==="dhikrPane"){ syncExistingChapterSelect(curSec().activeChapter); renderDhikrManageList(); }
+    if(btn.dataset.pane==="audioPane") syncAudioDhikrSelect(true);
+    if(btn.dataset.pane==="usersPane") renderUsersList();
+  };
+});
+
+function renderUsersList(){
+  if(!canManageUsers()) return;
+  document.getElementById("usersList").innerHTML=users.map(u=>`<div class="list-item"><div><strong>${escapeHtml(u.label)}</strong> <code>${escapeHtml(u.username)}</code></div><span class="role-pill">${ROLE_PERMS[u.role]?.label||u.role}</span></div>`).join("");
+}
+document.getElementById("addUserBtn").onclick=()=>{
+  if(!canManageUsers()) return;
+  const username=document.getElementById("uName").value.trim(), password=document.getElementById("uPass").value, role=document.getElementById("uRole").value, label=document.getElementById("uLabel").value.trim()||ROLE_PERMS[role].label;
+  if(!username||!password) return toast("أكمل الحقول");
+  users.push({id:"u_"+Date.now(),username,password,role,label}); saveUsers(); renderUsersList(); toast("تمت الإضافة");
+};
+
+(async function init(){
+  try{ const s=JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); if(s){ const f=users.find(u=>u.id===s.id&&u.username===s.username); if(f) currentUser=f; } }catch(e){}
+  await refreshAudioMeta(); registerOfflineSupport();
+  syncHeaderAuth(); renderChapterCombo(); renderDhikrSelect(); renderDhikr();
+  setTimeout(updateStickyOffsets, 50);
+})();
+</script>
+</body>
+</html>
