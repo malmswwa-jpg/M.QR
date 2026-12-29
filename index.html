@@ -948,7 +948,6 @@ function renderUsersList(){
       </div>
     </div>`).join("") || '<div class="info-note">لا يوجد مستخدمون</div>';
 
-  // زر التعديل
   box.querySelectorAll("button[data-edit-user]").forEach(b=>{
     b.addEventListener("click",()=>{
       const u=users.find(x=>x.id===b.dataset.editUser); if(!u) return;
@@ -963,7 +962,7 @@ function renderUsersList(){
       document.getElementById("uName").focus();
     });
   });
-  // زر الحذف
+
   box.querySelectorAll("button[data-del-user]").forEach(b=>{
     b.addEventListener("click",()=>{
       if(!confirm("حذف المستخدم؟")) return;
