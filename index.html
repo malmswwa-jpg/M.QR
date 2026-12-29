@@ -206,12 +206,24 @@
   }
 
   #dhikrPane .edit-box{padding:16px; background:rgba(9,17,16,.78);}
-  #dhikrPane .edit-box #newText{height:120px; resize:none;}
-  #dhikrPane .edit-box #newComment{height:76px; resize:none;}
-  #dhikrPane .edit-box .action-strip{display:grid; grid-template-columns:repeat(auto-fit,minmax(66px,1fr)); gap:6px;}
-  #dhikrPane .edit-box .btn-tile{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:54px; padding:6px 4px; border-radius:11px;}
-  #dhikrPane .edit-box .btn-tile .btn-ico{font-size:15px;}
-  #dhikrPane .edit-box .btn-tile .btn-note{font-size:10px;}
+  #dhikrPane .edit-box .grid2{grid-template-columns:1fr;}
+  #dhikrPane .edit-box textarea,
+  #dhikrPane .edit-box input[type="text"],
+  #dhikrPane .edit-box input[type="number"],
+  #dhikrPane .edit-box select{width:100%; min-height:42px;}
+  #dhikrPane .edit-box #newText{min-height:120px; resize:vertical; font-size:15px; line-height:1.8;}
+  #dhikrPane .edit-box #newComment{min-height:76px; resize:vertical; font-size:14px; line-height:1.7;}
+  #dhikrPane .edit-box .action-strip{display:grid; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:8px; margin-top:8px;}
+  #dhikrPane .edit-box .btn-tile{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:58px; padding:8px 4px; border-radius:11px;}
+  #dhikrPane .edit-box .btn-tile .btn-ico{font-size:16px;}
+  #dhikrPane .edit-box .btn-tile .btn-note{font-size:11px;}
+
+  #audioTargetDhikrSelect{width:100%; min-height:46px; font-size:14px; padding:10px 14px;}
+
+  .device-summary{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin-bottom:12px; font-size:12px;}
+  .device-summary .box{background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; direction:ltr; text-align:left;}
+  .device-summary .box b{color:var(--accent); display:block; font-size:11px; margin-bottom:4px;}
+  .device-summary .box span{word-break:break-all; font-family:Tahoma,sans-serif;}
 
   .toast{position:fixed; bottom:66px; left:50%; transform:translateX(-50%); background:var(--surface2); border:1px solid var(--accent); color:#fff; padding:10px 18px; border-radius:999px; font-family:Tahoma,sans-serif; font-size:13px; z-index:200;}
 </style>
@@ -228,6 +240,7 @@
       <span id="roleBadge" class="role-pill">زائر</span>
       <span id="offlineBadge" class="role-pill">متصل</span>
       <button id="autoAdvanceBtn" class="toggle-pill active">انتقال تلقائي: نعم</button>
+      <a href="./quiz.html" style="padding:8px 14px;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;border-radius:12px;text-decoration:none;font-weight:bold;font-family:Tahoma,sans-serif;font-size:13px;display:inline-flex;align-items:center;gap:6px;">🎯 تحدي المعرفة</a>
       <button id="openSettingsBtn" class="gold hidden">⚙️ الإعدادات والتعديل</button>
       <button id="openLoginBtn" class="primary">دخول</button>
       <button id="logoutBtn" class="mini danger hidden">خروج</button>
@@ -267,7 +280,6 @@
       <span id="chapterBadge" class="chapter-badge">التبويب</span>
       <span id="indexLabel">1 / 1</span>
     </div>
-
     <div class="dhikr-row">
       <div class="tasbeeh-side">
         <button id="tasbeehBtn" class="tasbeeh-btn">
@@ -283,18 +295,14 @@
           <button id="favToggleBtn" class="mini" title="إضافة أو إزالة من المفضلة">☆ مفضلة</button>
         </div>
       </div>
-
       <div id="dhikrText" class="dhikr-text"></div>
     </div>
-
     <div id="daleelBox" class="daleel"></div>
     <div id="commentBox" class="comment-box hidden"></div>
-
     <div id="readerAudioBox" class="controls-bar hidden">
       <button id="readerPlayBtn" class="primary">▶ استماع لصوت البطاقة</button>
       <span id="readerAudioStatus" style="font-size:12px;color:var(--muted);"></span>
     </div>
-
     <div class="nav-row">
       <button id="prevBtn">⬅ السابق</button>
       <button id="nextBtn" class="primary">التالي ➔</button>
@@ -312,7 +320,6 @@
   </div>
 </footer>
 
-<!-- تسجيل الدخول -->
 <div id="loginModal" class="modal-backdrop">
   <div class="modal" style="max-width:420px; height:auto; max-height:88vh;">
     <div class="modal-head">
@@ -341,7 +348,6 @@
   </div>
 </div>
 
-<!-- الإعدادات -->
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal">
     <div class="modal-head">
@@ -354,7 +360,6 @@
       <button data-pane="audioPane">🎙️ الأصوات</button>
       <button id="usersTabBtn" data-pane="usersPane">👥 المستخدمون</button>
     </div>
-
     <div class="modal-body">
       <div id="tabsPane" class="pane active">
         <div class="edit-box">
@@ -376,24 +381,32 @@
         <div class="edit-box">
           <h4 id="dhikrFormTitle" style="margin:0 0 10px;color:var(--accent);">➕ إضافة بطاقة جديدة</h4>
           <div class="grid2">
-            <select id="existingChapterSelect" aria-label="التبويب"></select>
-            <input id="newCount" type="number" min="1" value="1" placeholder="العدد" aria-label="العدد">
-          </div>
-          <div class="grid2" style="margin-top:6px;">
-            <textarea id="newText" placeholder="النص الأساسي *" aria-label="النص"></textarea>
-            <input id="newDaleel" type="text" placeholder="الدليل / المصدر" aria-label="الدليل">
-          </div>
-          <div class="grid2" style="margin-top:6px;">
-            <textarea id="newComment" placeholder="الشرح / فائدة" aria-label="الشرح"></textarea>
-            <div class="action-strip">
-              <button type="button" class="mini btn-tile" data-insert-target="newText" data-snippet="\n"><span class="btn-ico">↵</span><span class="btn-note">سطر</span></button>
-              <button type="button" class="mini btn-tile" data-insert-target="newText" data-snippet="[icon:✨]"><span class="btn-ico">✨</span><span class="btn-note">أيقونة</span></button>
-              <button type="button" class="mini btn-tile" data-insert-target="newComment" data-snippet="[link:المصدر|https://example.com]"><span class="btn-ico">🔗</span><span class="btn-note">رابط</span></button>
-              <button id="saveDhikrBtn" class="primary btn-tile"><span class="btn-ico">💾</span><span class="btn-note">حفظ</span></button>
-              <button id="exportJsonBtn" class="gold btn-tile"><span class="btn-ico">📤</span><span class="btn-note">تصدير</span></button>
-              <label class="file-btn btn-tile"><span class="btn-ico">📥</span><span class="btn-note">استيراد</span><input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;"></label>
-              <button id="cancelEditDhikrBtn" class="mini danger btn-tile hidden"><span class="btn-ico">✖</span><span class="btn-note">إلغاء</span></button>
+            <div class="field" style="margin:0;">
+              <label>التبويب</label>
+              <select id="existingChapterSelect" aria-label="التبويب"></select>
             </div>
+            <div class="field" style="margin:0;">
+              <label>العدد</label>
+              <input id="newCount" type="number" min="1" value="1" aria-label="العدد">
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label>النص الأساسي *</label>
+            <textarea id="newText" placeholder="اكتب النص الأساسي هنا..."></textarea>
+          </div>
+          <div class="field">
+            <label>الدليل / المصدر</label>
+            <input id="newDaleel" type="text" placeholder="الدليل أو المرجع">
+          </div>
+          <div class="field">
+            <label>الشرح / فائدة</label>
+            <textarea id="newComment" placeholder="الشرح أو الفائدة (اختياري)"></textarea>
+          </div>
+          <div class="action-strip">
+            <button id="saveDhikrBtn" class="primary btn-tile"><span class="btn-ico">💾</span><span class="btn-note">حفظ</span></button>
+            <button id="exportJsonBtn" class="gold btn-tile"><span class="btn-ico">📤</span><span class="btn-note">تصدير</span></button>
+            <label class="file-btn btn-tile"><span class="btn-ico">📥</span><span class="btn-note">استيراد</span><input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;"></label>
+            <button id="cancelEditDhikrBtn" class="mini danger btn-tile hidden"><span class="btn-ico">✖</span><span class="btn-note">إلغاء</span></button>
           </div>
         </div>
         <div class="field"><input id="dhikrSearchInput" type="text" placeholder="🔍 ابحث في عناصر القسم الحالي..."></div>
@@ -406,7 +419,6 @@
           <select id="audioTargetDhikrSelect"></select>
           <div id="audioTargetBadge" class="info-note"></div>
         </div>
-
         <div id="liveRecBanner" class="rec-prompt-card">
           <div class="rec-prompt-top">
             <span id="recPromptMeta">الذكر المحدد للقراءة أثناء التسجيل</span>
@@ -415,7 +427,6 @@
           <div id="recPromptText" class="rec-prompt-text">اختر بطاقة لعرض الذكر كاملاً هنا.</div>
           <div id="recPromptDaleel" class="info-note"></div>
         </div>
-
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button id="adminPlayBtn" class="primary">▶ تشغيل</button>
           <label class="file-btn">📁 ملف صوتي <input id="audioFileInput" type="file" accept="audio/*" style="display:none;"></label>
@@ -449,7 +460,6 @@
         <div id="usersList"></div>
       </div>
     </div>
-
     <div class="modal-footer">
       <span id="settingsFooterNote">التعديلات والأصوات تُحفظ محلياً (IndexedDB / localStorage)</span>
       <button type="button" class="mini" onclick="document.getElementById('closeSettingsBtn').click()">إغلاق</button>
@@ -458,10 +468,18 @@
 </div>
 
 <script>
+/* ============================================================
+   [0] الإعدادات العامة
+   ============================================================ */
+const CLOUD_DB_URL = "https://different-questions-default-rtdb.firebaseio.com";
+
+/* ============================================================
+   [1] البيانات الأساسية
+   ============================================================ */
 const HISN_BUNDLE = {
   "chapters": [
     "1. الْمُقَدِّمَةُ","2. فَضْلُ الذِّكْرِ","3. أَذْكَارُ الِاسْتِيقَاظِ مِنَ النَّوْمِ","4. دُعَاءُ لُبْسِ الثَّوْبِ",
-    "5. دُعَاءُ دُخُولِ و الْخُرُوجِ الْخَلَاءِ","7. اذِّكْارُ الْوُضُوءِ","9. الذِّكْرُ عِنْدَ الدُخُولِ وَْ الْخُرُوجِ مِنَ الْمَنْزِلِ",
+    "5. دُعَاءُ دُخُولِ و الْخُرُوجِ الْخَلَاءِ","7. اذِّكْارُ الْوُضُوءِ","9. الذِّكْرُ عِنْدَ الدُّخُولِ وَْ الْخُرُوجِ مِنَ الْمَنْزِلِ",
     "11. دُعَاءُ الذَّهَابِ إِلَى الْمَسْجِدِ وَالْعَوْدَةِ مِنْهُ","14. أَذْكَارُ الْأَذَانِ","15. دُعَاءُ الِاسْتِفْتَاحِ",
     "19. دُعَاءُ الرُّكُوعِو الرَّفْعِ مِنَ الرُّكُوعِ","21. دُعَاءُ السُّجُودِ","22. دُعَاءُ الْجِلْسَةِ بَيْنَ السَّجْدَتَيْنِ",
     "23. دُعَاءُ سُجُودِ التِّلَاوَةِ","24. التَّشَهُّدُ - الصَّلَاةُ عَلَى النَّبِيِّ ﷺ - الدُّعَاءُ قَبْلَ السَّلَامِ",
@@ -508,6 +526,36 @@ const HISN_BUNDLE = {
   "favorites": []
 };
 
+const USO_BUNDLE = {
+  "chapters": [
+    "1. الْمُقَدِّمَةُ وَالْمَسَائِلُ الْأَرْبَعُ",
+    "2. الثَّلَاثُ مَسَائِلَ الْوَاجِبَةِ",
+    "3. الْأَصْلُ الْأَوَّلُ: مَعْرِفَةُ اللَّهِ",
+    "4. الْأَصْلُ الثَّانِي: مَعْرِفَةُ دِينِ الْإِسْلَامِ",
+    "5. الْأَصْلُ الثَّالِثُ: مَعْرِفَةُ نَبِيِّكُمْ مُحَمَّدٍ ﷺ",
+    "6. الْبَعْثُ وَالْخَاتِمَةُ"
+  ],
+  "items": [
+    {"id":"uso_1","chapter":"1. الْمُقَدِّمَةُ وَالْمَسَائِلُ الْأَرْبَعُ","text":"بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. اعْلَمْ رَحِمَكَ اللَّهُ أَنَّهُ يَجِبُ عَلَيْنَا تَعَلُّمُ أَرْبَعِ مَسَائِلَ: الْعِلْمُ، وَالْعَمَلُ بِهِ، وَالدَّعْوَةُ إِلَيْهِ، وَالصَّبْرُ عَلَى الْأَذَى فِيهِ.","count":1,"daleel":"متن الأصول الثلاثة — الإمام محمد بن عبد الوهاب.","comment":"يُستفتح بها المتن لبيان منزلة العلم والعمل."}
+  ],
+  "favorites": []
+};
+
+const TAJ_BUNDLE = {
+  "chapters": [
+    "1. آدَابُ التِّلَاوَةِ وَالِاسْتِعَاذَةُ وَالْبَسْمَلَةُ",
+    "2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ",
+    "3. أَحْكَامُ الْمِيمِ السَّاكِنَةِ",
+    "4. أَحْكَامُ الْمُدُودِ",
+    "5. التَّفْخِيمُ وَالتَّرْقِيقُ",
+    "6. الْقَلْقَلَةُ وَالْوَقْفُ وَالِابْتِدَاءُ"
+  ],
+  "items": [
+    {"id":"taj_1","chapter":"2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ","text":"لِلنُّونِ إِنْ تَسْكُنْ وَلِلتَّنْوِينِ — أَرْبَعُ أَحْكَامٍ فَخُذْ تَبْيِينِي: إِظْهَارٌ، إِدْغَامٌ، إِقْلَابٌ، إِخْفَاءٌ.","count":3,"daleel":"تحفة الأطفال — الشيخ سليمان الجمزوري.","comment":"حروف الإظهار ستة (ء، هـ، ع، ح، غ، خ)."}
+  ],
+  "favorites": []
+};
+
 const DEFAULT_USERS = [
   { id:"u1", username:"admin", password:"admin", role:"admin", label:"المدير" },
   { id:"u2", username:"editor", password:"editor", role:"editor", label:"محرر" }
@@ -518,42 +566,11 @@ const ROLE_PERMS = {
   user:{ canSettings:false, canManageUsers:false, label:"مستخدم" }
 };
 
+const SECTION_BUNDLES = { hisn: HISN_BUNDLE, uso: USO_BUNDLE, taj: TAJ_BUNDLE };
 const SECTIONS = {
-  hisn: { key:"hisn", title:"حصن المسلم", icon:"📿", chapters: [...HISN_BUNDLE.chapters], seeds: {} },
-  uso: {
-    key:"uso", title:"الأصول الثلاثة", icon:"📘",
-    chapters: [
-      "1. الْمُقَدِّمَةُ وَالْمَسَائِلُ الْأَرْبَعُ",
-      "2. الثَّلَاثُ مَسَائِلَ الْوَاجِبَةِ",
-      "3. الْأَصْلُ الْأَوَّلُ: مَعْرِفَةُ اللَّهِ",
-      "4. الْأَصْلُ الثَّانِي: مَعْرِفَةُ دِينِ الْإِسْلَامِ",
-      "5. الْأَصْلُ الثَّالِثُ: مَعْرِفَةُ نَبِيِّكُمْ مُحَمَّدٍ ﷺ",
-      "6. الْبَعْثُ وَالْخَاتِمَةُ"
-    ],
-    seeds: {
-      "1. الْمُقَدِّمَةُ وَالْمَسَائِلُ الْأَرْبَعُ": {
-        text:"بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. اعْلَمْ رَحِمَكَ اللَّهُ أَنَّهُ يَجِبُ عَلَيْنَا تَعَلُّمُ أَرْبَعِ مَسَائِلَ: الْعِلْمُ، وَالْعَمَلُ بِهِ، وَالدَّعْوَةُ إِلَيْهِ، وَالصَّبْرُ عَلَى الْأَذَى فِيهِ.",
-        count:1, daleel:"متن الأصول الثلاثة — الإمام محمد بن عبد الوهاب.", comment:"يُستفتح بها المتن لبيان منزلة العلم والعمل."
-      }
-    }
-  },
-  taj: {
-    key:"taj", title:"أحكام التجويد", icon:"🎙️",
-    chapters: [
-      "1. آدَابُ التِّلَاوَةِ وَالِاسْتِعَاذَةُ وَالْبَسْمَلَةُ",
-      "2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ",
-      "3. أَحْكَامُ الْمِيمِ السَّاكِنَةِ",
-      "4. أَحْكَامُ الْمُدُودِ",
-      "5. التَّفْخِيمُ وَالتَّرْقِيقُ",
-      "6. الْقَلْقَلَةُ وَالْوَقْفُ وَالِابْتِدَاءُ"
-    ],
-    seeds: {
-      "2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ": {
-        text:"لِلنُّونِ إِنْ تَسْكُنْ وَلِلتَّنْوِينِ — أَرْبَعُ أَحْكَامٍ فَخُذْ تَبْيِينِي: إِظْهَارٌ، إِدْغَامٌ، إِقْلَابٌ، إِخْفَاءٌ.",
-        count:3, daleel:"تحفة الأطفال — الشيخ سليمان الجمزوري.", comment:"حروف الإظهار ستة (ء، هـ، ع، ح، غ، خ)."
-      }
-    }
-  }
+  hisn: { key:"hisn", title:"حصن المسلم", icon:"📿", chapters: [...HISN_BUNDLE.chapters] },
+  uso:  { key:"uso",  title:"الأصول الثلاثة", icon:"📘", chapters: [...USO_BUNDLE.chapters] },
+  taj:  { key:"taj",  title:"أحكام التجويد", icon:"🎙️", chapters: [...TAJ_BUNDLE.chapters] }
 };
 
 const USERS_KEY="hisnUsersV16", SESSION_KEY="hisnSessionV16", PREFS_KEY="hisnPrefsV16";
@@ -565,54 +582,31 @@ let autoRepeatCurrent=false, autoAdvanceEnabled=true, topSearchQuery="";
 let mediaRecorder=null, chunks=[], audioMeta={};
 let editingChapterName=null, editingDhikrId=null, activeObjectUrl=null, dbInstance=null;
 
-function buildInitialItems(sec){
-  if(sec.key==="hisn"){
-    const map=new Map();
-    (HISN_BUNDLE.items||[]).forEach(it=>{ if(it && it.id) map.set(String(it.id), {...it}); });
-    return Array.from(map.values());
-  }
-  return sec.chapters.map((ch, idx)=>{
-    const seed=sec.seeds?.[ch];
-    return {
-      id:`${sec.key}_${idx+1}`, chapter:ch,
-      text:seed?seed.text:`باب (${ch}) — أضف النص أو المتن أو القاعدة من تبويب المحتوى أو عبر استيراد JSON.`,
-      count:seed?seed.count:1, daleel:seed?seed.daleel:`مرجع: ${sec.title}.`, comment:seed?seed.comment:""
-    };
-  });
-}
-
-function mergeHisnBundleIntoSection(st){
+function mergeBundleIntoSection(st, bundle){
+  if(!bundle) return;
   const mergedChapters=[...st.chapters];
-  (HISN_BUNDLE.chapters||[]).forEach(ch=>{ if(ch && !mergedChapters.includes(ch)) mergedChapters.push(ch); });
+  (bundle.chapters||[]).forEach(ch=>{ if(ch && !mergedChapters.includes(ch)) mergedChapters.push(ch); });
   st.chapters=mergedChapters;
-
   const byId=new Map();
   st.items.forEach(d=>{ if(d && d.id) byId.set(String(d.id), {...d}); });
-  (HISN_BUNDLE.items||[]).forEach(d=>{
-    if(!d || !d.id) return;
-    const key=String(d.id);
-    if(!byId.has(key)) byId.set(key, {...d});
-  });
+  (bundle.items||[]).forEach(d=>{ if(d && d.id && !byId.has(String(d.id))) byId.set(String(d.id), {...d}); });
   st.items=Array.from(byId.values());
-
-  if(Array.isArray(HISN_BUNDLE.favorites)){
-    HISN_BUNDLE.favorites.forEach(id=>{
-      const s=String(id);
-      if(!st.favorites.includes(s)) st.favorites.push(s);
-    });
+  if(Array.isArray(bundle.favorites)){
+    bundle.favorites.forEach(id=>{ const s=String(id); if(!st.favorites.includes(s)) st.favorites.push(s); });
   }
 }
-
 function loadSectionsState(){
   Object.keys(SECTIONS).forEach(k=>{
-    const sec=SECTIONS[k];
+    const bundle=SECTION_BUNDLES[k];
     const chKey=`encChaptersV16_${k}`, dKey=`encDataV16_${k}`, fKey=`encFavV16_${k}`;
-    let chapters=[...sec.chapters], items=buildInitialItems(sec), favs=[];
+    let chapters=[...(bundle?.chapters||[])];
+    let items=(bundle?.items||[]).map(it=>({...it}));
+    let favs=[...(bundle?.favorites||[])].map(String);
     try{ const sc=JSON.parse(localStorage.getItem(chKey)||"null"); if(Array.isArray(sc)&&sc.length) chapters=sc; }catch(e){}
-    try{ const sd=JSON.parse(localStorage.getItem(dKey)||"null"); if(Array.isArray(sd) && sd.length) items=sd; }catch(e){}
-    try{ const sf=JSON.parse(localStorage.getItem(fKey)||"[]"); if(Array.isArray(sf)) favs=sf.map(String); }catch(e){}
+    try{ const sd=JSON.parse(localStorage.getItem(dKey)||"null"); if(Array.isArray(sd)&&sd.length) items=sd; }catch(e){}
+    try{ const sf=JSON.parse(localStorage.getItem(fKey)||"null"); if(Array.isArray(sf)) favs=sf.map(String); }catch(e){}
     const st={ chapters, items, favorites:favs, activeChapter:chapters[0]||FAV_CHAPTER_VALUE, currentIdx:0, counts:{} };
-    if(k==="hisn") mergeHisnBundleIntoSection(st);
+    mergeBundleIntoSection(st, bundle);
     sectionState[k]=st;
     saveSection(k);
   });
@@ -634,11 +628,64 @@ function saveSection(k=activeSection){
 function saveUsers(){ try{ localStorage.setItem(USERS_KEY,JSON.stringify(users)); }catch(e){} }
 function savePrefs(){ try{ localStorage.setItem(PREFS_KEY,JSON.stringify({autoAdvance:autoAdvanceEnabled})); }catch(e){} }
 
-function toast(msg){ const el=document.createElement("div"); el.className="toast"; el.textContent=msg; document.body.appendChild(el); setTimeout(()=>el.remove(),2200); }
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function isCloudConfigured(){
+  if(typeof CLOUD_DB_URL !== "string") return false;
+  const u = CLOUD_DB_URL.trim();
+  if(!u || u.includes("YOUR-PROJECT-ID")) return false;
+  return /^https:\/\/[a-z0-9-]+(-default-rtdb)?\.[a-z0-9-]+\.firebasedatabase\.app\/?$/i.test(u) ||
+         /^https:\/\/[a-z0-9-]+\.firebaseio\.com\/?$/i.test(u);
+}
+async function syncSectionToCloud(secKey=activeSection){
+  const st=sectionState[secKey];
+  if(!st || !isCloudConfigured() || !navigator.onLine) return false;
+  try{
+    const payload={ section:secKey, chapters:st.chapters, items:st.items, favorites:st.favorites, updatedAt:Date.now() };
+    const res=await fetch(`${CLOUD_DB_URL.trim().replace(/\/$/,"")}/encyclopedia/${secKey}.json`,{
+      method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)
+    });
+    return res.ok;
+  }catch(e){ return false; }
+}
+async function pullSectionFromCloud(secKey=activeSection){
+  if(!isCloudConfigured() || !navigator.onLine) return false;
+  try{
+    const res=await fetch(`${CLOUD_DB_URL.trim().replace(/\/$/,"")}/encyclopedia/${secKey}.json`);
+    if(!res.ok) return false;
+    const remote=await res.json();
+    if(!remote || !Array.isArray(remote.items)) return false;
+    const st=sectionState[secKey];
+    if(Array.isArray(remote.chapters) && remote.chapters.length) st.chapters=Array.from(new Set([...remote.chapters, ...st.chapters]));
+    const map=new Map(st.items.map(x=>[String(x.id), x]));
+    remote.items.forEach(x=>{ if(x && x.id) map.set(String(x.id), x); });
+    st.items=Array.from(map.values());
+    if(Array.isArray(remote.favorites)) st.favorites=Array.from(new Set([...st.favorites, ...remote.favorites.map(String)]));
+    saveSection(secKey);
+    return true;
+  }catch(e){ return false; }
+}
+async function persistAndSync(secKey=activeSection, notifyCloudFail=false){
+  saveSection(secKey);
+  if(!isCloudConfigured()){ if(notifyCloudFail) toast("حُفظ محلياً"); return false; }
+  const ok=await syncSectionToCloud(secKey);
+  if(ok) toast("تم الحفظ والمزامنة");
+  else if(notifyCloudFail) toast("حُفظ محلياً (تعذّر الرفع)");
+  return ok;
+}
+
+function toast(msg){
+  const el=document.createElement("div");
+  el.className="toast"; el.textContent=msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2200);
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
 function normalizeArabic(str){
-  return String(str||"").toLowerCase().replace(/[\u0610-\u061A\u064B-\u065F\u0670\u0640]/g,"")
-    .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
+  return String(str||"").toLowerCase()
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u0640]/g,"")
+    .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/\s+/g," ").trim();
 }
 function sanitizeUrl(url){ const u=String(url||"").trim(); return /^https?:\/\//i.test(u)?u:"#"; }
 function canSettings(){ return !!(currentUser && ROLE_PERMS[currentUser.role]?.canSettings); }
@@ -658,30 +705,38 @@ function audioKey(id){ return `${activeSection}:${id}`; }
 async function saveAudioBlob(id, blob){
   const db=await openAudioDB(), key=audioKey(id);
   return new Promise((resolve, reject)=>{
-    const tx=db.transaction(AUDIO_STORE,"readwrite"); tx.objectStore(AUDIO_STORE).put({id:key, blob, updatedAt:Date.now()});
-    tx.oncomplete=()=>{ audioMeta[key]=true; resolve(); }; tx.onerror=()=>reject(tx.error);
+    const tx=db.transaction(AUDIO_STORE,"readwrite");
+    tx.objectStore(AUDIO_STORE).put({id:key, blob, updatedAt:Date.now()});
+    tx.oncomplete=()=>{ audioMeta[key]=true; resolve(); };
+    tx.onerror=()=>reject(tx.error);
   });
 }
 async function getAudioBlob(id){
   const db=await openAudioDB(), key=audioKey(id);
   return new Promise((resolve, reject)=>{
-    const tx=db.transaction(AUDIO_STORE,"readonly"); const req=tx.objectStore(AUDIO_STORE).get(key);
-    req.onsuccess=()=>resolve(req.result?.blob||null); req.onerror=()=>reject(req.error);
+    const tx=db.transaction(AUDIO_STORE,"readonly");
+    const req=tx.objectStore(AUDIO_STORE).get(key);
+    req.onsuccess=()=>resolve(req.result?.blob||null);
+    req.onerror=()=>reject(req.error);
   });
 }
 async function deleteAudioBlob(id){
   const db=await openAudioDB(), key=audioKey(id);
   return new Promise((resolve, reject)=>{
-    const tx=db.transaction(AUDIO_STORE,"readwrite"); tx.objectStore(AUDIO_STORE).delete(key);
-    tx.oncomplete=()=>{ delete audioMeta[key]; resolve(); }; tx.onerror=()=>reject(tx.error);
+    const tx=db.transaction(AUDIO_STORE,"readwrite");
+    tx.objectStore(AUDIO_STORE).delete(key);
+    tx.oncomplete=()=>{ delete audioMeta[key]; resolve(); };
+    tx.onerror=()=>reject(tx.error);
   });
 }
 async function refreshAudioMeta(){
   try{
     const db=await openAudioDB();
     const keys=await new Promise((resolve, reject)=>{
-      const tx=db.transaction(AUDIO_STORE,"readonly"); const req=tx.objectStore(AUDIO_STORE).getAllKeys();
-      req.onsuccess=()=>resolve(req.result||[]); req.onerror=()=>reject(req.error);
+      const tx=db.transaction(AUDIO_STORE,"readonly");
+      const req=tx.objectStore(AUDIO_STORE).getAllKeys();
+      req.onsuccess=()=>resolve(req.result||[]);
+      req.onerror=()=>reject(req.error);
     });
     audioMeta={}; keys.forEach(k=>{ audioMeta[String(k)]=true; });
   }catch(e){}
@@ -709,10 +764,8 @@ window.addEventListener("resize", updateStickyOffsets);
 function registerOfflineSupport(){
   const badge=document.getElementById("offlineBadge");
   const syncNet=()=>{ badge.textContent=navigator.onLine?"متصل":"أوفلاين"; };
-  window.addEventListener("online",syncNet); window.addEventListener("offline",syncNet); syncNet();
-  if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")){
-    navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
-  }
+  window.addEventListener("online",()=>{ syncNet(); syncSectionToCloud(activeSection); });
+  window.addEventListener("offline",syncNet); syncNet();
 }
 
 function getChapters(){
@@ -724,13 +777,14 @@ function isFavorite(id){ return curSec().favorites.includes(String(id)); }
 function getFilteredChapters(){
   const st=curSec(), q=normalizeArabic(topSearchQuery), chapters=getChapters();
   if(!q) return chapters;
-  return chapters.filter(ch=>normalizeArabic(ch).includes(q) || st.items.some(d=>d.chapter===ch && normalizeArabic(`${d.text||""} ${d.daleel||""} ${d.comment||""}`).includes(q)));
+  return chapters.filter(ch=>normalizeArabic(ch).includes(q) ||
+    st.items.some(d=>d.chapter===ch && normalizeArabic(`${d.text||""} ${d.daleel||""} ${d.comment||""}`).includes(q)));
 }
 function getChapterItems(ch=curSec().activeChapter){
   const st=curSec(), q=normalizeArabic(topSearchQuery);
   if(ch===FAV_CHAPTER_VALUE){
     const favs=st.items.filter(d=>isFavorite(d.id));
-    return q?favs.filter(d=>normalizeArabic(`${d.chapter||""} ${d.text||""} ${d.daleel||""} ${d.comment||""}`).includes(q)):favs;
+    return q ? favs.filter(d=>normalizeArabic(`${d.chapter||""} ${d.text||""} ${d.daleel||""} ${d.comment||""}`).includes(q)) : favs;
   }
   const items=st.items.filter(d=>d.chapter===ch);
   if(!q || normalizeArabic(ch).includes(q)) return items;
@@ -739,9 +793,16 @@ function getChapterItems(ch=curSec().activeChapter){
 }
 
 function colorizeTashkeelSegment(text){
-  const map={"\u064E":"t-fatha","\u0650":"t-kasra","\u064F":"t-damma","\u0652":"t-sukun","\u0651":"t-shadda","\u064B":"t-fatha","\u064D":"t-kasra","\u064C":"t-damma"};
+  const map={
+    "\u064E":"t-fatha","\u0650":"t-kasra","\u064F":"t-damma",
+    "\u0652":"t-sukun","\u0651":"t-shadda",
+    "\u064B":"t-fatha","\u064D":"t-kasra","\u064C":"t-damma"
+  };
   let out="";
-  for(const ch of String(text||"")){ out+=ch==="\n"?"<br>":(map[ch]?`<span class="${map[ch]}">${escapeHtml(ch)}</span>`:escapeHtml(ch)); }
+  for(const ch of String(text||"")){
+    if(ch==="\n"){ out+="<br>"; continue; }
+    out += map[ch] ? `<span class="${map[ch]}">${escapeHtml(ch)}</span>` : escapeHtml(ch);
+  }
   return out;
 }
 function formatRichDhikr(text){
@@ -749,8 +810,10 @@ function formatRichDhikr(text){
   return String(text||"").split(tokenRegex).map(part=>{
     if(!part) return "";
     if(part==="\n") return "<br>";
-    const im=part.match(/^\[icon:([^\]]+)\]$/); if(im) return `<span class="inline-icon">${escapeHtml(im[1].trim())}</span>`;
-    const lm=part.match(/^\[link:([^\]|]+)\|([^\]]+)\]$/); if(lm) return `<a class="inline-link" href="${escapeHtml(sanitizeUrl(lm[2].trim()))}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(lm[1].trim())}</a>`;
+    const im=part.match(/^\[icon:([^\]]+)\]$/);
+    if(im) return `<span class="inline-icon">${escapeHtml(im[1].trim())}</span>`;
+    const lm=part.match(/^\[link:([^\]|]+)\|([^\]]+)\]$/);
+    if(lm) return `<a class="inline-link" href="${escapeHtml(sanitizeUrl(lm[2].trim()))}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(lm[1].trim())}</a>`;
     return colorizeTashkeelSegment(part);
   }).join("");
 }
@@ -763,391 +826,544 @@ function syncHeaderAuth(){
   document.getElementById("footerSectionInfo").textContent = summary;
   const autoBtn=document.getElementById("autoAdvanceBtn");
   autoBtn.textContent=`انتقال تلقائي: ${autoAdvanceEnabled?"نعم":"لا"}`;
-  autoBtn.classList.toggle("active",autoAdvanceEnabled);
-  document.getElementById("openSettingsBtn").classList.toggle("hidden", !canSettings());
-  document.getElementById("openLoginBtn").classList.toggle("hidden", logged);
-  document.getElementById("logoutBtn").classList.toggle("hidden", !logged);
-  document.getElementById("usersTabBtn").classList.toggle("hidden", !canManageUsers());
+  autoBtn.classList.toggle("active", autoAdvanceEnabled);
+  const settingsBtn=document.getElementById("openSettingsBtn");
+  if(settingsBtn) settingsBtn.classList.toggle("hidden", !canSettings());
+  const loginBtn=document.getElementById("openLoginBtn");
+  const logoutBtn=document.getElementById("logoutBtn");
+  if(loginBtn) loginBtn.classList.toggle("hidden", logged);
+  if(logoutBtn) logoutBtn.classList.toggle("hidden", !logged);
+  const usersTab=document.getElementById("usersTabBtn");
+  if(usersTab) usersTab.classList.toggle("hidden", !canManageUsers());
+  const devicesTab=document.getElementById("devicesTabBtn");
+  if(devicesTab) devicesTab.classList.toggle("hidden", !canManageUsers());
   document.querySelectorAll(".section-tab-btn").forEach(b=>b.classList.toggle("active", b.dataset.section===activeSection));
   updateStickyOffsets();
 }
 
-function renderChapterCombo(){
-  const st=curSec(), chapters=getFilteredChapters(), combo=document.getElementById("chapterCombo");
-  const favCount=st.items.filter(d=>isFavorite(d.id)).length;
-  const favOption=`<option value="${FAV_CHAPTER_VALUE}">★ المفضلة (${favCount})</option>`;
-  if(!chapters.length && favCount===0){ combo.innerHTML=`<option value="">لا توجد نتائج</option>`; return; }
-  if(st.activeChapter!==FAV_CHAPTER_VALUE && !chapters.includes(st.activeChapter)) st.activeChapter=chapters[0]||FAV_CHAPTER_VALUE;
-  combo.innerHTML=favOption + chapters.map(ch=>`<option value="${escapeHtml(ch)}">${escapeHtml(ch)} (${st.items.filter(d=>d.chapter===ch).length})</option>`).join("");
+function renderChapters(){
+  const combo=document.getElementById("chapterCombo");
+  if(!combo) return;
+  const chapters=getFilteredChapters();
+  combo.innerHTML="";
+  const favOpt=document.createElement("option");
+  favOpt.value=FAV_CHAPTER_VALUE; favOpt.textContent="⭐ المفضلة";
+  combo.appendChild(favOpt);
+  chapters.forEach(ch=>{
+    const opt=document.createElement("option");
+    opt.value=ch; opt.textContent=ch;
+    combo.appendChild(opt);
+  });
+  const st=curSec();
+  if(!chapters.includes(st.activeChapter) && st.activeChapter!==FAV_CHAPTER_VALUE){
+    st.activeChapter=chapters[0]||FAV_CHAPTER_VALUE;
+  }
   combo.value=st.activeChapter;
 }
 
 function renderDhikrSelect(){
-  const st=curSec(), items=getChapterItems(), sel=document.getElementById("dhikrSelect");
-  if(!items.length){ st.currentIdx=0; sel.innerHTML=`<option value="">لا توجد عناصر</option>`; return; }
+  const sel=document.getElementById("dhikrSelect");
+  if(!sel) return;
+  const items=getChapterItems();
+  sel.innerHTML="";
+  items.forEach((d,i)=>{
+    const opt=document.createElement("option");
+    opt.value=String(i);
+    opt.textContent=`${i+1}. ${(d.text||"").slice(0,50)}${(d.text||"").length>50?"…":""}`;
+    sel.appendChild(opt);
+  });
+  const st=curSec();
   if(st.currentIdx>=items.length) st.currentIdx=0;
-  sel.innerHTML=items.map((d,i)=>`<option value="${i}">${isFavorite(d.id)?"★ ":""}${i+1} (${d.count}) — ${escapeHtml((d.text||"").replace(/\s+/g," ").slice(0,38))}</option>`).join("");
-  sel.value=st.currentIdx;
+  sel.value=String(st.currentIdx);
 }
 
-function renderDhikr(){
-  const st=curSec(), items=getChapterItems(), commentBox=document.getElementById("commentBox"), favBtn=document.getElementById("favToggleBtn");
-  document.getElementById("chapterCombo").value=st.activeChapter;
+function renderCurrent(){
+  const items=getChapterItems();
+  const st=curSec();
   if(!items.length){
-    st.currentIdx=0;
-    document.getElementById("chapterBadge").textContent=st.activeChapter===FAV_CHAPTER_VALUE?"★ المفضلة":st.activeChapter;
+    document.getElementById("dhikrText").innerHTML='<div style="color:var(--muted);font-size:16px;">لا توجد عناصر في هذا التبويب</div>';
+    document.getElementById("daleelBox").textContent="";
+    document.getElementById("commentBox").classList.add("hidden");
+    document.getElementById("chapterBadge").textContent=st.activeChapter===FAV_CHAPTER_VALUE?"⭐ المفضلة":st.activeChapter;
     document.getElementById("indexLabel").textContent="0 / 0";
-    document.getElementById("dhikrText").textContent="لا توجد عناصر في هذا التبويب حالياً.";
-    document.getElementById("daleelBox").innerHTML=""; commentBox.innerHTML=""; commentBox.classList.add("hidden");
-    document.getElementById("countNum").textContent="0"; document.getElementById("targetLabel").textContent="من 0";
-    document.getElementById("progressBar").style.width="0%"; document.getElementById("readerAudioBox").classList.add("hidden");
-    favBtn.textContent="☆ مفضلة"; favBtn.classList.remove("fav-active");
-    setPlayerAudioForDhikr(null,false); return;
+    return;
   }
   if(st.currentIdx>=items.length) st.currentIdx=0;
-  const d=items[st.currentIdx], cur=st.counts[d.id]||0;
-  document.getElementById("dhikrSelect").value=st.currentIdx;
-  document.getElementById("chapterBadge").textContent=st.activeChapter===FAV_CHAPTER_VALUE?`★ المفضلة • ${d.chapter}`:d.chapter;
-  document.getElementById("indexLabel").textContent=`${st.currentIdx+1} / ${items.length}`;
-  document.getElementById("dhikrText").innerHTML=formatRichDhikr(d.text);
-  document.getElementById("daleelBox").innerHTML=`<strong>الدليل:</strong> ${formatRichDhikr(d.daleel||"")}`;
-  if(d.comment && String(d.comment).trim()){ commentBox.innerHTML=`<strong>الشرح:</strong> ${formatRichDhikr(d.comment)}`; commentBox.classList.remove("hidden"); }
-  else { commentBox.innerHTML=""; commentBox.classList.add("hidden"); }
-  document.getElementById("countNum").textContent=cur; document.getElementById("targetLabel").textContent=`من ${d.count}`;
-  document.getElementById("progressBar").style.width=`${Math.min(100,(cur/d.count)*100)}%`;
-  const activeFav=isFavorite(d.id);
-  favBtn.textContent=activeFav?"★ مفضلة":"☆ مفضلة"; favBtn.classList.toggle("fav-active",activeFav);
-  const exists=hasAudio(d.id);
-  document.getElementById("readerAudioBox").classList.toggle("hidden",!exists);
-  document.getElementById("readerAudioStatus").textContent=exists?"تسجيل صوتي متاح (IndexedDB)":"";
-  setPlayerAudioForDhikr(d.id,false);
-}
-
-function goPrev(){ const st=curSec(); if(st.currentIdx>0){ st.currentIdx--; renderDhikr(); } }
-function goNext(){
-  const st=curSec(), items=getChapterItems();
-  if(st.currentIdx<items.length-1){ st.currentIdx++; renderDhikr(); return; }
-  const chapters=getFilteredChapters(), idx=chapters.indexOf(st.activeChapter);
-  if(idx<chapters.length-1){ st.activeChapter=chapters[idx+1]; st.currentIdx=0; renderChapterCombo(); renderDhikrSelect(); renderDhikr(); }
-  else toast("أتممت جميع عناصر القسم 🎉");
-}
-
-function switchSection(secKey){
-  if(!SECTIONS[secKey] || secKey===activeSection) return;
-  activeSection=secKey; editingChapterName=null; editingDhikrId=null;
-  syncHeaderAuth(); renderChapterCombo(); renderDhikrSelect(); renderDhikr();
-  if(document.getElementById("settingsModal").classList.contains("open")){
-    document.getElementById("settingsTitle").textContent=`⚙️ الإعدادات — ${SECTIONS[activeSection].title}`;
-    syncExistingChapterSelect(curSec().activeChapter);
-    renderChapterManageList(); renderDhikrManageList(); syncAudioDhikrSelect(true);
-  }
-}
-
-document.querySelectorAll(".section-tab-btn").forEach(btn=>{ btn.onclick=()=>switchSection(btn.dataset.section); });
-
-function syncExistingChapterSelect(selectedCh=""){
-  const chapters=getChapters(), sel=document.getElementById("existingChapterSelect");
-  sel.innerHTML=chapters.map(ch=>`<option value="${escapeHtml(ch)}">${escapeHtml(ch)}</option>`).join("");
-  if(selectedCh && chapters.includes(selectedCh)) sel.value=selectedCh;
-}
-function getSelectedAudioDhikr(){
-  const id=document.getElementById("audioTargetDhikrSelect")?.value||"";
-  if(!id){ toast("اختر البطاقة أولاً"); return null; }
-  return curSec().items.find(d=>d.id===id)||null;
-}
-function renderLiveRecordingPrompt(target){
-  const meta=document.getElementById("recPromptMeta");
-  const textEl=document.getElementById("recPromptText");
-  const daleelEl=document.getElementById("recPromptDaleel");
-  if(!target){
-    meta.textContent="الذكر المحدد للقراءة أثناء التسجيل";
-    textEl.textContent="اختر بطاقة لعرض الذكر كاملاً هنا.";
-    daleelEl.textContent="";
-    return;
-  }
-  meta.textContent=`${target.chapter} • العدد المطلوب: ${target.count} • ${hasAudio(target.id)?"يوجد تسجيل سابق":"بدون تسجيل"}`;
-  textEl.innerHTML=formatRichDhikr(target.text||"");
-  daleelEl.textContent=target.daleel?`الدليل: ${target.daleel}`:"";
-}
-function syncAudioDhikrSelect(preferCurrent=true){
-  const st=curSec(), sel=document.getElementById("audioTargetDhikrSelect");
-  const curD=getChapterItems()[st.currentIdx], prevId=preferCurrent?curD?.id:(sel.value||curD?.id);
-  sel.innerHTML=`<option value="">-- اختر البطاقة --</option>`+st.items.map((d,i)=>`<option value="${d.id}">${i+1}. [${escapeHtml(d.chapter)}] ${escapeHtml((d.text||"").replace(/\s+/g," ").slice(0,40))}${hasAudio(d.id)?" 🔊":""}</option>`).join("");
-  if(prevId && st.items.some(d=>d.id===prevId)) sel.value=prevId;
-  refreshAudioPanePreview();
-}
-async function refreshAudioPanePreview(){
-  const target=curSec().items.find(d=>d.id===document.getElementById("audioTargetDhikrSelect").value);
-  const badge=document.getElementById("audioTargetBadge");
-  renderLiveRecordingPrompt(target);
-  if(!target){ badge.textContent="لم يتم اختيار بطاقة."; await setPlayerAudioForDhikr(null,false); return; }
-  badge.textContent=`${target.chapter} — ${hasAudio(target.id)?"يوجد صوت محفوظ":"لا يوجد صوت"}`;
-  await setPlayerAudioForDhikr(target.id,true);
-}
-document.getElementById("audioTargetDhikrSelect").onchange=refreshAudioPanePreview;
-
-function resetChapterForm(){ editingChapterName=null; document.getElementById("chapterFormTitle").textContent="➕ إضافة تبويب جديد"; document.getElementById("chapterNameInput").value=""; document.getElementById("cancelEditChapterBtn").classList.add("hidden"); }
-function renderChapterManageList(){
-  if(!canSettings()) return;
-  const st=curSec(), q=normalizeArabic(document.getElementById("chapterSearchInput")?.value||""), list=getChapters();
-  const rows=list.map((ch,i)=>({ch,i})).filter(({ch})=>!q || normalizeArabic(ch).includes(q));
-  document.getElementById("chapterManageList").innerHTML=rows.map(({ch,i})=>`
-    <div class="list-item">
-      <div><strong>${i+1}. ${escapeHtml(ch)}</strong> <span style="color:var(--muted);">(${st.items.filter(d=>d.chapter===ch).length})</span></div>
-      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-        <input type="number" min="1" max="${list.length}" value="${i+1}" style="width:60px;padding:4px 6px;font-size:11px;" onchange="moveChapterToPos(${i},this.value)">
-        <button class="mini" onclick="moveChapterByIdx(${i},-1)" ${i===0?"disabled":""}>⬆</button>
-        <button class="mini" onclick="moveChapterByIdx(${i},1)" ${i===list.length-1?"disabled":""}>⬇</button>
-        <button class="mini gold" onclick="startEditChapter(${i})">تعديل</button>
-        <button class="mini danger" onclick="deleteChapterByEncoded('${encodeURIComponent(ch)}')" ${list.length<=1?"disabled":""}>حذف</button>
-      </div>
-    </div>`).join("");
-}
-window.moveChapterByIdx=(i,delta)=>{
-  const st=curSec(), list=getChapters(), ch=list[i]; if(!ch) return;
-  const target=i+delta; if(target<0 || target>=list.length) return;
-  const upd=[...list]; const [m]=upd.splice(i,1); upd.splice(target,0,m);
-  st.chapters=upd; saveSection(); renderChapterCombo(); syncExistingChapterSelect(st.activeChapter); renderChapterManageList(); toast("تم تحديث ترتيب التبويبات");
-};
-window.moveChapterToPos=(i,pos)=>{
-  const st=curSec(), list=getChapters(), target=Math.max(0,Math.min(list.length-1,(parseInt(pos,10)||1)-1));
-  if(target===i) return;
-  const upd=[...list]; const [m]=upd.splice(i,1); upd.splice(target,0,m);
-  st.chapters=upd; saveSection(); renderChapterCombo(); syncExistingChapterSelect(st.activeChapter); renderChapterManageList(); toast("تم نقل التبويب");
-};
-window.startEditChapter=(i)=>{ const ch=getChapters()[i]; if(!ch) return; editingChapterName=ch; document.getElementById("chapterFormTitle").textContent="✏️ تعديل اسم التبويب"; document.getElementById("chapterNameInput").value=ch; document.getElementById("cancelEditChapterBtn").classList.remove("hidden"); };
-document.getElementById("cancelEditChapterBtn").onclick=resetChapterForm;
-document.getElementById("chapterSearchInput").oninput=renderChapterManageList;
-document.getElementById("saveChapterBtn").onclick=()=>{
-  if(!canSettings()) return;
-  const st=curSec(), name=document.getElementById("chapterNameInput").value.trim(); if(!name) return toast("أدخل اسم التبويب");
-  const list=getChapters();
-  if(editingChapterName){
-    const idx=list.indexOf(editingChapterName); if(idx!==-1) st.chapters[idx]=name;
-    st.items.forEach(d=>{ if(d.chapter===editingChapterName) d.chapter=name; });
-    if(st.activeChapter===editingChapterName) st.activeChapter=name;
+  const d=items[st.currentIdx];
+  document.getElementById("dhikrText").innerHTML=formatRichDhikr(d.text||"");
+  document.getElementById("daleelBox").innerHTML=formatRichDhikr(d.daleel||"");
+  const commentBox=document.getElementById("commentBox");
+  if(d.comment && d.comment.trim()){
+    commentBox.innerHTML=formatRichDhikr(d.comment);
+    commentBox.classList.remove("hidden");
   } else {
-    if(list.includes(name)) return toast("التبويب موجود");
-    st.chapters=[...list,name]; st.activeChapter=name; st.currentIdx=0;
+    commentBox.classList.add("hidden");
   }
-  saveSection(); resetChapterForm(); renderChapterCombo(); renderDhikrSelect(); syncExistingChapterSelect(st.activeChapter); renderChapterManageList(); renderDhikr(); syncHeaderAuth();
-};
-window.deleteChapterByEncoded=async(enc)=>{
-  if(!canSettings()) return;
-  const st=curSec(), ch=decodeURIComponent(enc||""), list=getChapters();
-  if(!list.includes(ch) || list.length<=1) return toast("تعذّر الحذف");
-  const ids=st.items.filter(d=>d.chapter===ch).map(d=>String(d.id));
-  if(!confirm(`حذف التبويب "${ch}" (${ids.length} بطاقة)؟`)) return;
-  st.chapters=list.filter(x=>x!==ch); st.items=st.items.filter(d=>d.chapter!==ch);
-  st.favorites=st.favorites.filter(id=>!ids.includes(String(id)));
-  for(const id of ids){ try{ await deleteAudioBlob(id); }catch(e){} }
-  if(st.activeChapter===ch){ st.activeChapter=getChapters()[0]||FAV_CHAPTER_VALUE; st.currentIdx=0; }
-  saveSection(); renderChapterCombo(); renderDhikrSelect(); syncExistingChapterSelect(st.activeChapter); renderChapterManageList(); renderDhikrManageList(); syncAudioDhikrSelect(false); renderDhikr(); syncHeaderAuth();
-};
-
-function resetDhikrForm(){ editingDhikrId=null; document.getElementById("dhikrFormTitle").textContent="➕ إضافة بطاقة جديدة"; syncExistingChapterSelect(curSec().activeChapter); document.getElementById("newCount").value="1"; document.getElementById("newText").value=""; document.getElementById("newDaleel").value=""; document.getElementById("newComment").value=""; document.getElementById("cancelEditDhikrBtn").classList.add("hidden"); }
-function moveDhikrInGlobal(id, delta){
-  if(!canSettings()) return toast("غير مصرح");
-  const st=curSec(), idx=st.items.findIndex(x=>x.id===id); if(idx===-1) return;
-  const target=idx+delta; if(target<0 || target>=st.items.length) return;
-  const updated=[...st.items]; const [moved]=updated.splice(idx,1); updated.splice(target,0,moved);
-  st.items=updated; saveSection();
-  renderDhikrSelect(); syncAudioDhikrSelect(false); renderDhikr(); renderDhikrManageList();
-  toast("تم تغيير موقع البطاقة");
+  document.getElementById("chapterBadge").textContent = st.activeChapter===FAV_CHAPTER_VALUE ? "⭐ المفضلة" : (d.chapter||st.activeChapter);
+  document.getElementById("indexLabel").textContent = `${st.currentIdx+1} / ${items.length}`;
+  const target=Math.max(1, parseInt(d.count||1,10));
+  document.getElementById("targetLabel").textContent=`من ${target}`;
+  const currentCount=st.counts[d.id]||0;
+  document.getElementById("countNum").textContent=currentCount;
+  const pct=Math.min(100, Math.round((currentCount/target)*100));
+  document.getElementById("progressBar").style.width=pct+"%";
+  const favBtn=document.getElementById("favToggleBtn");
+  if(isFavorite(d.id)){
+    favBtn.textContent="⭐ مفضلة"; favBtn.classList.add("fav-active");
+  } else {
+    favBtn.textContent="☆ مفضلة"; favBtn.classList.remove("fav-active");
+  }
+  setPlayerAudioForDhikr(d.id, false).then(ok=>{
+    const box=document.getElementById("readerAudioBox");
+    if(ok){ box.classList.remove("hidden"); }
+    else { box.classList.add("hidden"); }
+  });
 }
-window.moveDhikrById=(id,delta)=>moveDhikrInGlobal(id,delta);
-window.moveDhikrToPos=(id,newPos)=>{
-  if(!canSettings()) return toast("غير مصرح");
-  const st=curSec(), idx=st.items.findIndex(x=>x.id===id); if(idx===-1) return;
-  const target=Math.max(0,Math.min(st.items.length-1,(parseInt(newPos,10)||1)-1));
-  if(target===idx) return;
-  const updated=[...st.items]; const [moved]=updated.splice(idx,1); updated.splice(target,0,moved);
-  st.items=updated; saveSection();
-  renderDhikrSelect(); syncAudioDhikrSelect(false); renderDhikr(); renderDhikrManageList();
-  toast("تم نقل البطاقة");
-};
-function renderDhikrManageList(){
-  if(!canSettings()) return;
-  const st=curSec(), q=normalizeArabic(document.getElementById("dhikrSearchInput")?.value||"");
-  const rows=st.items.map((d,i)=>({d,i})).filter(({d})=>!q || normalizeArabic(`${d.chapter} ${d.text} ${d.daleel} ${d.comment||""}`).includes(q));
-  document.getElementById("dhikrManageList").innerHTML=rows.map(({d,i})=>`
+
+function renderSelectors(){
+  renderChapters();
+  renderDhikrSelect();
+  renderCurrent();
+}
+
+function goToItem(idx){
+  const items=getChapterItems();
+  if(!items.length) return;
+  const st=curSec();
+  st.currentIdx=Math.max(0, Math.min(idx, items.length-1));
+  renderDhikrSelect();
+  renderCurrent();
+}
+function goPrev(){
+  const items=getChapterItems();
+  if(!items.length) return;
+  const st=curSec();
+  if(st.currentIdx>0){ st.currentIdx--; renderDhikrSelect(); renderCurrent(); }
+  else {
+    const chapters=getFilteredChapters();
+    const ci=chapters.indexOf(st.activeChapter);
+    if(ci>0){
+      st.activeChapter=chapters[ci-1];
+      const newItems=getChapterItems();
+      st.currentIdx=Math.max(0, newItems.length-1);
+      renderSelectors();
+    }
+  }
+}
+function goNext(){
+  const items=getChapterItems();
+  if(!items.length) return;
+  const st=curSec();
+  if(st.currentIdx<items.length-1){ st.currentIdx++; renderDhikrSelect(); renderCurrent(); }
+  else {
+    const chapters=getFilteredChapters();
+    const ci=chapters.indexOf(st.activeChapter);
+    if(ci>=0 && ci<chapters.length-1){
+      st.activeChapter=chapters[ci+1];
+      st.currentIdx=0;
+      renderSelectors();
+    }
+  }
+}
+
+function incrementCount(){
+  const items=getChapterItems();
+  const st=curSec();
+  if(!items.length) return;
+  const d=items[st.currentIdx];
+  const target=Math.max(1, parseInt(d.count||1,10));
+  st.counts[d.id]=(st.counts[d.id]||0)+1;
+  document.getElementById("countNum").textContent=st.counts[d.id];
+  const pct=Math.min(100, Math.round((st.counts[d.id]/target)*100));
+  document.getElementById("progressBar").style.width=pct+"%";
+  if(st.counts[d.id]>=target){
+    if(autoRepeatCurrent){ st.counts[d.id]=0; document.getElementById("countNum").textContent=0; document.getElementById("progressBar").style.width="0%"; }
+    else if(autoAdvanceEnabled){ goNext(); }
+  }
+}
+
+function openModal(id){ document.getElementById(id)?.classList.add("open"); }
+function closeModal(id){ document.getElementById(id)?.classList.remove("open"); }
+
+function doLogin(){
+  const u=document.getElementById("loginUser").value.trim();
+  const p=document.getElementById("loginPass").value;
+  const err=document.getElementById("loginError");
+  err.textContent="";
+  const found=users.find(x=>x.username===u && x.password===p);
+  if(!found){ err.textContent="بيانات الدخول غير صحيحة"; return; }
+  currentUser=found;
+  try{ localStorage.setItem(SESSION_KEY, JSON.stringify({username:found.username, at:Date.now()})); }catch(e){}
+  closeModal("loginModal");
+  syncHeaderAuth();
+  toast("مرحباً "+(found.label||found.username));
+}
+function doLogout(){
+  currentUser=null;
+  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+  syncHeaderAuth();
+  toast("تم الخروج");
+}
+
+function renderChapterManageList(){
+  const box=document.getElementById("chapterManageList");
+  if(!box) return;
+  const q=normalizeArabic(document.getElementById("chapterSearchInput").value||"");
+  const chapters=getChapters().filter(ch=>!q || normalizeArabic(ch).includes(q));
+  box.innerHTML=chapters.map(ch=>`
     <div class="list-item">
-      <div><strong>${i+1}. ${escapeHtml((d.text||"").replace(/\n+/g," ").slice(0,55))}</strong> <span style="color:var(--accent);">[${escapeHtml(d.chapter)}]</span> <span style="color:var(--muted);">(${d.count})</span></div>
-      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-        <input type="number" min="1" max="${st.items.length}" value="${i+1}" style="width:60px;padding:4px 6px;font-size:11px;" onchange="moveDhikrToPos('${d.id}',this.value)">
-        <button class="mini" onclick="moveDhikrById('${d.id}',-1)" ${i===0?"disabled":""}>⬆</button>
-        <button class="mini" onclick="moveDhikrById('${d.id}',1)" ${i===st.items.length-1?"disabled":""}>⬇</button>
-        <button class="mini gold" onclick="startEditDhikr('${d.id}')">تعديل</button>
-        <button class="mini danger" onclick="deleteDhikr('${d.id}')">حذف</button>
+      <span>${escapeHtml(ch)}</span>
+      <div style="display:flex;gap:6px;">
+        <button class="mini" data-edit-chapter="${escapeHtml(ch)}">✏️</button>
+        <button class="mini danger" data-del-chapter="${escapeHtml(ch)}">🗑️</button>
       </div>
-    </div>`).join("");
+    </div>`).join("") || '<div class="info-note">لا توجد تبويبات</div>';
+  box.querySelectorAll("button[data-edit-chapter]").forEach(b=>{
+    b.addEventListener("click",()=>{
+      editingChapterName=b.dataset.editChapter;
+      document.getElementById("chapterNameInput").value=editingChapterName;
+      document.getElementById("chapterFormTitle").textContent="✏️ تعديل التبويب";
+      document.getElementById("cancelEditChapterBtn").classList.remove("hidden");
+    });
+  });
+  box.querySelectorAll("button[data-del-chapter]").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const ch=b.dataset.delChapter;
+      if(!confirm(`حذف التبويب "${ch}" وكل بطاقاته؟`)) return;
+      const st=curSec();
+      st.chapters=st.chapters.filter(x=>x!==ch);
+      st.items=st.items.filter(d=>d.chapter!==ch);
+      saveSection();
+      renderChapterManageList();
+      renderSelectors();
+      toast("تم الحذف");
+    });
+  });
 }
-window.startEditDhikr=(id)=>{ const d=curSec().items.find(x=>x.id===id); if(!d) return; editingDhikrId=id; document.getElementById("dhikrFormTitle").textContent="✏️ تعديل البطاقة"; syncExistingChapterSelect(d.chapter); document.getElementById("newCount").value=d.count; document.getElementById("newText").value=d.text; document.getElementById("newDaleel").value=d.daleel||""; document.getElementById("newComment").value=d.comment||""; document.getElementById("cancelEditDhikrBtn").classList.remove("hidden"); };
-window.deleteDhikr=async(id)=>{
-  if(!canSettings()) return;
-  const st=curSec(); st.items=st.items.filter(x=>x.id!==id); st.favorites=st.favorites.filter(x=>x!==String(id));
-  try{ await deleteAudioBlob(id); }catch(e){}
-  saveSection(); renderChapterCombo(); renderDhikrSelect(); renderDhikrManageList(); syncAudioDhikrSelect(false); renderDhikr(); syncHeaderAuth();
-};
 
-document.querySelectorAll("[data-insert-target]").forEach(btn=>{
-  btn.onclick=()=>{
-    const el=document.getElementById(btn.dataset.insertTarget); if(!el) return;
-    let sn=btn.dataset.snippet||"";
-    if(sn.startsWith("[link:")){ const l=prompt("نص الرابط:","المصدر"); if(l===null) return; const u=prompt("الرابط:","https://"); if(!u) return; sn=`[link:${l}|${sanitizeUrl(u)}]`; }
-    else if(sn.startsWith("[icon:")){ const ic=prompt("الأيقونة:","✨"); if(!ic) return; sn=`[icon:${ic}]`; }
-    const s=el.selectionStart??el.value.length, e=el.selectionEnd??el.value.length;
-    el.value=el.value.slice(0,s)+sn+el.value.slice(e); el.focus();
-  };
-});
-
-document.getElementById("saveDhikrBtn").onclick=()=>{
-  if(!canSettings()) return;
-  const st=curSec(), chapter=document.getElementById("existingChapterSelect").value, text=document.getElementById("newText").value.trim();
-  const count=Math.max(1,parseInt(document.getElementById("newCount").value,10)||1), daleel=document.getElementById("newDaleel").value.trim(), comment=document.getElementById("newComment").value.trim();
-  if(!chapter || !text) return toast("اختر التبويب وأدخل النص");
-  if(editingDhikrId){ const t=st.items.find(x=>x.id===editingDhikrId); if(t) Object.assign(t,{chapter,text,count,daleel,comment}); }
-  else { st.items.push({id:`${activeSection}_${Date.now()}`,chapter,text,count,daleel,comment}); st.currentIdx=Math.max(0,getChapterItems(chapter).length-1); }
-  st.activeChapter=chapter; saveSection(); resetDhikrForm(); renderChapterCombo(); renderDhikrSelect(); renderDhikrManageList(); syncAudioDhikrSelect(false); renderDhikr(); syncHeaderAuth(); toast("تم الحفظ");
-};
-document.getElementById("cancelEditDhikrBtn").onclick=resetDhikrForm;
-document.getElementById("dhikrSearchInput").oninput=renderDhikrManageList;
-
-document.getElementById("exportJsonBtn").onclick=()=>{
-  if(!canSettings()) return;
-  const st=curSec(), blob=new Blob([JSON.stringify({section:activeSection,chapters:st.chapters,items:st.items,favorites:st.favorites},null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob), a=document.createElement("a"); a.href=url; a.download=`${activeSection}-backup.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
-document.getElementById("importJsonInput").onchange=(e)=>{
-  if(!canSettings()) return;
-  const f=e.target.files[0]; if(!f) return; const r=new FileReader();
-  r.onload=ev=>{
-    try{
-      const p=JSON.parse(ev.target.result), st=curSec(), arr=Array.isArray(p)?p:(Array.isArray(p?.items)?p.items:[]);
-      if(Array.isArray(p?.chapters)) p.chapters.forEach(c=>{ if(c && !st.chapters.includes(c)) st.chapters.push(c); });
-      arr.forEach((x,i)=>{ if(!x?.text) return; const id=String(x.id||`imp_${Date.now()}_${i}`); const rec={id,chapter:x.chapter||st.chapters[0],text:String(x.text),count:Math.max(1,parseInt(x.count,10)||1),daleel:String(x.daleel||""),comment:String(x.comment||"")}; const idx=st.items.findIndex(m=>m.id===id); if(idx>=0) st.items[idx]=rec; else st.items.push(rec); });
-      saveSection(); renderChapterCombo(); renderDhikrSelect(); renderDhikrManageList(); syncAudioDhikrSelect(true); renderDhikr(); syncHeaderAuth(); toast("تم الاستيراد");
-    }catch(err){ toast("ملف JSON غير صالح"); }
-  }; r.readAsText(f); e.target.value="";
-};
-
-document.getElementById("topSearchInput").oninput=(e)=>{ topSearchQuery=e.target.value||""; curSec().currentIdx=0; renderChapterCombo(); renderDhikrSelect(); renderDhikr(); };
-document.getElementById("clearTopSearchBtn").onclick=()=>{ document.getElementById("topSearchInput").value=""; topSearchQuery=""; curSec().currentIdx=0; renderChapterCombo(); renderDhikrSelect(); renderDhikr(); };
-document.getElementById("chapterCombo").onchange=(e)=>{ curSec().activeChapter=e.target.value; curSec().currentIdx=0; renderDhikrSelect(); renderDhikr(); };
-document.getElementById("dhikrSelect").onchange=(e)=>{ curSec().currentIdx=Number(e.target.value); renderDhikr(); };
-document.getElementById("autoAdvanceBtn").onclick=()=>{ autoAdvanceEnabled=!autoAdvanceEnabled; savePrefs(); syncHeaderAuth(); };
-document.getElementById("repeatToggleBtn").onclick=(e)=>{ autoRepeatCurrent=!autoRepeatCurrent; e.target.textContent=`تكرار: ${autoRepeatCurrent?"نعم":"لا"}`; };
-
-document.getElementById("tasbeehBtn").onclick=()=>{
-  const st=curSec(), d=getChapterItems()[st.currentIdx]; if(!d) return;
-  let cur=(st.counts[d.id]||0)+1; if(navigator.vibrate) navigator.vibrate(15);
-  if(cur>=d.count){ st.counts[d.id]=d.count; renderDhikr(); toast("اكتمل"); if(autoRepeatCurrent){ st.counts[d.id]=0; renderDhikr(); } else if(autoAdvanceEnabled) goNext(); return; }
-  st.counts[d.id]=cur; renderDhikr();
-};
-document.getElementById("resetBtn").onclick=()=>{ const st=curSec(), d=getChapterItems()[st.currentIdx]; if(!d) return; st.counts[d.id]=0; renderDhikr(); };
-document.getElementById("favToggleBtn").onclick=()=>{
-  const st=curSec(), d=getChapterItems()[st.currentIdx]; if(!d) return;
-  const id=String(d.id);
-  if(isFavorite(id)) st.favorites=st.favorites.filter(x=>x!==id); else st.favorites.push(id);
-  saveSection(); renderChapterCombo(); renderDhikrSelect(); renderDhikr();
-};
-document.getElementById("shareBtn").onclick=async()=>{
-  const d=getChapterItems()[curSec().currentIdx]; if(!d) return;
-  const txt=`${d.chapter}\n\n${d.text}\n\n${d.daleel||""}`;
-  if(navigator.share){ try{ await navigator.share({title:d.chapter,text:txt}); return; }catch(e){} }
-  try{ await navigator.clipboard.writeText(txt); toast("تم النسخ"); }catch(e){}
-};
-document.getElementById("prevBtn").onclick=goPrev;
-document.getElementById("nextBtn").onclick=goNext;
-document.getElementById("footerPrevBtn").onclick=goPrev;
-document.getElementById("footerNextBtn").onclick=goNext;
-
-async function playCurrent(){ const d=getChapterItems()[curSec().currentIdx]; if(!d||!hasAudio(d.id)) return toast("لا يوجد صوت"); const ok=await setPlayerAudioForDhikr(d.id,true); if(ok) document.getElementById("audioPlayer").play().catch(()=>{}); }
-document.getElementById("tasbeehPlayBtn").onclick=playCurrent;
-document.getElementById("readerPlayBtn").onclick=playCurrent;
-document.getElementById("adminPlayBtn").onclick=async()=>{ const t=getSelectedAudioDhikr(); if(!t||!hasAudio(t.id)) return toast("لا يوجد صوت"); const ok=await setPlayerAudioForDhikr(t.id,true); if(ok) document.getElementById("audioPlayer").play().catch(()=>{}); };
-document.getElementById("audioFileInput").onchange=async(e)=>{ const t=getSelectedAudioDhikr(), f=e.target.files[0]; if(!t||!f) return; await saveAudioBlob(t.id,f); syncAudioDhikrSelect(false); renderDhikr(); e.target.value=""; toast("تم الحفظ"); };
-document.getElementById("clearAudioBtn").onclick=async()=>{ const t=getSelectedAudioDhikr(); if(!t) return; await deleteAudioBlob(t.id); syncAudioDhikrSelect(false); renderDhikr(); toast("تم الحذف"); };
-document.getElementById("recordBtn").onclick=async(e)=>{
-  const btn=e.target, card=document.getElementById("liveRecBanner"), liveInd=document.getElementById("recLiveIndicator");
-  if(mediaRecorder?.state==="recording"){
-    mediaRecorder.stop(); btn.textContent="⏺ تسجيل";
-    card.classList.remove("recording"); liveInd.classList.add("hidden");
-    return;
+function saveChapterAction(){
+  const input=document.getElementById("chapterNameInput");
+  const name=input.value.trim();
+  if(!name) return toast("اكتب اسم التبويب");
+  const st=curSec();
+  if(editingChapterName){
+    const idx=st.chapters.indexOf(editingChapterName);
+    if(idx>=0) st.chapters[idx]=name;
+    st.items.forEach(d=>{ if(d.chapter===editingChapterName) d.chapter=name; });
+    editingChapterName=null;
+    document.getElementById("chapterFormTitle").textContent="➕ إضافة تبويب جديد";
+    document.getElementById("cancelEditChapterBtn").classList.add("hidden");
+  } else {
+    if(!st.chapters.includes(name)) st.chapters.push(name);
   }
-  const t=getSelectedAudioDhikr(); if(!t) return;
-  renderLiveRecordingPrompt(t);
-  try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true}); chunks=[]; mediaRecorder=new MediaRecorder(stream);
-    mediaRecorder.ondataavailable=ev=>{ if(ev.data.size>0) chunks.push(ev.data); };
-    mediaRecorder.onstop=async()=>{
-      stream.getTracks().forEach(x=>x.stop());
-      card.classList.remove("recording"); liveInd.classList.add("hidden");
-      await saveAudioBlob(t.id,new Blob(chunks,{type:mediaRecorder.mimeType||"audio/webm"}));
-      syncAudioDhikrSelect(false); renderDhikr(); toast("تم حفظ التسجيل");
-    };
-    mediaRecorder.start(); btn.textContent="⏹ إيقاف";
-    card.classList.add("recording"); liveInd.classList.remove("hidden");
-  }catch(err){
-    card.classList.remove("recording"); liveInd.classList.add("hidden");
-    toast("تعذّر الوصول للميكروفون");
-  }
-};
-
-function submitLogin(){
-  const u=document.getElementById("loginUser").value.trim(), p=document.getElementById("loginPass").value;
-  const errEl=document.getElementById("loginError");
-  const f=users.find(x=>x.username===u&&x.password===p);
-  if(!f){ errEl.textContent="بيانات غير صحيحة"; return; }
-  currentUser=f; localStorage.setItem(SESSION_KEY,JSON.stringify({id:f.id,username:f.username,role:f.role}));
-  errEl.textContent=""; document.getElementById("loginModal").classList.remove("open");
-  syncHeaderAuth(); renderDhikr(); toast(`مرحباً ${f.label||f.username}`);
+  input.value="";
+  saveSection();
+  renderChapterManageList();
+  renderSelectors();
+  toast("✅ تم الحفظ");
 }
-document.getElementById("openLoginBtn").onclick=()=>{ document.getElementById("loginError").textContent=""; document.getElementById("loginModal").classList.add("open"); document.getElementById("loginUser").focus(); };
-document.getElementById("closeLoginBtn").onclick=()=>document.getElementById("loginModal").classList.remove("open");
-document.getElementById("toggleLoginPassBtn").onclick=()=>{ const i=document.getElementById("loginPass"); i.type=i.type==="password"?"text":"password"; };
-document.getElementById("loginSubmitBtn").onclick=submitLogin;
-["loginUser","loginPass"].forEach(id=>{
-  const el=document.getElementById(id);
-  if(el) el.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); submitLogin(); } });
-});
-document.getElementById("logoutBtn").onclick=()=>{ currentUser=null; localStorage.removeItem(SESSION_KEY); document.getElementById("settingsModal").classList.remove("open"); syncHeaderAuth(); renderDhikr(); };
-document.getElementById("openSettingsBtn").onclick=()=>{
-  if(!canSettings()) return;
-  document.getElementById("settingsTitle").textContent=`⚙️ الإعدادات — ${SECTIONS[activeSection].title}`;
-  resetChapterForm(); resetDhikrForm(); renderChapterManageList(); renderDhikrManageList(); renderUsersList(); syncAudioDhikrSelect(true);
-  document.getElementById("settingsModal").classList.add("open");
-};
-document.getElementById("closeSettingsBtn").onclick=()=>document.getElementById("settingsModal").classList.remove("open");
-document.querySelectorAll(".tabs button").forEach(btn=>{
-  btn.onclick=()=>{
-    if(btn.dataset.pane==="usersPane" && !canManageUsers()) return;
-    document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b===btn));
-    document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.pane));
-    if(btn.dataset.pane==="tabsPane") renderChapterManageList();
-    if(btn.dataset.pane==="dhikrPane"){ syncExistingChapterSelect(curSec().activeChapter); renderDhikrManageList(); }
-    if(btn.dataset.pane==="audioPane") syncAudioDhikrSelect(true);
-    if(btn.dataset.pane==="usersPane") renderUsersList();
-  };
-});
+
+function renderDhikrManageList(){
+  const box=document.getElementById("dhikrManageList");
+  if(!box) return;
+  const q=normalizeArabic(document.getElementById("dhikrSearchInput").value||"");
+  const st=curSec();
+  const items=st.items.filter(d=>!q || normalizeArabic(`${d.text||""} ${d.daleel||""} ${d.comment||""}`).includes(q));
+  box.innerHTML=items.map(d=>`
+    <div class="list-item">
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:11px;color:var(--muted);">${escapeHtml(d.chapter||"")}</div>
+        <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml((d.text||"").slice(0,80))}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="mini" data-edit-dhikr="${escapeHtml(d.id)}">✏️</button>
+        <button class="mini danger" data-del-dhikr="${escapeHtml(d.id)}">🗑️</button>
+      </div>
+    </div>`).join("") || '<div class="info-note">لا توجد بطاقات</div>';
+  box.querySelectorAll("button[data-edit-dhikr]").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const d=st.items.find(x=>x.id===b.dataset.editDhikr);
+      if(!d) return;
+      editingDhikrId=d.id;
+      document.getElementById("existingChapterSelect").value=d.chapter||"";
+      document.getElementById("newCount").value=d.count||1;
+      document.getElementById("newText").value=d.text||"";
+      document.getElementById("newDaleel").value=d.daleel||"";
+      document.getElementById("newComment").value=d.comment||"";
+      document.getElementById("dhikrFormTitle").textContent="✏️ تعديل بطاقة";
+      document.getElementById("cancelEditDhikrBtn").classList.remove("hidden");
+    });
+  });
+  box.querySelectorAll("button[data-del-dhikr]").forEach(b=>{
+    b.addEventListener("click",()=>{
+      if(!confirm("حذف هذه البطاقة؟")) return;
+      st.items=st.items.filter(x=>x.id!==b.dataset.delDhikr);
+      saveSection();
+      renderDhikrManageList();
+      renderSelectors();
+      toast("تم الحذف");
+    });
+  });
+}
+
+function saveDhikrAction(){
+  const st=curSec();
+  const chapter=document.getElementById("existingChapterSelect").value;
+  const count=parseInt(document.getElementById("newCount").value,10)||1;
+  const text=document.getElementById("newText").value.trim();
+  const daleel=document.getElementById("newDaleel").value.trim();
+  const comment=document.getElementById("newComment").value.trim();
+  if(!chapter) return toast("اختر التبويب");
+  if(!text) return toast("اكتب النص");
+  if(editingDhikrId){
+    const d=st.items.find(x=>x.id===editingDhikrId);
+    if(d){ d.chapter=chapter; d.count=count; d.text=text; d.daleel=daleel; d.comment=comment; }
+    editingDhikrId=null;
+    document.getElementById("dhikrFormTitle").textContent="➕ إضافة بطاقة جديدة";
+    document.getElementById("cancelEditDhikrBtn").classList.add("hidden");
+  } else {
+    const id=`${activeSection}_${Date.now()}`;
+    st.items.push({ id, chapter, count, text, daleel, comment });
+  }
+  document.getElementById("newText").value="";
+  document.getElementById("newDaleel").value="";
+  document.getElementById("newComment").value="";
+  document.getElementById("newCount").value=1;
+  saveSection();
+  renderDhikrManageList();
+  renderSelectors();
+  refreshAudioTargetSelect();
+  toast("✅ تم الحفظ");
+}
 
 function renderUsersList(){
-  if(!canManageUsers()) return;
-  document.getElementById("usersList").innerHTML=users.map(u=>`<div class="list-item"><div><strong>${escapeHtml(u.label)}</strong> <code>${escapeHtml(u.username)}</code></div><span class="role-pill">${ROLE_PERMS[u.role]?.label||u.role}</span></div>`).join("");
+  const box=document.getElementById("usersList");
+  if(!box) return;
+  box.innerHTML=users.map(u=>`
+    <div class="list-item">
+      <div>
+        <strong>${escapeHtml(u.username)}</strong>
+        <span style="color:var(--muted);"> — ${escapeHtml(u.label||"")}</span>
+        <span style="color:var(--accent);font-size:11px;"> [${escapeHtml(u.role)}]</span>
+      </div>
+      <button class="mini danger" data-del-user="${escapeHtml(u.id)}">🗑️</button>
+    </div>`).join("");
+  box.querySelectorAll("button[data-del-user]").forEach(b=>{
+    b.addEventListener("click",()=>{
+      if(!confirm("حذف المستخدم؟")) return;
+      users=users.filter(x=>x.id!==b.dataset.delUser);
+      saveUsers();
+      renderUsersList();
+    });
+  });
 }
-document.getElementById("addUserBtn").onclick=()=>{
-  if(!canManageUsers()) return;
-  const username=document.getElementById("uName").value.trim(), password=document.getElementById("uPass").value, role=document.getElementById("uRole").value, label=document.getElementById("uLabel").value.trim()||ROLE_PERMS[role].label;
-  if(!username||!password) return toast("أكمل الحقول");
-  users.push({id:"u_"+Date.now(),username,password,role,label}); saveUsers(); renderUsersList(); toast("تمت الإضافة");
-};
+function addUserAction(){
+  const name=document.getElementById("uName").value.trim();
+  const pass=document.getElementById("uPass").value;
+  const label=document.getElementById("uLabel").value.trim();
+  const role=document.getElementById("uRole").value;
+  if(!name || !pass) return toast("اكتب الاسم وكلمة المرور");
+  if(users.find(u=>u.username===name)) return toast("الاسم مستخدم");
+  users.push({ id:"u"+Date.now(), username:name, password:pass, role, label:label||name });
+  saveUsers();
+  document.getElementById("uName").value="";
+  document.getElementById("uPass").value="";
+  document.getElementById("uLabel").value="";
+  renderUsersList();
+  toast("✅ تم الحفظ");
+}
 
-(async function init(){
-  try{ const s=JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); if(s){ const f=users.find(u=>u.id===s.id&&u.username===s.username); if(f) currentUser=f; } }catch(e){}
-  await refreshAudioMeta(); registerOfflineSupport();
-  syncHeaderAuth(); renderChapterCombo(); renderDhikrSelect(); renderDhikr();
-  setTimeout(updateStickyOffsets, 50);
-})();
+function refreshAudioTargetSelect(){
+  const sel=document.getElementById("audioTargetDhikrSelect");
+  if(!sel) return;
+  const st=curSec();
+  const items=st.items;
+  const currentId=sel.value;
+  sel.innerHTML="";
+  const placeholder=document.createElement("option");
+  placeholder.value="";
+  placeholder.textContent="— اختر بطاقة —";
+  sel.appendChild(placeholder);
+
+  items.forEach(d=>{
+    const opt=document.createElement("option");
+    opt.value=String(d.id);
+    const textPreview=(d.text||"").replace(/\s+/g," ").slice(0,90);
+    opt.textContent=`${d.chapter?`[${d.chapter}] `:""}${textPreview}${(d.text||"").length>90?"…":""}`;
+    sel.appendChild(opt);
+  });
+
+  if(currentId && items.some(x=>String(x.id)===currentId)){
+    sel.value=currentId;
+  } else {
+    sel.value="";
+  }
+  updateAudioTargetPreview();
+}
+
+function updateAudioTargetPreview(){
+  const sel=document.getElementById("audioTargetDhikrSelect");
+  const recPromptText=document.getElementById("recPromptText");
+  const recPromptDaleel=document.getElementById("recPromptDaleel");
+  const recPromptMeta=document.getElementById("recPromptMeta");
+  const audioTargetBadge=document.getElementById("audioTargetBadge");
+  if(!sel) return;
+  const id=sel.value;
+  if(!id){
+    recPromptText.textContent="اختر بطاقة لعرض الذكر كاملاً هنا.";
+    recPromptDaleel.textContent="";
+    recPromptMeta.textContent="الذكر المحدد للقراءة أثناء التسجيل";
+    if(audioTargetBadge) audioTargetBadge.textContent="";
+    return;
+  }
+  const d=curSec().items.find(x=>String(x.id)===String(id));
+  if(!d){
+    recPromptText.textContent="البطاقة غير موجودة";
+    return;
+  }
+  recPromptText.innerHTML=formatRichDhikr(d.text||"");
+  recPromptDaleel.textContent=d.daleel ? "📚 "+d.daleel : "";
+  recPromptMeta.textContent=`📖 ${d.chapter||""} — العدد: ${d.count||1}`;
+  if(audioTargetBadge) audioTargetBadge.textContent = hasAudio(d.id) ? "🎙️ يوجد صوت مسجّل لهذه البطاقة" : "لا يوجد صوت مسجّل بعد";
+  setPlayerAudioForDhikr(d.id, true).then(ok=>{
+    const player=document.getElementById("audioPlayer");
+    if(player) player.style.display=ok?"block":"none";
+  });
+}
+
+/* Device Filter UI */
+function ensureDeviceFilterUI(){
+  const usersTab=document.getElementById("usersTabBtn");
+  if(!usersTab) return;
+  if(!document.getElementById("devicesTabBtn")){
+    const btn=document.createElement("button");
+    btn.id="devicesTabBtn"; btn.dataset.pane="devicesPane";
+    btn.textContent="📱 الأجهزة"; btn.className="hidden";
+    usersTab.parentElement.appendChild(btn);
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.remove("active"));
+      document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("devicesPane").classList.add("active");
+      renderDevicesList();
+    });
+  }
+  if(!document.getElementById("devicesPane")){
+    const pane=document.createElement("div");
+    pane.id="devicesPane"; pane.className="pane";
+    pane.innerHTML=`
+      <div class="edit-box">
+        <h4 style="margin:0 0 10px;color:var(--accent);">📌 بيانات الجهاز الحالي</h4>
+        <div id="currentDeviceSummary" class="device-summary"></div>
+        <button id="dfCopyCurrentBtn" class="mini">📋 نسخ بيانات الجهاز الحالي</button>
+      </div>
+      <div class="edit-box">
+        <h4 style="margin:0 0 10px;color:var(--accent);">⚙️ وضع الفلترة</h4>
+        <div class="field">
+          <label>اختر الوضع</label>
+          <select id="dfMode">
+            <option value="off">معطّل (الجميع مسموح)</option>
+            <option value="allow">قائمة السماح</option>
+            <option value="deny">قائمة الحظر</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>إضافة جهاز</label>
+          <div class="grid2">
+            <input id="dfNewValue" type="text" placeholder="192.168.1.10 أو fp_abc أو dev_xx">
+            <select id="dfNewType">
+              <option value="auto">تلقائي</option>
+              <option value="ip">IP</option>
+              <option value="fp">Fingerprint</option>
+              <option value="token">Token</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+            <button id="dfAddBtn" class="primary">➕ إضافة</button>
+            <button id="dfAddCurrentBtn" class="gold">📌 إضافة الجهاز الحالي</button>
+            <button id="dfSaveBtn" class="primary">💾 حفظ الإعدادات</button>
+          </div>
+        </div>
+        <div class="info-note" id="dfStatus"></div>
+      </div>
+      <h4 style="color:var(--accent);">📋 الأجهزة المسجّلة</h4>
+      <div id="dfList"></div>`;
+    document.querySelector("#settingsModal .modal-body").appendChild(pane);
+    document.getElementById("dfMode").addEventListener("change",e=>{ deviceFilter.mode=e.target.value; renderDevicesList(); });
+    document.getElementById("dfAddBtn").addEventListener("click",addDeviceEntry);
+    document.getElementById("dfAddCurrentBtn").addEventListener("click",addCurrentDevice);
+    document.getElementById("dfCopyCurrentBtn").addEventListener("click",copyCurrentDeviceInfo);
+    document.getElementById("dfSaveBtn").addEventListener("click",()=>{ saveDeviceFilter(); document.getElementById("dfStatus").textContent="✅ تم الحفظ"; setTimeout(()=>document.getElementById("dfStatus").textContent="",2000); });
+  }
+}
+function saveDeviceFilter(){ try{ localStorage.setItem(DEVICE_FILTER_KEY, JSON.stringify(deviceFilter)); }catch(e){} }
+function getBrowserFingerprint(){
+  const parts=[navigator.userAgent||"", navigator.language||"", navigator.platform||"", `${screen.width}x${screen.height}x${screen.colorDepth}`, Intl.DateTimeFormat().resolvedOptions().timeZone||"", navigator.hardwareConcurrency||0, navigator.deviceMemory||0];
+  let hash=5381; const str=parts.join("|");
+  for(let i=0;i<str.length;i++){ hash=((hash<<5)+hash)+str.charCodeAt(i); hash|=0; }
+  return "fp_"+Math.abs(hash).toString(36);
+}
+function getDeviceToken(){ let token=localStorage.getItem(DEVICE_TOKEN_KEY); if(!token){ token="dev_"+crypto.getRandomValues(new Uint32Array(2)).join(""); localStorage.setItem(DEVICE_TOKEN_KEY, token); } return token; }
+async function getClientIP(){ try{ if(!navigator.onLine) return "offline"; const res=await fetch("https://api.ipify.org?format=json",{cache:"no-store"}); const data=await res.json(); return data.ip||"unknown"; }catch(e){ return "unknown"; } }
+async function isDeviceAllowed(){ if(deviceFilter.mode==="off") return true; const fp=getBrowserFingerprint(), token=getDeviceToken(), ip=await getClientIP(); const list=deviceFilter.mode==="allow" ? deviceFilter.allow : deviceFilter.deny; const matched=list.some(entry=>{ if(!entry) return false; if(entry.ip && entry.ip===ip) return true; if(entry.fp && entry.fp===fp) return true; if(entry.token && entry.token===token) return true; return false; }); return deviceFilter.mode==="allow" ? matched : !matched; }
+async function requireDeviceAllowed(){ if(await isDeviceAllowed()) return true; const ip=await getClientIP(); document.body.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0c1514;color:#f4f7f5;font-family:Tahoma,sans-serif;text-align:center;padding:24px;"><div style="max-width:520px;border:1px solid rgba(200,164,93,.3);border-radius:20px;padding:32px;background:#132220;box-shadow:0 20px 50px rgba(0,0,0,.5);"><h2 style="color:#c8a45d;margin-top:0;">🚫 الوصول مرفوض</h2><p style="line-height:1.9;">هذا الجهاز غير مصرّح له بالوصول إلى التطبيق.</p><hr style="border-color:rgba(200,164,93,.2);margin:18px 0;"><div style="font-size:12px;color:#9fb3ae;text-align:right;direction:ltr;"><div><strong>IP:</strong> ${escapeHtml(ip)}</div><div><strong>FP:</strong> ${escapeHtml(getBrowserFingerprint())}</div><div><strong>Token:</strong> ${escapeHtml(getDeviceToken())}</div></div></div></div>`; throw new Error("ACCESS_DENIED"); }
+async function addDeviceEntry(){ const val=document.getElementById("dfNewValue").value.trim(), type=document.getElementById("dfNewType").value; if(!val) return toast("أدخل قيمة أولاً"); let entry={}; if(type==="ip") entry.ip=val; else if(type==="fp") entry.fp=val; else if(type==="token") entry.token=val; else entry={ ip:val }; const list=deviceFilter.mode==="deny" ? deviceFilter.deny : deviceFilter.allow; list.push(entry); saveDeviceFilter(); document.getElementById("dfNewValue").value=""; renderDevicesList(); toast("✅ تمت الإضافة"); }
+async function addCurrentDevice(){ const entry={ ip:await getClientIP(), fp:getBrowserFingerprint(), token:getDeviceToken(), addedAt:Date.now() }; const list=deviceFilter.mode==="deny" ? deviceFilter.deny : deviceFilter.allow; list.push(entry); saveDeviceFilter(); renderDevicesList(); toast("✅ تمت إضافة الجهاز الحالي"); }
+function renderDevicesList(){ const container=document.getElementById("dfList"); if(!container) return; const list=deviceFilter.mode==="deny" ? deviceFilter.deny : deviceFilter.allow; if(!list.length){ container.innerHTML='<div class="info-note">لا توجد أجهزة مسجّلة.</div>'; return; } container.innerHTML=list.map((e,i)=>`<div class="list-item"><div style="font-size:11px;direction:ltr;text-align:left;">${e.ip?`<div><strong>IP:</strong> ${escapeHtml(e.ip)}</div>`:""}${e.fp?`<div><strong>FP:</strong> ${escapeHtml(e.fp)}</div>`:""}${e.token?`<div><strong>Token:</strong> ${escapeHtml(e.token)}</div>`:""}${e.addedAt?`<div style="color:var(--muted);"><strong>Added:</strong> ${new Date(e.addedAt).toLocaleString("ar")}</div>`:""}</div><button class="mini danger" data-idx="${i}">🗑️ حذف</button></div>`).join(""); container.querySelectorAll("button[data-idx]").forEach(btn=>{ btn.addEventListener("click",()=>{ list.splice(parseInt(btn.dataset.idx,10),1); saveDeviceFilter(); renderDevicesList(); }); }); }
+function renderCurrentDeviceSummary(){ const box=document.getElementById("currentDeviceSummary"); if(!box) return; getClientIP().then(ip=>{ const fp=getBrowserFingerprint(), token=getDeviceToken(); box.innerHTML=`<div class="box"><b>IP</b><span>${escapeHtml(ip)}</span></div><div class="box"><b>Fingerprint</b><span>${escapeHtml(fp)}</span></div><div class="box"><b>Device Token</b><span>${escapeHtml(token)}</span></div><div class="box"><b>الوضع الحالي</b><span>${escapeHtml(deviceFilter.mode)}</span></div>`; }); }
+function copyCurrentDeviceInfo(){ getClientIP().then(ip=>{ const text=`IP: ${ip}\nFP: ${getBrowserFingerprint()}\nToken: ${getDeviceToken()}`; navigator.clipboard.writeText(text).then(()=>toast("📋 تم نسخ بيانات الجهاز")); }); }
+const DEVICE_FILTER_KEY = "hisnDeviceFilterV16", DEVICE_TOKEN_KEY = "hisnDeviceTokenV16";
+let deviceFilter = { mode:"off", allow:[], deny:[] };
+try{ const df=JSON.parse(localStorage.getItem(DEVICE_FILTER_KEY)||"null"); if(df && typeof df==="object") deviceFilter={...deviceFilter, ...df}; }catch(e){}
+
+function bindEvents(){
+  document.querySelectorAll(".section-tab-btn").forEach(btn=>{ btn.addEventListener("click",()=>{ document.querySelectorAll(".section-tab-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); activeSection=btn.dataset.section; topSearchQuery=""; document.getElementById("topSearchInput").value=""; syncHeaderAuth(); renderSelectors(); refreshAudioTargetSelect(); }); });
+  document.getElementById("chapterCombo")?.addEventListener("change",e=>{ curSec().activeChapter=e.target.value; curSec().currentIdx=0; renderSelectors(); });
+  document.getElementById("dhikrSelect")?.addEventListener("change",e=>{ goToItem(parseInt(e.target.value,10)||0); });
+  document.getElementById("topSearchInput")?.addEventListener("input",e=>{ topSearchQuery=e.target.value; renderSelectors(); });
+  document.getElementById("clearTopSearchBtn")?.addEventListener("click",()=>{ topSearchQuery=""; document.getElementById("topSearchInput").value=""; renderSelectors(); });
+  document.getElementById("tasbeehBtn")?.addEventListener("click",incrementCount);
+  document.getElementById("resetBtn")?.addEventListener("click",()=>{ const items=getChapterItems(); if(!items.length) return; const d=items[curSec().currentIdx]; curSec().counts[d.id]=0; renderCurrent(); });
+  document.getElementById("shareBtn")?.addEventListener("click",()=>{ const items=getChapterItems(); if(!items.length) return; const d=items[curSec().currentIdx]; if(navigator.share) navigator.share({ title:"ذكر", text:d.text }).catch(()=>{}); else navigator.clipboard.writeText(d.text).then(()=>toast("تم النسخ")); });
+  document.getElementById("repeatToggleBtn")?.addEventListener("click",()=>{ autoRepeatCurrent=!autoRepeatCurrent; document.getElementById("repeatToggleBtn").textContent=`تكرار: ${autoRepeatCurrent?"نعم":"لا"}`; });
+  document.getElementById("favToggleBtn")?.addEventListener("click",()=>{ const items=getChapterItems(); if(!items.length) return; const d=items[curSec().currentIdx]; const st=curSec(); const id=String(d.id); if(st.favorites.includes(id)) st.favorites=st.favorites.filter(x=>x!==id); else st.favorites.push(id); saveSection(); renderCurrent(); });
+  document.getElementById("prevBtn")?.addEventListener("click",goPrev);
+  document.getElementById("nextBtn")?.addEventListener("click",goNext);
+  document.getElementById("footerPrevBtn")?.addEventListener("click",goPrev);
+  document.getElementById("footerNextBtn")?.addEventListener("click",goNext);
+  document.getElementById("autoAdvanceBtn")?.addEventListener("click",()=>{ autoAdvanceEnabled=!autoAdvanceEnabled; savePrefs(); syncHeaderAuth(); });
+  document.getElementById("openLoginBtn")?.addEventListener("click",()=>openModal("loginModal"));
+  document.getElementById("closeLoginBtn")?.addEventListener("click",()=>closeModal("loginModal"));
+  document.getElementById("loginSubmitBtn")?.addEventListener("click",doLogin);
+  document.getElementById("loginPass")?.addEventListener("keypress",e=>{ if(e.key==="Enter") doLogin(); });
+  document.getElementById("toggleLoginPassBtn")?.addEventListener("click",()=>{ const p=document.getElementById("loginPass"); p.type = p.type==="password" ? "text" : "password"; });
+  document.getElementById("logoutBtn")?.addEventListener("click",doLogout);
+  document.getElementById("openSettingsBtn")?.addEventListener("click",()=>{ ensureDeviceFilterUI(); openModal("settingsModal"); renderChapterManageList(); renderDhikrManageList(); renderUsersList(); const sel=document.getElementById("existingChapterSelect"); if(sel) sel.innerHTML=getChapters().map(ch=>`<option value="${escapeHtml(ch)}">${escapeHtml(ch)}</option>`).join(""); refreshAudioTargetSelect(); });
+  document.getElementById("closeSettingsBtn")?.addEventListener("click",()=>closeModal("settingsModal"));
+  document.querySelectorAll("#settingsModal .tabs button").forEach(btn=>{ btn.addEventListener("click",()=>{ const paneId=btn.dataset.pane; if(!paneId) return; document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.remove("active")); document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.remove("active")); btn.classList.add("active"); document.getElementById(paneId)?.classList.add("active"); if(paneId==="devicesPane") renderDevicesList(); if(paneId==="audioPane") refreshAudioTargetSelect(); }); });
+  document.getElementById("saveChapterBtn")?.addEventListener("click",saveChapterAction);
+  document.getElementById("cancelEditChapterBtn")?.addEventListener("click",()=>{ editingChapterName=null; document.getElementById("chapterNameInput").value=""; document.getElementById("chapterFormTitle").textContent="➕ إضافة تبويب جديد"; document.getElementById("cancelEditChapterBtn").classList.add("hidden"); });
+  document.getElementById("chapterSearchInput")?.addEventListener("input",renderChapterManageList);
+  document.getElementById("saveDhikrBtn")?.addEventListener("click",saveDhikrAction);
+  document.getElementById("cancelEditDhikrBtn")?.addEventListener("click",()=>{ editingDhikrId=null; document.getElementById("newText").value=""; document.getElementById("newDaleel").value=""; document.getElementById("newComment").value=""; document.getElementById("newCount").value=1; document.getElementById("dhikrFormTitle").textContent="➕ إضافة بطاقة جديدة"; document.getElementById("cancelEditDhikrBtn").classList.add("hidden"); });
+  document.getElementById("dhikrSearchInput")?.addEventListener("input",renderDhikrManageList);
+  document.getElementById("addUserBtn")?.addEventListener("click",addUserAction);
+  document.getElementById("audioTargetDhikrSelect")?.addEventListener("change",updateAudioTargetPreview);
+  document.getElementById("exportJsonBtn")?.addEventListener("click",()=>{ const st=curSec(); const data={ section:activeSection, chapters:st.chapters, items:st.items, favorites:st.favorites }; const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`${activeSection}-export.json`; a.click(); toast("📤 تم التصدير"); });
+  document.getElementById("importJsonInput")?.addEventListener("change",e=>{ const file=e.target.files?.[0]; if(!file) return; const reader=new FileReader(); reader.onload=()=>{ try{ const data=JSON.parse(String(reader.result)); const st=curSec(); if(Array.isArray(data.chapters)) st.chapters=Array.from(new Set([...st.chapters, ...data.chapters])); if(Array.isArray(data.items)) mergeBundleIntoSection(st, {items:data.items}); if(Array.isArray(data.favorites)) st.favorites=Array.from(new Set([...st.favorites, ...data.favorites.map(String)])); saveSection(); renderSelectors(); renderDhikrManageList(); toast("📥 تم الاستيراد"); }catch(err){ toast("ملف JSON غير صالح"); } }; reader.readAsText(file); e.target.value=""; });
+}
+
+document.addEventListener("DOMContentLoaded", async ()=>{
+  try{ await requireDeviceAllowed(); }catch(e){ return; }
+  try{ const sess=JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); if(sess && sess.username){ const found=users.find(u=>u.username===sess.username); if(found) currentUser=found; } }catch(e){}
+  syncHeaderAuth();
+  updateStickyOffsets();
+  registerOfflineSupport();
+  await refreshAudioMeta();
+  ensureDeviceFilterUI();
+  renderSelectors();
+  bindEvents();
+});
 </script>
 </body>
 </html>
