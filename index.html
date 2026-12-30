@@ -255,7 +255,7 @@
       <button id="loginSubmitBtn" class="primary" style="width:100%;">دخول</button>
     </div>
     <div class="modal-footer">
-      <span>صلاحيات الدخول المحلية</span>
+      <span>صلاحيات الدخول المحلية والسحابية</span>
       <button type="button" class="mini" onclick="document.getElementById('closeLoginBtn').click()">إغلاق</button>
     </div>
   </div>
@@ -374,7 +374,7 @@
       </div>
     </div>
     <div class="modal-footer">
-      <span id="settingsFooterNote">التعديلات والأصوات تُحفظ محلياً (IndexedDB / localStorage)</span>
+      <span id="settingsFooterNote">التعديلات والأصوات تُحفظ محلياً وتُزامن مع Firebase</span>
       <button type="button" class="mini" onclick="document.getElementById('closeSettingsBtn').click()">إغلاق</button>
     </div>
   </div>
@@ -394,8 +394,8 @@ const USO_BUNDLE = {"section": "uso", "chapters": ["1. مَسَائِلُ يَج
 const TAJ_BUNDLE = {"section": "taj", "chapters": ["1. ما هو التجويد وما حكمه؟", "2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ"], "items": [{"id": "taj_1", "chapter": "1. ما هو التجويد وما حكمه؟", "text": "التجويد لغةً: التحسين، واصطلاحاً: إخراج كل حرف من مخرجه مع إعطائه حقه من الصفات اللازمة له.", "count": 1, "daleel": "", "comment": ""}], "favorites": []};
 
 const DEFAULT_USERS = [
-  { id:"u1", username:"admin", password:"admin", role:"admin", label:"المدير" },
-  { id:"u2", username:"editor", password:"editor", role:"editor", label:"محرر" }
+  { id:"u1", username:"admin", password:"admin", role:"admin", label:"المدير", updatedAt:0 },
+  { id:"u2", username:"editor", password:"editor", role:"editor", label:"محرر", updatedAt:0 }
 ];
 const ROLE_PERMS = {
   admin:{ canSettings:true, canManageUsers:true, label:"المدير" },
@@ -409,6 +409,7 @@ const SECTIONS = {
   taj:  { key:"taj",  title:"أحكام التجويد", icon:"🎙️", chapters: [...TAJ_BUNDLE.chapters] }
 };
 const USERS_KEY="hisnUsersV16", SESSION_KEY="hisnSessionV16", PREFS_KEY="hisnPrefsV16";
+const PENDING_SYNC_KEY="hisnPendingSyncV16";
 const DB_NAME="EncyclopediaAudioDB_V16", AUDIO_STORE="audioFiles";
 const FAV_CHAPTER_VALUE="__FAVORITES__";
 const DEVICE_FILTER_KEY = "hisnDeviceFilterV16";
@@ -416,9 +417,10 @@ const DEVICE_TOKEN_KEY  = "hisnDeviceTokenV16";
 
 let activeSection="hisn", sectionState={}, users=[...DEFAULT_USERS], currentUser=null;
 let autoRepeatCurrent=false, autoAdvanceEnabled=true, topSearchQuery="";
-let mediaRecorder=null, chunks=[], audioMeta={};
+let mediaRecorder=null, chunks=[], audioMeta={}, readerAudioEl=null, readerObjectUrl=null;
 let editingChapterName=null, editingDhikrId=null, editingUserId=null, activeObjectUrl=null, dbInstance=null;
-let deviceFilter = { mode:"off", allow:[], deny:[] };
+let deviceFilter = { mode:"off", allow:[], deny:[], updatedAt:0 };
+let pendingCloudOps = [];
 
 /* ============================================================
    [3] دوال مساعدة
@@ -480,7 +482,11 @@ try{ const u=JSON.parse(localStorage.getItem(USERS_KEY)||"null"); if(Array.isArr
 try{ const p=JSON.parse(localStorage.getItem(PREFS_KEY)||"{}"); if(typeof p.autoAdvance==="boolean") autoAdvanceEnabled=p.autoAdvance; }catch(e){}
 try{
   const df=JSON.parse(localStorage.getItem(DEVICE_FILTER_KEY)||"null");
-  if(df && typeof df==="object") deviceFilter={...deviceFilter, ...df};
+  if(df && typeof df==="object") deviceFilter={ mode:"off", allow:[], deny:[], updatedAt:0, ...df };
+}catch(e){}
+try{
+  const pq=JSON.parse(localStorage.getItem(PENDING_SYNC_KEY)||"[]");
+  if(Array.isArray(pq)) pendingCloudOps=pq;
 }catch(e){}
 
 function curSec(){ return sectionState[activeSection]; }
@@ -494,9 +500,10 @@ function saveSection(k=activeSection){
 }
 function saveUsers(){ try{ localStorage.setItem(USERS_KEY,JSON.stringify(users)); }catch(e){} }
 function savePrefs(){ try{ localStorage.setItem(PREFS_KEY,JSON.stringify({autoAdvance:autoAdvanceEnabled})); }catch(e){} }
+function savePendingOps(){ try{ localStorage.setItem(PENDING_SYNC_KEY,JSON.stringify(pendingCloudOps)); }catch(e){} }
 
 /* ============================================================
-   [5] Firebase
+   [5] Firebase + قائمة انتظار الأوفلاين
    ============================================================ */
 function isCloudConfigured(){
   if(typeof CLOUD_DB_URL !== "string") return false;
@@ -505,21 +512,69 @@ function isCloudConfigured(){
   return /^https:\/\/[a-z0-9-]+(-default-rtdb)?\.[a-z0-9-]+\.firebasedatabase\.app\/?$/i.test(u) ||
          /^https:\/\/[a-z0-9-]+\.firebaseio\.com\/?$/i.test(u);
 }
+function cloudBaseUrl(){ return CLOUD_DB_URL.trim().replace(/\/$/,""); }
+
+function enqueueCloudOp(path, method, payload){
+  const normalizedPath = String(path).replace(/^\/+/,"");
+  pendingCloudOps = pendingCloudOps.filter(op => !(op.path === normalizedPath && op.method === "PUT" && method === "PUT"));
+  pendingCloudOps.push({ path: normalizedPath, method, payload: payload ?? null, queuedAt: Date.now() });
+  savePendingOps();
+}
+
+async function sendCloudRequest(path, method, payload){
+  const normalizedPath = String(path).replace(/^\/+/,"");
+  const url = `${cloudBaseUrl()}/${normalizedPath}.json`;
+  const opts = { method, headers: { "Content-Type": "application/json" } };
+  if(method !== "DELETE") opts.body = JSON.stringify(payload);
+  const res = await fetch(url, opts);
+  if(!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res;
+}
+
+async function writeCloudWithOfflineQueue(path, method, payload){
+  if(!isCloudConfigured()) return false;
+  if(!navigator.onLine){
+    enqueueCloudOp(path, method, payload);
+    return false;
+  }
+  try{
+    await sendCloudRequest(path, method, payload);
+    return true;
+  }catch(e){
+    enqueueCloudOp(path, method, payload);
+    return false;
+  }
+}
+
+async function syncPendingCloudOps(showToast=false){
+  if(!isCloudConfigured() || !navigator.onLine || !pendingCloudOps.length) return 0;
+  const remaining = [];
+  let syncedCount = 0;
+  for(const op of pendingCloudOps){
+    try{
+      await sendCloudRequest(op.path, op.method, op.payload);
+      syncedCount++;
+    }catch(e){
+      remaining.push(op);
+    }
+  }
+  pendingCloudOps = remaining;
+  savePendingOps();
+  if(showToast && syncedCount > 0) toast(`☁️ تمت مزامنة ${syncedCount} عملية معلّقة`);
+  renderCurrentDeviceSummary();
+  return syncedCount;
+}
+
 async function syncSectionToCloud(secKey=activeSection){
   const st=sectionState[secKey];
-  if(!st || !isCloudConfigured() || !navigator.onLine) return false;
-  try{
-    const payload={ section:secKey, chapters:st.chapters, items:st.items, favorites:st.favorites, updatedAt:Date.now() };
-    const res=await fetch(`${CLOUD_DB_URL.trim().replace(/\/$/,"")}/encyclopedia/${secKey}.json`,{
-      method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)
-    });
-    return res.ok;
-  }catch(e){ return false; }
+  if(!st || !isCloudConfigured()) return false;
+  const payload={ section:secKey, chapters:st.chapters, items:st.items, favorites:st.favorites, updatedAt:Date.now() };
+  return writeCloudWithOfflineQueue(`encyclopedia/${secKey}`, "PUT", payload);
 }
 async function pullSectionFromCloud(secKey=activeSection){
   if(!isCloudConfigured() || !navigator.onLine) return false;
   try{
-    const res=await fetch(`${CLOUD_DB_URL.trim().replace(/\/$/,"")}/encyclopedia/${secKey}.json`);
+    const res=await fetch(`${cloudBaseUrl()}/encyclopedia/${secKey}.json`);
     if(!res.ok) return false;
     const remote=await res.json();
     if(!remote || !Array.isArray(remote.items)) return false;
@@ -538,8 +593,90 @@ async function persistAndSync(secKey=activeSection, notifyCloudFail=false){
   if(!isCloudConfigured()){ if(notifyCloudFail) toast("حُفظ محلياً"); return false; }
   const ok=await syncSectionToCloud(secKey);
   if(ok) toast("تم الحفظ والمزامنة");
-  else if(notifyCloudFail) toast("حُفظ محلياً (تعذّر الرفع)");
+  else if(notifyCloudFail) toast("حُفظ محلياً (سيُرفع عند الاتصال)");
   return ok;
+}
+
+function normalizeUsersList(list){
+  const byId = new Map();
+  (list||[]).forEach(u=>{
+    if(!u || !u.username) return;
+    const item = {
+      id: String(u.id || ("u_" + u.username)),
+      username: String(u.username),
+      password: String(u.password ?? ""),
+      role: ROLE_PERMS[u.role] ? u.role : "user",
+      label: String(u.label || u.username),
+      updatedAt: Number(u.updatedAt || 0)
+    };
+    const prev = byId.get(item.id);
+    if(!prev || item.updatedAt >= prev.updatedAt) byId.set(item.id, item);
+  });
+  return Array.from(byId.values());
+}
+
+async function syncUsersToCloud(){
+  const payload = users.map(u=>({ ...u, updatedAt: Number(u.updatedAt || Date.now()) }));
+  return writeCloudWithOfflineQueue("users", "PUT", payload);
+}
+
+async function pullUsersFromCloud(){
+  if(!isCloudConfigured() || !navigator.onLine) return false;
+  try{
+    const res = await fetch(`${cloudBaseUrl()}/users.json`, { cache:"no-store" });
+    if(!res.ok) return false;
+    const remote = await res.json();
+    if(!remote) return false;
+    const remoteArr = Array.isArray(remote) ? remote : Object.values(remote);
+    if(!remoteArr.length) return false;
+    const hasPendingUsers = pendingCloudOps.some(op => op.path === "users");
+    const merged = hasPendingUsers ? normalizeUsersList([...remoteArr, ...users]) : normalizeUsersList(remoteArr);
+    if(merged.length){
+      users = merged;
+      saveUsers();
+      if(currentUser){
+        const refreshed = users.find(u => u.id === currentUser.id || u.username === currentUser.username);
+        if(refreshed) currentUser = { ...refreshed };
+      }
+      renderUsersList();
+      syncHeaderAuth();
+    }
+    return true;
+  }catch(e){ return false; }
+}
+
+async function syncDeviceFilterToCloud(){
+  const payload = {
+    mode: deviceFilter.mode || "off",
+    allow: Array.isArray(deviceFilter.allow) ? deviceFilter.allow : [],
+    deny: Array.isArray(deviceFilter.deny) ? deviceFilter.deny : [],
+    updatedAt: Number(deviceFilter.updatedAt || Date.now())
+  };
+  deviceFilter.updatedAt = payload.updatedAt;
+  saveDeviceFilter();
+  return writeCloudWithOfflineQueue("deviceFilter", "PUT", payload);
+}
+
+async function pullDeviceFilterFromCloud(){
+  if(!isCloudConfigured() || !navigator.onLine) return false;
+  try{
+    const res = await fetch(`${cloudBaseUrl()}/deviceFilter.json`, { cache:"no-store" });
+    if(!res.ok) return false;
+    const remote = await res.json();
+    if(!remote || typeof remote !== "object") return false;
+    const hasPendingFilter = pendingCloudOps.some(op => op.path === "deviceFilter");
+    if(hasPendingFilter && Number(deviceFilter.updatedAt || 0) > Number(remote.updatedAt || 0)) return false;
+    deviceFilter = {
+      mode: ["off","allow","deny"].includes(remote.mode) ? remote.mode : "off",
+      allow: Array.isArray(remote.allow) ? remote.allow : [],
+      deny: Array.isArray(remote.deny) ? remote.deny : [],
+      updatedAt: Number(remote.updatedAt || Date.now())
+    };
+    saveDeviceFilter();
+    renderDevicesList();
+    renderCurrentDeviceSummary();
+    return true;
+  }catch(e){ return false; }
 }
 
 /* ============================================================
@@ -606,6 +743,27 @@ async function setPlayerAudioForDhikr(id, showIfAllowed=false){
   if(showIfAllowed && canSettings()) player.style.display="block";
   return true;
 }
+async function playDhikrAudio(id){
+  const statusEl=document.getElementById("readerAudioStatus");
+  if(!id || !hasAudio(id)){
+    if(statusEl) statusEl.textContent="لا يوجد صوت مسجّل لهذه البطاقة";
+    toast("لا يوجد صوت مسجّل لهذه البطاقة");
+    return;
+  }
+  const blob=await getAudioBlob(id);
+  if(!blob){
+    if(statusEl) statusEl.textContent="تعذّر تحميل الملف الصوتي";
+    return;
+  }
+  if(readerAudioEl){ readerAudioEl.pause(); }
+  if(readerObjectUrl){ URL.revokeObjectURL(readerObjectUrl); }
+  readerObjectUrl=URL.createObjectURL(blob);
+  readerAudioEl=new Audio(readerObjectUrl);
+  if(statusEl) statusEl.textContent="جارٍ التشغيل...";
+  readerAudioEl.onended=()=>{ if(statusEl) statusEl.textContent="انتهى التشغيل"; };
+  readerAudioEl.onerror=()=>{ if(statusEl) statusEl.textContent="خطأ أثناء التشغيل"; };
+  readerAudioEl.play().catch(()=>{ if(statusEl) statusEl.textContent="اضغط مرة أخرى للتشغيل"; });
+}
 
 /* ============================================================
    [7] Sticky + Offline
@@ -620,9 +778,20 @@ window.addEventListener("resize", updateStickyOffsets);
 
 function registerOfflineSupport(){
   const badge=document.getElementById("offlineBadge");
-  const syncNet=()=>{ badge.textContent=navigator.onLine?"متصل":"أوفلاين"; };
-  window.addEventListener("online",()=>{ syncNet(); syncSectionToCloud(activeSection); });
-  window.addEventListener("offline",syncNet); syncNet();
+  const syncNet=()=>{
+    const q = pendingCloudOps.length ? ` (${pendingCloudOps.length})` : "";
+    badge.textContent = navigator.onLine ? `متصل${q}` : `أوفلاين${q}`;
+  };
+  window.addEventListener("online", async ()=>{
+    syncNet();
+    await syncPendingCloudOps(true);
+    await syncSectionToCloud(activeSection);
+    await pullUsersFromCloud();
+    await pullDeviceFilterFromCloud();
+    syncNet();
+  });
+  window.addEventListener("offline", syncNet);
+  syncNet();
   if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")){
     navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
   }
@@ -683,7 +852,14 @@ function getBrowserFingerprint(){
 }
 function getDeviceToken(){ let token=localStorage.getItem(DEVICE_TOKEN_KEY); if(!token){ token="dev_"+crypto.getRandomValues(new Uint32Array(2)).join(""); localStorage.setItem(DEVICE_TOKEN_KEY, token); } return token; }
 async function getClientIP(){ try{ if(!navigator.onLine) return "offline"; const res=await fetch("https://api.ipify.org?format=json",{cache:"no-store"}); const data=await res.json(); return data.ip||"unknown"; }catch(e){ return "unknown"; } }
-async function isDeviceAllowed(){ if(deviceFilter.mode==="off") return true; const fp=getBrowserFingerprint(), token=getDeviceToken(), ip=await getClientIP(); const list=deviceFilter.mode==="allow" ? deviceFilter.allow : deviceFilter.deny; const matched=list.some(entry=>{ if(!entry) return false; if(entry.ip && entry.ip===ip) return true; if(entry.fp && entry.fp===fp) return true; if(entry.token && entry.token===token) return true; return false; }); return deviceFilter.mode==="allow" ? matched : !matched; }
+async function isDeviceAllowed(){
+  if(deviceFilter.mode==="off") return true;
+  if(currentUser && currentUser.role==="admin") return true;
+  const fp=getBrowserFingerprint(), token=getDeviceToken(), ip=await getClientIP();
+  const list=deviceFilter.mode==="allow" ? deviceFilter.allow : deviceFilter.deny;
+  const matched=list.some(entry=>{ if(!entry) return false; if(entry.ip && entry.ip===ip) return true; if(entry.fp && entry.fp===fp) return true; if(entry.token && entry.token===token) return true; return false; });
+  return deviceFilter.mode==="allow" ? matched : !matched;
+}
 async function requireDeviceAllowed(){ if(await isDeviceAllowed()) return true; const ip=await getClientIP(); document.body.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0c1514;color:#f4f7f5;font-family:Tahoma,sans-serif;text-align:center;padding:24px;"><div style="max-width:520px;border:1px solid rgba(200,164,93,.3);border-radius:20px;padding:32px;background:#132220;box-shadow:0 20px 50px rgba(0,0,0,.5);"><h2 style="color:#c8a45d;margin-top:0;">🚫 الوصول مرفوض</h2><p style="line-height:1.9;">هذا الجهاز غير مصرّح له بالوصول إلى التطبيق.</p><hr style="border-color:rgba(200,164,93,.2);margin:18px 0;"><div style="font-size:12px;color:#9fb3ae;text-align:right;direction:ltr;"><div><strong>IP:</strong> ${escapeHtml(ip)}</div><div><strong>FP:</strong> ${escapeHtml(getBrowserFingerprint())}</div><div><strong>Token:</strong> ${escapeHtml(getDeviceToken())}</div></div></div></div>`; throw new Error("ACCESS_DENIED"); }
 
 /* ============================================================
@@ -697,11 +873,12 @@ function ensureDeviceFilterUI(){
     btn.id="devicesTabBtn"; btn.dataset.pane="devicesPane";
     btn.textContent="📱 الأجهزة"; btn.className="hidden";
     usersTab.parentElement.appendChild(btn);
-    btn.addEventListener("click",()=>{
+    btn.addEventListener("click",async ()=>{
       document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.remove("active"));
       document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("devicesPane").classList.add("active");
+      await pullDeviceFilterFromCloud();
       renderDevicesList();
       renderCurrentDeviceSummary();
     });
@@ -711,9 +888,12 @@ function ensureDeviceFilterUI(){
     pane.id="devicesPane"; pane.className="pane";
     pane.innerHTML=`
       <div class="edit-box">
-        <h4 style="margin:0 0 10px;color:var(--accent);">📌 بيانات الجهاز الحالي</h4>
+        <h4 style="margin:0 0 10px;color:var(--accent);">📌 بيانات الجهاز الحالي وحالة المزامنة</h4>
         <div id="currentDeviceSummary" class="device-summary"></div>
-        <button id="dfCopyCurrentBtn" class="mini">📋 نسخ بيانات الجهاز الحالي</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="dfCopyCurrentBtn" class="mini">📋 نسخ بيانات الجهاز الحالي</button>
+          <button id="dfSyncNowBtn" class="mini gold">☁️ مزامنة الآن</button>
+        </div>
       </div>
       <div class="edit-box">
         <h4 style="margin:0 0 10px;color:var(--accent);">⚙️ وضع الفلترة</h4>
@@ -739,7 +919,7 @@ function ensureDeviceFilterUI(){
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
             <button id="dfAddBtn" class="primary">➕ إضافة</button>
             <button id="dfAddCurrentBtn" class="gold">📌 إضافة الجهاز الحالي</button>
-            <button id="dfSaveBtn" class="primary">💾 حفظ الإعدادات</button>
+            <button id="dfSaveBtn" class="primary">💾 حفظ ومزامنة الإعدادات</button>
           </div>
         </div>
         <div class="info-note" id="dfStatus"></div>
@@ -747,34 +927,87 @@ function ensureDeviceFilterUI(){
       <h4 style="color:var(--accent);">📋 الأجهزة المسجّلة</h4>
       <div id="dfList"></div>`;
     document.querySelector("#settingsModal .modal-body").appendChild(pane);
-    document.getElementById("dfMode").addEventListener("change",e=>{ deviceFilter.mode=e.target.value; renderDevicesList(); });
+    document.getElementById("dfMode").addEventListener("change",async e=>{
+      deviceFilter.mode=e.target.value;
+      deviceFilter.updatedAt=Date.now();
+      saveDeviceFilter();
+      await syncDeviceFilterToCloud();
+      renderDevicesList();
+      renderCurrentDeviceSummary();
+    });
     document.getElementById("dfAddBtn").addEventListener("click",addDeviceEntry);
     document.getElementById("dfAddCurrentBtn").addEventListener("click",addCurrentDevice);
     document.getElementById("dfCopyCurrentBtn").addEventListener("click",copyCurrentDeviceInfo);
-    document.getElementById("dfSaveBtn").addEventListener("click",()=>{ saveDeviceFilter(); document.getElementById("dfStatus").textContent="✅ تم الحفظ"; setTimeout(()=>document.getElementById("dfStatus").textContent="",2000); });
+    document.getElementById("dfSyncNowBtn").addEventListener("click",async ()=>{
+      await syncPendingCloudOps(false);
+      await pullDeviceFilterFromCloud();
+      const ok = await syncDeviceFilterToCloud();
+      document.getElementById("dfStatus").textContent = ok ? "☁️ تمت المزامنة مع Firebase" : "💾 محفوظ محلياً (في انتظار الاتصال)";
+      renderCurrentDeviceSummary();
+    });
+    document.getElementById("dfSaveBtn").addEventListener("click",async ()=>{
+      deviceFilter.updatedAt=Date.now();
+      saveDeviceFilter();
+      const ok = await syncDeviceFilterToCloud();
+      document.getElementById("dfStatus").textContent = ok ? "✅ تم الحفظ والمزامنة مع Firebase" : "✅ تم الحفظ محلياً (سيُزامن عند الاتصال)";
+      renderCurrentDeviceSummary();
+      setTimeout(()=>document.getElementById("dfStatus").textContent="",2500);
+    });
   }
 }
 async function renderCurrentDeviceSummary(){
   const box=document.getElementById("currentDeviceSummary"); if(!box) return;
   const ip=await getClientIP(), fp=getBrowserFingerprint(), token=getDeviceToken();
-  box.innerHTML=`<div class="box"><b>IP</b><span>${escapeHtml(ip)}</span></div><div class="box"><b>Fingerprint</b><span>${escapeHtml(fp)}</span></div><div class="box"><b>Device Token</b><span>${escapeHtml(token)}</span></div><div class="box"><b>الوضع الحالي</b><span>${escapeHtml(deviceFilter.mode)}</span></div>`;
+  box.innerHTML=`<div class="box"><b>IP</b><span>${escapeHtml(ip)}</span></div><div class="box"><b>Fingerprint</b><span>${escapeHtml(fp)}</span></div><div class="box"><b>Device Token</b><span>${escapeHtml(token)}</span></div><div class="box"><b>الوضع / المعلّق</b><span>${escapeHtml(deviceFilter.mode)} / ${pendingCloudOps.length}</span></div>`;
 }
 function copyCurrentDeviceInfo(){ getClientIP().then(ip=>{ const text=`IP: ${ip}\nFP: ${getBrowserFingerprint()}\nToken: ${getDeviceToken()}`; navigator.clipboard.writeText(text).then(()=>toast("📋 تم نسخ بيانات الجهاز")); }); }
 async function addDeviceEntry(){
   const val=document.getElementById("dfNewValue").value.trim(), type=document.getElementById("dfNewType").value;
   if(!val) return toast("أدخل قيمة أولاً");
-  let entry={}; if(type==="ip") entry.ip=val; else if(type==="fp") entry.fp=val; else if(type==="token") entry.token=val; else entry={ ip:val };
+  let entry={ addedAt:Date.now() };
+  if(type==="ip") entry.ip=val;
+  else if(type==="fp") entry.fp=val;
+  else if(type==="token") entry.token=val;
+  else if(val.startsWith("fp_")) entry.fp=val;
+  else if(val.startsWith("dev_")) entry.token=val;
+  else entry.ip=val;
   const list=deviceFilter.mode==="deny" ? deviceFilter.deny : deviceFilter.allow;
-  list.push(entry); saveDeviceFilter(); document.getElementById("dfNewValue").value=""; renderDevicesList(); toast("✅ تمت الإضافة");
+  list.push(entry);
+  deviceFilter.updatedAt=Date.now();
+  saveDeviceFilter();
+  const ok = await syncDeviceFilterToCloud();
+  document.getElementById("dfNewValue").value="";
+  renderDevicesList();
+  renderCurrentDeviceSummary();
+  toast(ok ? "✅ تمت الإضافة والمزامنة" : "✅ تمت الإضافة محلياً");
 }
-async function addCurrentDevice(){ const entry={ ip:await getClientIP(), fp:getBrowserFingerprint(), token:getDeviceToken(), addedAt:Date.now() }; const list=deviceFilter.mode==="deny" ? deviceFilter.deny : deviceFilter.allow; list.push(entry); saveDeviceFilter(); renderDevicesList(); toast("✅ تمت إضافة الجهاز الحالي"); }
+async function addCurrentDevice(){
+  const entry={ ip:await getClientIP(), fp:getBrowserFingerprint(), token:getDeviceToken(), addedAt:Date.now() };
+  const list=deviceFilter.mode==="deny" ? deviceFilter.deny : deviceFilter.allow;
+  list.push(entry);
+  deviceFilter.updatedAt=Date.now();
+  saveDeviceFilter();
+  const ok = await syncDeviceFilterToCloud();
+  renderDevicesList();
+  renderCurrentDeviceSummary();
+  toast(ok ? "✅ تمت الإضافة والمزامنة" : "✅ تمت الإضافة محلياً");
+}
 function renderDevicesList(){
   const container=document.getElementById("dfList"); if(!container) return;
   const modeSel=document.getElementById("dfMode"); if(modeSel) modeSel.value=deviceFilter.mode;
   const list=deviceFilter.mode==="deny" ? deviceFilter.deny : deviceFilter.allow;
   if(!list.length){ container.innerHTML='<div class="info-note">لا توجد أجهزة مسجّلة.</div>'; return; }
   container.innerHTML=list.map((e,i)=>`<div class="list-item"><div style="font-size:11px;direction:ltr;text-align:left;">${e.ip?`<div><strong>IP:</strong> ${escapeHtml(e.ip)}</div>`:""}${e.fp?`<div><strong>FP:</strong> ${escapeHtml(e.fp)}</div>`:""}${e.token?`<div><strong>Token:</strong> ${escapeHtml(e.token)}</div>`:""}${e.addedAt?`<div style="color:var(--muted);"><strong>Added:</strong> ${new Date(e.addedAt).toLocaleString("ar")}</div>`:""}</div><button class="mini danger" data-idx="${i}">🗑️ حذف</button></div>`).join("");
-  container.querySelectorAll("button[data-idx]").forEach(btn=>{ btn.addEventListener("click",()=>{ list.splice(parseInt(btn.dataset.idx,10),1); saveDeviceFilter(); renderDevicesList(); }); });
+  container.querySelectorAll("button[data-idx]").forEach(btn=>{
+    btn.addEventListener("click",async ()=>{
+      list.splice(parseInt(btn.dataset.idx,10),1);
+      deviceFilter.updatedAt=Date.now();
+      saveDeviceFilter();
+      await syncDeviceFilterToCloud();
+      renderDevicesList();
+      renderCurrentDeviceSummary();
+    });
+  });
 }
 function initDeviceFilterUI(){ ensureDeviceFilterUI(); const btn=document.getElementById("devicesTabBtn"); if(btn) btn.classList.toggle("hidden", !canManageUsers()); }
 
@@ -796,6 +1029,15 @@ function syncHeaderAuth(){
   if(logoutBtn) logoutBtn.classList.toggle("hidden", !logged);
   const usersTab=document.getElementById("usersTabBtn"); if(usersTab) usersTab.classList.toggle("hidden", !canManageUsers());
   const devicesTab=document.getElementById("devicesTabBtn"); if(devicesTab) devicesTab.classList.toggle("hidden", !canManageUsers());
+  if(!canSettings()){
+    closeModal("settingsModal");
+  } else if(!canManageUsers()){
+    const activePane=document.querySelector("#settingsModal .pane.active");
+    if(activePane && (activePane.id==="usersPane" || activePane.id==="devicesPane")){
+      document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.toggle("active", b.dataset.pane==="tabsPane"));
+      document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.toggle("active", p.id==="tabsPane"));
+    }
+  }
 }
 function renderChapters(){
   const combo=document.getElementById("chapterCombo"); if(!combo) return;
@@ -820,6 +1062,7 @@ function renderCurrent(){
     document.getElementById("commentBox").classList.add("hidden");
     document.getElementById("chapterBadge").textContent=st.activeChapter===FAV_CHAPTER_VALUE?"⭐ المفضلة":st.activeChapter;
     document.getElementById("indexLabel").textContent="0 / 0";
+    document.getElementById("readerAudioBox").classList.add("hidden");
     return;
   }
   if(st.currentIdx>=items.length) st.currentIdx=0;
@@ -838,7 +1081,12 @@ function renderCurrent(){
   document.getElementById("progressBar").style.width=pct+"%";
   const favBtn=document.getElementById("favToggleBtn");
   if(isFavorite(d.id)){ favBtn.textContent="⭐ مفضلة"; favBtn.classList.add("fav-active"); } else { favBtn.textContent="☆ مفضلة"; favBtn.classList.remove("fav-active"); }
-  setPlayerAudioForDhikr(d.id, false).then(ok=>{ const box=document.getElementById("readerAudioBox"); if(ok){ box.classList.remove("hidden"); } else { box.classList.add("hidden"); } });
+  setPlayerAudioForDhikr(d.id, false).then(ok=>{
+    const box=document.getElementById("readerAudioBox");
+    const statusEl=document.getElementById("readerAudioStatus");
+    if(ok){ box.classList.remove("hidden"); if(statusEl) statusEl.textContent="صوت متاح"; }
+    else { box.classList.add("hidden"); }
+  });
 }
 function renderSelectors(){ renderChapters(); renderDhikrSelect(); renderCurrent(); }
 
@@ -881,35 +1129,45 @@ function incrementCount(){
 function openModal(id){ document.getElementById(id)?.classList.add("open"); }
 function closeModal(id){ document.getElementById(id)?.classList.remove("open"); }
 
-function doLogin(){
+async function doLogin(){
   const u=document.getElementById("loginUser").value.trim(), p=document.getElementById("loginPass").value, err=document.getElementById("loginError");
   err.textContent="";
+  await pullUsersFromCloud();
   const found=users.find(x=>x.username===u && x.password===p);
   if(!found){ err.textContent="بيانات الدخول غير صحيحة"; return; }
-  currentUser=found;
+  currentUser={...found};
   try{ localStorage.setItem(SESSION_KEY, JSON.stringify({username:found.username, at:Date.now()})); }catch(e){}
   closeModal("loginModal"); syncHeaderAuth(); initDeviceFilterUI(); toast("مرحباً "+(found.label||found.username));
 }
-function doLogout(){ currentUser=null; try{ localStorage.removeItem(SESSION_KEY); }catch(e){} syncHeaderAuth(); initDeviceFilterUI(); toast("تم الخروج"); }
+function doLogout(){
+  currentUser=null;
+  resetUserForm();
+  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+  syncHeaderAuth(); initDeviceFilterUI(); toast("تم الخروج");
+}
 
 /* ============================================================
    [15] إدارة المحتوى
    ============================================================ */
+function refreshChapterSelects(){
+  const sel=document.getElementById("existingChapterSelect");
+  if(sel) sel.innerHTML=getChapters().map(ch=>`<option value="${escapeHtml(ch)}">${escapeHtml(ch)}</option>`).join("");
+}
 function renderChapterManageList(){
   const box=document.getElementById("chapterManageList"); if(!box) return;
   const q=normalizeArabic(document.getElementById("chapterSearchInput").value||"");
   const chapters=getChapters().filter(ch=>!q || normalizeArabic(ch).includes(q));
   box.innerHTML=chapters.map(ch=>`<div class="list-item"><span>${escapeHtml(ch)}</span><div style="display:flex;gap:6px;"><button class="mini" data-edit-chapter="${escapeHtml(ch)}">✏️</button><button class="mini danger" data-del-chapter="${escapeHtml(ch)}">🗑️</button></div></div>`).join("") || '<div class="info-note">لا توجد تبويبات</div>';
   box.querySelectorAll("button[data-edit-chapter]").forEach(b=>{ b.addEventListener("click",()=>{ editingChapterName=b.dataset.editChapter; document.getElementById("chapterNameInput").value=editingChapterName; document.getElementById("chapterFormTitle").textContent="✏️ تعديل التبويب"; document.getElementById("cancelEditChapterBtn").classList.remove("hidden"); }); });
-  box.querySelectorAll("button[data-del-chapter]").forEach(b=>{ b.addEventListener("click",()=>{ const ch=b.dataset.delChapter; if(!confirm(`حذف التبويب "${ch}" وكل بطاقاته؟`)) return; const st=curSec(); st.chapters=st.chapters.filter(x=>x!==ch); st.items=st.items.filter(d=>d.chapter!==ch); saveSection(); renderChapterManageList(); renderSelectors(); toast("تم الحذف"); }); });
+  box.querySelectorAll("button[data-del-chapter]").forEach(b=>{ b.addEventListener("click",()=>{ const ch=b.dataset.delChapter; if(!confirm(`حذف التبويب "${ch}" وكل بطاقاته؟`)) return; const st=curSec(); st.chapters=st.chapters.filter(x=>x!==ch); st.items=st.items.filter(d=>d.chapter!==ch); if(st.activeChapter===ch) st.activeChapter=st.chapters[0]||FAV_CHAPTER_VALUE; persistAndSync(activeSection,false); renderChapterManageList(); renderDhikrManageList(); refreshChapterSelects(); renderSelectors(); refreshAudioTargetSelect(); toast("تم الحذف"); }); });
 }
 function saveChapterAction(){
   const input=document.getElementById("chapterNameInput"), name=input.value.trim();
   if(!name) return toast("اكتب اسم التبويب");
   const st=curSec();
-  if(editingChapterName){ const idx=st.chapters.indexOf(editingChapterName); if(idx>=0) st.chapters[idx]=name; st.items.forEach(d=>{ if(d.chapter===editingChapterName) d.chapter=name; }); editingChapterName=null; document.getElementById("chapterFormTitle").textContent="➕ إضافة تبويب جديد"; document.getElementById("cancelEditChapterBtn").classList.add("hidden"); }
+  if(editingChapterName){ const idx=st.chapters.indexOf(editingChapterName); if(idx>=0) st.chapters[idx]=name; st.items.forEach(d=>{ if(d.chapter===editingChapterName) d.chapter=name; }); if(st.activeChapter===editingChapterName) st.activeChapter=name; editingChapterName=null; document.getElementById("chapterFormTitle").textContent="➕ إضافة تبويب جديد"; document.getElementById("cancelEditChapterBtn").classList.add("hidden"); }
   else { if(!st.chapters.includes(name)) st.chapters.push(name); }
-  input.value=""; saveSection(); renderChapterManageList(); renderSelectors(); toast("✅ تم الحفظ");
+  input.value=""; persistAndSync(activeSection,false); renderChapterManageList(); refreshChapterSelects(); renderSelectors(); refreshAudioTargetSelect(); toast("✅ تم الحفظ");
 }
 function renderDhikrManageList(){
   const box=document.getElementById("dhikrManageList"); if(!box) return;
@@ -917,8 +1175,8 @@ function renderDhikrManageList(){
   const st=curSec();
   const items=st.items.filter(d=>!q || normalizeArabic(`${d.text||""} ${d.daleel||""} ${d.comment||""}`).includes(q));
   box.innerHTML=items.map(d=>`<div class="list-item"><div style="flex:1;min-width:0;"><div style="font-size:11px;color:var(--muted);">${escapeHtml(d.chapter||"")}</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml((d.text||"").slice(0,80))}</div></div><div style="display:flex;gap:6px;"><button class="mini" data-edit-dhikr="${escapeHtml(d.id)}">✏️</button><button class="mini danger" data-del-dhikr="${escapeHtml(d.id)}">🗑️</button></div></div>`).join("") || '<div class="info-note">لا توجد بطاقات</div>';
-  box.querySelectorAll("button[data-edit-dhikr]").forEach(b=>{ b.addEventListener("click",()=>{ const d=st.items.find(x=>x.id===b.dataset.editDhikr); if(!d) return; editingDhikrId=d.id; document.getElementById("existingChapterSelect").value=d.chapter||""; document.getElementById("newCount").value=d.count||1; document.getElementById("newText").value=d.text||""; document.getElementById("newDaleel").value=d.daleel||""; document.getElementById("newComment").value=d.comment||""; document.getElementById("dhikrFormTitle").textContent="✏️ تعديل بطاقة"; document.getElementById("cancelEditDhikrBtn").classList.remove("hidden"); }); });
-  box.querySelectorAll("button[data-del-dhikr]").forEach(b=>{ b.addEventListener("click",()=>{ if(!confirm("حذف هذه البطاقة؟")) return; st.items=st.items.filter(x=>x.id!==b.dataset.delDhikr); saveSection(); renderDhikrManageList(); renderSelectors(); toast("تم الحذف"); }); });
+  box.querySelectorAll("button[data-edit-dhikr]").forEach(b=>{ b.addEventListener("click",()=>{ const d=st.items.find(x=>x.id===b.dataset.editDhikr); if(!d) return; editingDhikrId=d.id; refreshChapterSelects(); document.getElementById("existingChapterSelect").value=d.chapter||""; document.getElementById("newCount").value=d.count||1; document.getElementById("newText").value=d.text||""; document.getElementById("newDaleel").value=d.daleel||""; document.getElementById("newComment").value=d.comment||""; document.getElementById("dhikrFormTitle").textContent="✏️ تعديل بطاقة"; document.getElementById("cancelEditDhikrBtn").classList.remove("hidden"); }); });
+  box.querySelectorAll("button[data-del-dhikr]").forEach(b=>{ b.addEventListener("click",()=>{ if(!confirm("حذف هذه البطاقة؟")) return; st.items=st.items.filter(x=>x.id!==b.dataset.delDhikr); st.favorites=st.favorites.filter(id=>id!==b.dataset.delDhikr); persistAndSync(activeSection,false); renderDhikrManageList(); renderSelectors(); refreshAudioTargetSelect(); toast("تم الحذف"); }); });
 }
 function saveDhikrAction(){
   const st=curSec(), chapter=document.getElementById("existingChapterSelect").value, count=parseInt(document.getElementById("newCount").value,10)||1, text=document.getElementById("newText").value.trim(), daleel=document.getElementById("newDaleel").value.trim(), comment=document.getElementById("newComment").value.trim();
@@ -927,11 +1185,11 @@ function saveDhikrAction(){
   if(editingDhikrId){ const d=st.items.find(x=>x.id===editingDhikrId); if(d){ d.chapter=chapter; d.count=count; d.text=text; d.daleel=daleel; d.comment=comment; } editingDhikrId=null; document.getElementById("dhikrFormTitle").textContent="➕ إضافة بطاقة جديدة"; document.getElementById("cancelEditDhikrBtn").classList.add("hidden"); }
   else { const id=`${activeSection}_${Date.now()}`; st.items.push({ id, chapter, count, text, daleel, comment }); }
   document.getElementById("newText").value=""; document.getElementById("newDaleel").value=""; document.getElementById("newComment").value=""; document.getElementById("newCount").value=1;
-  saveSection(); renderDhikrManageList(); renderSelectors(); refreshAudioTargetSelect(); toast("✅ تم الحفظ");
+  persistAndSync(activeSection,false); renderDhikrManageList(); renderSelectors(); refreshAudioTargetSelect(); toast("✅ تم الحفظ");
 }
 
 /* ============================================================
-   [16] إدارة المستخدمين (مع زر التعديل ✏️)
+   [16] إدارة المستخدمين (مع زر التعديل ✏️ + مزامنة Firebase)
    ============================================================ */
 function renderUsersList(){
   const box=document.getElementById("usersList"); if(!box) return;
@@ -964,10 +1222,16 @@ function renderUsersList(){
   });
 
   box.querySelectorAll("button[data-del-user]").forEach(b=>{
-    b.addEventListener("click",()=>{
+    b.addEventListener("click",async ()=>{
+      const id=b.dataset.delUser;
+      if(currentUser && currentUser.id===id) return toast("لا يمكن حذف المستخدم الحالي أثناء تسجيل الدخول");
       if(!confirm("حذف المستخدم؟")) return;
-      users=users.filter(x=>x.id!==b.dataset.delUser);
-      saveUsers(); renderUsersList(); toast("🗑️ تم حذف المستخدم");
+      users=users.filter(x=>x.id!==id);
+      if(editingUserId===id) resetUserForm();
+      saveUsers();
+      const ok = await syncUsersToCloud();
+      renderUsersList();
+      toast(ok ? "🗑️ تم الحذف والمزامنة" : "🗑️ تم الحذف محلياً (سيُزامن عند الاتصال)");
     });
   });
 }
@@ -981,7 +1245,7 @@ function resetUserForm(){
   document.getElementById("addUserBtn").textContent="💾 حفظ المستخدم";
   document.getElementById("cancelEditUserBtn").classList.add("hidden");
 }
-function addUserAction(){
+async function addUserAction(){
   const name=document.getElementById("uName").value.trim();
   const pass=document.getElementById("uPass").value;
   const label=document.getElementById("uLabel").value.trim();
@@ -990,12 +1254,23 @@ function addUserAction(){
   if(editingUserId){
     const u=users.find(x=>x.id===editingUserId); if(!u) return;
     if(users.some(x=>x.username===name && x.id!==editingUserId)) return toast("الاسم مستخدم");
-    u.username=name; u.password=pass; u.label=label||name; u.role=role;
-    saveUsers(); resetUserForm(); renderUsersList(); toast("✅ تم تحديث المستخدم");
+    u.username=name; u.password=pass; u.label=label||name; u.role=role; u.updatedAt=Date.now();
+    if(currentUser && currentUser.id===editingUserId){
+      currentUser={...u};
+      try{ localStorage.setItem(SESSION_KEY, JSON.stringify({username:currentUser.username, at:Date.now()})); }catch(e){}
+      syncHeaderAuth();
+    }
+    saveUsers();
+    const ok = await syncUsersToCloud();
+    resetUserForm(); renderUsersList();
+    toast(ok ? "✅ تم التحديث والمزامنة" : "✅ تم التحديث محلياً (سيُزامن عند الاتصال)");
   } else {
     if(users.find(u=>u.username===name)) return toast("الاسم مستخدم");
-    users.push({ id:"u"+Date.now(), username:name, password:pass, role, label:label||name });
-    saveUsers(); resetUserForm(); renderUsersList(); toast("✅ تم إضافة المستخدم");
+    users.push({ id:"u"+Date.now(), username:name, password:pass, role, label:label||name, updatedAt:Date.now() });
+    saveUsers();
+    const ok = await syncUsersToCloud();
+    resetUserForm(); renderUsersList();
+    toast(ok ? "✅ تمت الإضافة والمزامنة" : "✅ تمت الإضافة محلياً (سيُزامن عند الاتصال)");
   }
 }
 
@@ -1015,7 +1290,7 @@ function updateAudioTargetPreview(){
   const sel=document.getElementById("audioTargetDhikrSelect"), recPromptText=document.getElementById("recPromptText"), recPromptDaleel=document.getElementById("recPromptDaleel"), recPromptMeta=document.getElementById("recPromptMeta"), audioTargetBadge=document.getElementById("audioTargetBadge");
   if(!sel) return;
   const id=sel.value;
-  if(!id){ recPromptText.textContent="اختر بطاقة لعرض الذكر كاملاً هنا."; recPromptDaleel.textContent=""; recPromptMeta.textContent="الذكر المحدد للقراءة أثناء التسجيل"; if(audioTargetBadge) audioTargetBadge.textContent=""; return; }
+  if(!id){ recPromptText.textContent="اختر بطاقة لعرض الذكر كاملاً هنا."; recPromptDaleel.textContent=""; recPromptMeta.textContent="الذكر المحدد للقراءة أثناء التسجيل"; if(audioTargetBadge) audioTargetBadge.textContent=""; setPlayerAudioForDhikr(null,false); return; }
   const d=curSec().items.find(x=>String(x.id)===String(id)); if(!d){ recPromptText.textContent="البطاقة غير موجودة"; return; }
   recPromptText.innerHTML=formatRichDhikr(d.text||""); recPromptDaleel.textContent=d.daleel ? "📚 "+d.daleel : ""; recPromptMeta.textContent=`📖 ${d.chapter||""} — العدد: ${d.count||1}`;
   if(audioTargetBadge) audioTargetBadge.textContent = hasAudio(d.id) ? "🎙️ يوجد صوت مسجّل لهذه البطاقة" : "لا يوجد صوت مسجّل بعد";
@@ -1026,7 +1301,7 @@ function updateAudioTargetPreview(){
    [18] ربط الأحداث
    ============================================================ */
 function bindEvents(){
-  document.querySelectorAll(".section-tab-btn").forEach(btn=>{ btn.addEventListener("click",()=>{ document.querySelectorAll(".section-tab-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); activeSection=btn.dataset.section; topSearchQuery=""; document.getElementById("topSearchInput").value=""; syncHeaderAuth(); renderSelectors(); refreshAudioTargetSelect(); }); });
+  document.querySelectorAll(".section-tab-btn").forEach(btn=>{ btn.addEventListener("click",()=>{ document.querySelectorAll(".section-tab-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); activeSection=btn.dataset.section; topSearchQuery=""; document.getElementById("topSearchInput").value=""; syncHeaderAuth(); renderSelectors(); refreshChapterSelects(); refreshAudioTargetSelect(); }); });
   document.getElementById("chapterCombo")?.addEventListener("change",e=>{ curSec().activeChapter=e.target.value; curSec().currentIdx=0; renderSelectors(); });
   document.getElementById("dhikrSelect")?.addEventListener("change",e=>{ goToItem(parseInt(e.target.value,10)||0); });
   document.getElementById("topSearchInput")?.addEventListener("input",e=>{ topSearchQuery=e.target.value; renderSelectors(); });
@@ -1035,7 +1310,9 @@ function bindEvents(){
   document.getElementById("resetBtn")?.addEventListener("click",()=>{ const items=getChapterItems(); if(!items.length) return; const d=items[curSec().currentIdx]; curSec().counts[d.id]=0; renderCurrent(); });
   document.getElementById("shareBtn")?.addEventListener("click",()=>{ const items=getChapterItems(); if(!items.length) return; const d=items[curSec().currentIdx]; if(navigator.share) navigator.share({ title:"ذكر", text:d.text }).catch(()=>{}); else navigator.clipboard.writeText(d.text).then(()=>toast("تم النسخ")); });
   document.getElementById("repeatToggleBtn")?.addEventListener("click",()=>{ autoRepeatCurrent=!autoRepeatCurrent; document.getElementById("repeatToggleBtn").textContent=`تكرار: ${autoRepeatCurrent?"نعم":"لا"}`; });
-  document.getElementById("favToggleBtn")?.addEventListener("click",()=>{ const items=getChapterItems(); if(!items.length) return; const d=items[curSec().currentIdx]; const st=curSec(); const id=String(d.id); if(st.favorites.includes(id)) st.favorites=st.favorites.filter(x=>x!==id); else st.favorites.push(id); saveSection(); renderCurrent(); });
+  document.getElementById("favToggleBtn")?.addEventListener("click",()=>{ const items=getChapterItems(); if(!items.length) return; const d=items[curSec().currentIdx]; const st=curSec(); const id=String(d.id); if(st.favorites.includes(id)) st.favorites=st.favorites.filter(x=>x!==id); else st.favorites.push(id); persistAndSync(activeSection,false); renderCurrent(); });
+  document.getElementById("tasbeehPlayBtn")?.addEventListener("click",()=>{ const items=getChapterItems(); if(!items.length) return; playDhikrAudio(items[curSec().currentIdx].id); });
+  document.getElementById("readerPlayBtn")?.addEventListener("click",()=>{ const items=getChapterItems(); if(!items.length) return; playDhikrAudio(items[curSec().currentIdx].id); });
   document.getElementById("prevBtn")?.addEventListener("click",goPrev);
   document.getElementById("nextBtn")?.addEventListener("click",goNext);
   document.getElementById("footerPrevBtn")?.addEventListener("click",goPrev);
@@ -1047,9 +1324,15 @@ function bindEvents(){
   document.getElementById("loginPass")?.addEventListener("keypress",e=>{ if(e.key==="Enter") doLogin(); });
   document.getElementById("toggleLoginPassBtn")?.addEventListener("click",()=>{ const p=document.getElementById("loginPass"); p.type = p.type==="password" ? "text" : "password"; });
   document.getElementById("logoutBtn")?.addEventListener("click",doLogout);
-  document.getElementById("openSettingsBtn")?.addEventListener("click",()=>{ initDeviceFilterUI(); openModal("settingsModal"); renderChapterManageList(); renderDhikrManageList(); renderUsersList(); const sel=document.getElementById("existingChapterSelect"); if(sel) sel.innerHTML=getChapters().map(ch=>`<option value="${escapeHtml(ch)}">${escapeHtml(ch)}</option>`).join(""); refreshAudioTargetSelect(); });
+  document.getElementById("openSettingsBtn")?.addEventListener("click",async ()=>{
+    initDeviceFilterUI(); openModal("settingsModal");
+    await pullUsersFromCloud();
+    await pullDeviceFilterFromCloud();
+    renderChapterManageList(); renderDhikrManageList(); renderUsersList();
+    refreshChapterSelects(); refreshAudioTargetSelect();
+  });
   document.getElementById("closeSettingsBtn")?.addEventListener("click",()=>closeModal("settingsModal"));
-  document.querySelectorAll("#settingsModal .tabs button").forEach(btn=>{ btn.addEventListener("click",()=>{ const paneId=btn.dataset.pane; if(!paneId) return; document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.remove("active")); document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.remove("active")); btn.classList.add("active"); document.getElementById(paneId)?.classList.add("active"); if(paneId==="devicesPane"){ renderDevicesList(); renderCurrentDeviceSummary(); } if(paneId==="audioPane"){ refreshAudioTargetSelect(); } }); });
+  document.querySelectorAll("#settingsModal .tabs button").forEach(btn=>{ btn.addEventListener("click",async ()=>{ const paneId=btn.dataset.pane; if(!paneId) return; document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.remove("active")); document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.remove("active")); btn.classList.add("active"); document.getElementById(paneId)?.classList.add("active"); if(paneId==="devicesPane"){ await pullDeviceFilterFromCloud(); renderDevicesList(); renderCurrentDeviceSummary(); } if(paneId==="usersPane"){ await pullUsersFromCloud(); renderUsersList(); } if(paneId==="audioPane"){ refreshAudioTargetSelect(); } if(paneId==="dhikrPane"){ refreshChapterSelects(); } }); });
   document.getElementById("saveChapterBtn")?.addEventListener("click",saveChapterAction);
   document.getElementById("cancelEditChapterBtn")?.addEventListener("click",()=>{ editingChapterName=null; document.getElementById("chapterNameInput").value=""; document.getElementById("chapterFormTitle").textContent="➕ إضافة تبويب جديد"; document.getElementById("cancelEditChapterBtn").classList.add("hidden"); });
   document.getElementById("chapterSearchInput")?.addEventListener("input",renderChapterManageList);
@@ -1059,25 +1342,82 @@ function bindEvents(){
   document.getElementById("addUserBtn")?.addEventListener("click",addUserAction);
   document.getElementById("cancelEditUserBtn")?.addEventListener("click",resetUserForm);
   document.getElementById("audioTargetDhikrSelect")?.addEventListener("change",updateAudioTargetPreview);
-  document.getElementById("exportJsonBtn")?.addEventListener("click",()=>{ const st=curSec(); const data={ section:activeSection, chapters:st.chapters, items:st.items, favorites:st.favorites }; const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`${activeSection}-export.json`; a.click(); toast("📤 تم التصدير"); });
-  document.getElementById("importJsonInput")?.addEventListener("change",e=>{ const file=e.target.files?.[0]; if(!file) return; const reader=new FileReader(); reader.onload=()=>{ try{ const data=JSON.parse(String(reader.result)); const st=curSec(); if(Array.isArray(data.chapters)) st.chapters=Array.from(new Set([...st.chapters, ...data.chapters])); if(Array.isArray(data.items)) mergeBundleIntoSection(st, {items:data.items}); if(Array.isArray(data.favorites)) st.favorites=Array.from(new Set([...st.favorites, ...data.favorites.map(String)])); saveSection(); renderSelectors(); renderDhikrManageList(); toast("📥 تم الاستيراد"); }catch(err){ toast("ملف JSON غير صالح"); } }; reader.readAsText(file); e.target.value=""; });
+  document.getElementById("adminPlayBtn")?.addEventListener("click",()=>{ const id=document.getElementById("audioTargetDhikrSelect")?.value; if(!id) return toast("اختر بطاقة أولاً"); playDhikrAudio(id); });
+  document.getElementById("audioFileInput")?.addEventListener("change",async e=>{
+    const file=e.target.files?.[0]; const id=document.getElementById("audioTargetDhikrSelect")?.value;
+    if(!file) return;
+    if(!id){ e.target.value=""; return toast("اختر بطاقة أولاً"); }
+    try{ await saveAudioBlob(id, file); updateAudioTargetPreview(); renderCurrent(); toast("✅ تم حفظ الملف الصوتي"); }
+    catch(err){ toast("تعذّر حفظ الملف الصوتي"); }
+    e.target.value="";
+  });
+  document.getElementById("recordBtn")?.addEventListener("click",async()=>{
+    const id=document.getElementById("audioTargetDhikrSelect")?.value;
+    const recBtn=document.getElementById("recordBtn");
+    const banner=document.getElementById("liveRecBanner");
+    const indicator=document.getElementById("recLiveIndicator");
+    if(mediaRecorder && mediaRecorder.state==="recording"){
+      mediaRecorder.stop();
+      return;
+    }
+    if(!id) return toast("اختر بطاقة أولاً");
+    if(!navigator.mediaDevices?.getUserMedia) return toast("التسجيل الصوتي غير مدعوم في هذا المتصفح");
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      chunks=[];
+      mediaRecorder=new MediaRecorder(stream);
+      mediaRecorder.ondataavailable=ev=>{ if(ev.data && ev.data.size>0) chunks.push(ev.data); };
+      mediaRecorder.onstop=async()=>{
+        stream.getTracks().forEach(t=>t.stop());
+        banner?.classList.remove("recording");
+        indicator?.classList.add("hidden");
+        if(recBtn) recBtn.textContent="⏺ تسجيل";
+        const blob=new Blob(chunks, { type: mediaRecorder.mimeType || "audio/webm" });
+        if(blob.size>0){
+          await saveAudioBlob(id, blob);
+          updateAudioTargetPreview();
+          renderCurrent();
+          toast("✅ تم حفظ التسجيل الصوتي");
+        }
+        mediaRecorder=null;
+      };
+      mediaRecorder.start();
+      banner?.classList.add("recording");
+      indicator?.classList.remove("hidden");
+      if(recBtn) recBtn.textContent="⏹ إيقاف";
+    }catch(err){ toast("تعذّر الوصول إلى الميكروفون"); }
+  });
+  document.getElementById("clearAudioBtn")?.addEventListener("click",async()=>{
+    const id=document.getElementById("audioTargetDhikrSelect")?.value;
+    if(!id) return toast("اختر بطاقة أولاً");
+    if(!confirm("حذف الصوت المرتبط بهذه البطاقة؟")) return;
+    await deleteAudioBlob(id);
+    updateAudioTargetPreview();
+    renderCurrent();
+    toast("🗑️ تم حذف الصوت");
+  });
+  document.getElementById("exportJsonBtn")?.addEventListener("click",()=>{ const st=curSec(); const data={ section:activeSection, chapters:st.chapters, items:st.items, favorites:st.favorites }; const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}); const a=document.createElement("a"); const url=URL.createObjectURL(blob); a.href=url; a.download=`${activeSection}-export.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); toast("📤 تم التصدير"); });
+  document.getElementById("importJsonInput")?.addEventListener("change",e=>{ const file=e.target.files?.[0]; if(!file) return; const reader=new FileReader(); reader.onload=()=>{ try{ const data=JSON.parse(String(reader.result)); const st=curSec(); if(Array.isArray(data.chapters)) st.chapters=Array.from(new Set([...st.chapters, ...data.chapters])); if(Array.isArray(data.items)) mergeBundleIntoSection(st, {items:data.items}); if(Array.isArray(data.favorites)) st.favorites=Array.from(new Set([...st.favorites, ...data.favorites.map(String)])); persistAndSync(activeSection,false); renderSelectors(); renderChapterManageList(); renderDhikrManageList(); refreshChapterSelects(); refreshAudioTargetSelect(); toast("📥 تم الاستيراد"); }catch(err){ toast("ملف JSON غير صالح"); } }; reader.readAsText(file); e.target.value=""; });
 }
 
 /* ============================================================
    [19] نقطة الدخول
    ============================================================ */
 document.addEventListener("DOMContentLoaded", async ()=>{
-  try{ await requireDeviceAllowed(); }catch(e){ return; }
   try{
     const sess=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
     if(sess && sess.username){
       const found=users.find(u=>u.username===sess.username);
-      if(found) currentUser=found;
+      if(found) currentUser={...found};
     }
   }catch(e){}
+  await syncPendingCloudOps(false);
+  await pullUsersFromCloud();
+  await pullDeviceFilterFromCloud();
+  try{ await requireDeviceAllowed(); }catch(e){ return; }
   syncHeaderAuth(); updateStickyOffsets(); registerOfflineSupport();
   await refreshAudioMeta();
-  initDeviceFilterUI(); renderSelectors(); bindEvents(); refreshAudioTargetSelect();
+  initDeviceFilterUI(); renderSelectors(); refreshChapterSelects(); bindEvents(); refreshAudioTargetSelect();
 });
 </script>
 </body>
