@@ -432,45 +432,22 @@
         <div class="filter-row">
           <input id="listSearch" placeholder="🔍 ابحث..." style="flex:1;min-width:200px;">
           <select id="listCategory"><option value="all">كل التصنيفات</option></select>
-          <select id="listLevel">
-            <option value="all">كل المستويات</option>
-            <option value="1">سهل (3-6)</option>
-            <option value="2">متوسط (7-10)</option>
-            <option value="3">صعب (11-15)</option>
-            <option value="4">متفوق (16-22)</option>
-          </select>
-          <select id="listSource">
-            <option value="all">كل المصادر</option>
-            <option value="builtin">أساسية</option>
-            <option value="school">مدرسية</option>
-            <option value="math">رياضيات مولّدة</option>
-            <option value="ext">موازنة معرفية</option>
-            <option value="user">أسئلة المستخدم</option>
-          </select>
+          <select id="listLevel"><option value="all">كل المستويات</option><option value="1">سهل (3-6)</option><option value="2">متوسط (7-10)</option><option value="3">صعب (11-15)</option><option value="4">متفوق (16-22)</option></select>
+          <select id="listSource"><option value="all">كل المصادر</option><option value="builtin">أساسية</option><option value="school">مدرسية</option><option value="math">رياضيات مولّدة</option><option value="ext">موازنة معرفية</option><option value="user">أسئلة المستخدم</option></select>
           <button type="button" id="btnPurgeDuplicates" class="btn-warning" style="padding:8px 12px;font-size:12px;">🧹 تنظيف المكررات</button>
         </div>
         <div class="bulk-bar" id="bulkBar">
           <span id="selectedCount" style="font-weight:bold;">0 محدد</span>
           <select id="bulkCategory"><option value="">-- تصنيف --</option></select>
           <button id="bulkApplyCategory" class="btn-primary">📁 تطبيق</button>
-          <select id="bulkLevel">
-            <option value="">-- مستوى --</option>
-            <option value="1">سهل (3-6)</option>
-            <option value="2">متوسط (7-10)</option>
-            <option value="3">صعب (11-15)</option>
-            <option value="4">متفوق (16-22)</option>
-          </select>
+          <select id="bulkLevel"><option value="">-- مستوى --</option><option value="1">سهل (3-6)</option><option value="2">متوسط (7-10)</option><option value="3">صعب (11-15)</option><option value="4">متفوق (16-22)</option></select>
           <button id="bulkApplyLevel" class="btn-primary">⬆ تطبيق</button>
           <button id="bulkDelete" class="btn-danger">🗑️ حذف</button>
           <button id="bulkClear" class="btn-ghost">إلغاء</button>
         </div>
         <div id="listStats" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
         <div id="qList" class="q-list"></div>
-        <div class="pagination">
-          <button id="pagePrev" class="btn-ghost">◀ السابق</button>
-          <span id="pageInfo">صفحة 1 / 1</span>
-          <button id="pageNext" class="btn-ghost">التالي ▶</button>
-        </div>
+        <div class="pagination"><button id="pagePrev" class="btn-ghost">◀ السابق</button><span id="pageInfo">صفحة 1 / 1</span><button id="pageNext" class="btn-ghost">التالي ▶</button></div>
       </div>
 
       <div class="tab-pane" id="tab-add">
@@ -483,31 +460,14 @@
           <div class="form-field"><label>خيار خاطئ 3 *</label><input id="addWrong3"></div>
         </div>
         <div class="form-row">
-          <div class="form-field">
-            <label>نوع السؤال *</label>
-            <select id="addTrack"><option value="school">مدرسية</option><option value="general">عامة</option></select>
-          </div>
+          <div class="form-field"><label>نوع السؤال *</label><select id="addTrack"><option value="school">مدرسية</option><option value="general">عامة</option></select></div>
           <div class="form-field"><label>الصف الدراسي (للمدرسية)</label><select id="addGrade"><option value="">غير محدد</option></select></div>
-          <div class="form-field">
-            <label>نوع المدرسة (للمدرسية)</label>
-            <select id="addCurriculum">
-              <option value="">غير محدد</option><option value="gov">حكومية</option><option value="private">أهلية</option><option value="intl">عالمية</option>
-            </select>
-          </div>
+          <div class="form-field"><label>نوع المدرسة (للمدرسية)</label><select id="addCurriculum"><option value="">غير محدد</option><option value="gov">حكومية</option><option value="private">أهلية</option><option value="intl">عالمية</option></select></div>
           <div class="form-field"><label>المادة (للمدرسية)</label><select id="addSubject"><option value="">غير محددة</option></select></div>
         </div>
         <div class="form-row">
-          <div class="form-field">
-            <label>المستوى *</label>
-            <select id="addLevel">
-              <option value="1">سهل (3-6)</option><option value="2">متوسط (7-10)</option><option value="3">صعب (11-15)</option><option value="4">متفوق (16-22)</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>التصنيف *</label>
-            <select id="addCategory"></select>
-            <button id="btnNewCategory" type="button" class="btn-ghost" style="margin-top:6px;padding:6px 10px;font-size:12px;">➕ تصنيف جديد</button>
-          </div>
+          <div class="form-field"><label>المستوى *</label><select id="addLevel"><option value="1">سهل (3-6)</option><option value="2">متوسط (7-10)</option><option value="3">صعب (11-15)</option><option value="4">متفوق (16-22)</option></select></div>
+          <div class="form-field"><label>التصنيف *</label><select id="addCategory"></select><button id="btnNewCategory" type="button" class="btn-ghost" style="margin-top:6px;padding:6px 10px;font-size:12px;">➕ تصنيف جديد</button></div>
         </div>
         <div class="form-field">
           <label>🖼️ صورة السؤال</label>
@@ -522,37 +482,23 @@
           <div id="imagePreview" class="image-preview"></div>
         </div>
         <div class="form-field"><label>التوضيح</label><textarea id="addExplanation"></textarea></div>
-        <div class="btn-row">
-          <button id="btnSaveQuestion" class="btn-success">💾 حفظ السؤال</button>
-          <button id="btnSaveAndNew" class="btn-primary">💾 حفظ وإضافة آخر</button>
-          <button id="btnCancelEdit" class="btn-danger hidden">❌ إلغاء</button>
-        </div>
+        <div class="btn-row"><button id="btnSaveQuestion" class="btn-success">💾 حفظ السؤال</button><button id="btnSaveAndNew" class="btn-primary">💾 حفظ وإضافة آخر</button><button id="btnCancelEdit" class="btn-danger hidden">❌ إلغاء</button></div>
       </div>
 
       <div class="tab-pane" id="tab-bulk">
         <h4 style="margin:0 0 10px;">📥 استيراد نص</h4>
-        <p class="help-text">صيغة: <code>السؤال | الإجابة | خيار1,خيار2,خيار3 | المستوى (1-4) | التوضيح</code></p>
         <div class="form-field"><textarea id="importText" style="min-height:140px;"></textarea></div>
         <div class="form-row">
           <div class="form-field"><label>التصنيف الافتراضي</label><select id="importDefaultCat"></select></div>
-          <div class="form-field">
-            <label>المستوى الافتراضي</label>
-            <select id="importDefaultLvl"><option value="1">سهل (3-6)</option><option value="2" selected>متوسط (7-10)</option><option value="3">صعب (11-15)</option><option value="4">متفوق (16-22)</option></select>
-          </div>
+          <div class="form-field"><label>المستوى الافتراضي</label><select id="importDefaultLvl"><option value="1">سهل (3-6)</option><option value="2" selected>متوسط (7-10)</option><option value="3">صعب (11-15)</option><option value="4">متفوق (16-22)</option></select></div>
         </div>
         <button id="btnImportText" class="btn-success">📥 استيراد النص</button>
         <h4 style="margin:20px 0 10px;">📤 تصدير</h4>
-        <div class="btn-row">
-          <button id="btnExportJSON" class="btn-primary">📤 تصدير JSON</button>
-          <button id="btnExportCSV" class="btn-primary">📤 تصدير CSV</button>
-        </div>
+        <div class="btn-row"><button id="btnExportJSON" class="btn-primary">📤 تصدير JSON</button><button id="btnExportCSV" class="btn-primary">📤 تصدير CSV</button></div>
       </div>
 
       <div class="tab-pane" id="tab-cloud">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h4 style="margin:0;">☁️ نتائج اللاعبين المرسلة</h4>
-          <button id="btnCloudRefresh" class="btn-primary">🔄 تحديث النتائج</button>
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h4 style="margin:0;">☁️ نتائج اللاعبين المرسلة</h4><button id="btnCloudRefresh" class="btn-primary">🔄 تحديث النتائج</button></div>
         <p class="help-text" id="cloudStatus">يتم عرض النتائج مع التاريخ والوقت وإمكانية رفعها للاعب</p>
         <div id="cloudList"></div>
       </div>
@@ -563,255 +509,63 @@
           <button type="button" id="btnRefreshRegRequests" class="btn-ghost" style="padding:7px 12px;font-size:12px;">🔄 تحديث الطلبات</button>
         </div>
         <div id="regRequestsList" style="margin-bottom:20px;"></div>
-
         <h4 style="margin:0 0 14px;">👥 إدارة المستخدمين المعتمدين</h4>
         <button id="btnAddUser" class="btn-success" style="margin-bottom:12px;">➕ إضافة مستخدم</button>
         <div id="usersList"></div>
       </div>
 
       <div class="tab-pane" id="tab-devices">
-        <div class="edit-box" style="background:#0b1220;border:1px solid var(--primary);border-radius:12px;padding:14px;margin-bottom:14px;">
-          <h4 style="margin:0 0 10px;">📌 بيانات الجهاز الحالي</h4>
-          <div id="currentDeviceSummary" class="device-summary"></div>
-          <button id="dfCopyCurrentBtn" class="btn-ghost" style="padding:8px 14px;font-size:12px;">📋 نسخ بيانات الجهاز الحالي</button>
-        </div>
-        <div class="edit-box" style="background:#0b1220;border:1px solid var(--warning);border-radius:12px;padding:14px;margin-bottom:14px;">
-          <h4 style="margin:0 0 10px;">⚙️ وضع الفلترة</h4>
-          <div class="form-field">
-            <label>اختر الوضع</label>
-            <select id="dfMode"><option value="off">معطّل (الجميع مسموح)</option><option value="allow">قائمة السماح (المذكورون فقط)</option><option value="deny">قائمة الحظر (المذكورون ممنوعون)</option></select>
-          </div>
-          <div class="form-field">
-            <label>إضافة جهاز</label>
-            <div class="form-row">
-              <input id="dfNewValue" type="text" placeholder="192.168.1.10 أو fp_abc أو dev_xx">
-              <select id="dfNewType"><option value="auto">تلقائي</option><option value="ip">IP</option><option value="fp">Fingerprint</option><option value="token">Token</option></select>
-            </div>
-            <div class="btn-row" style="margin-top:8px;">
-              <button id="dfAddBtn" class="btn-primary">➕ إضافة</button>
-              <button id="dfAddCurrentBtn" class="btn-warning">📌 إضافة الجهاز الحالي</button>
-              <button id="dfSaveBtn" class="btn-success">💾 حفظ الإعدادات</button>
-            </div>
-          </div>
-          <div class="help-text" id="dfStatus"></div>
-        </div>
-        <h4 style="color:var(--primary);">📋 الأجهزة المسجّلة</h4>
-        <div id="dfList"></div>
+        <div class="edit-box" style="background:#0b1220;border:1px solid var(--primary);border-radius:12px;padding:14px;margin-bottom:14px;"><h4 style="margin:0 0 10px;">📌 بيانات الجهاز الحالي</h4><div id="currentDeviceSummary" class="device-summary"></div><button id="dfCopyCurrentBtn" class="btn-ghost" style="padding:8px 14px;font-size:12px;">📋 نسخ بيانات الجهاز الحالي</button></div>
+        <div class="edit-box" style="background:#0b1220;border:1px solid var(--warning);border-radius:12px;padding:14px;margin-bottom:14px;"><h4 style="margin:0 0 10px;">⚙️ وضع الفلترة</h4><div class="form-field"><label>اختر الوضع</label><select id="dfMode"><option value="off">معطّل (الجميع مسموح)</option><option value="allow">قائمة السماح (المذكورون فقط)</option><option value="deny">قائمة الحظر (المذكورون ممنوعون)</option></select></div><div class="form-field"><label>إضافة جهاز</label><div class="form-row"><input id="dfNewValue" type="text" placeholder="192.168.1.10 أو fp_abc أو dev_xx"><select id="dfNewType"><option value="auto">تلقائي</option><option value="ip">IP</option><option value="fp">Fingerprint</option><option value="token">Token</option></select></div><div class="btn-row" style="margin-top:8px;"><button id="dfAddBtn" class="btn-primary">➕ إضافة</button><button id="dfAddCurrentBtn" class="btn-warning">📌 إضافة الجهاز الحالي</button><button id="dfSaveBtn" class="btn-success">💾 حفظ الإعدادات</button></div></div><div class="help-text" id="dfStatus"></div></div>
+        <h4 style="color:var(--primary);">📋 الأجهزة المسجّلة</h4><div id="dfList"></div>
       </div>
 
       <div class="tab-pane" id="tab-sound">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <h4 style="margin:0;">🔊 إعدادات ومسجل الأصوات (أوفلاين + متزامن مع السحابة)</h4>
-          <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px;" onclick="syncSoundsFromCloudManual()">☁️ مزامنة من السحابة</button>
-        </div>
-        <div class="sound-slot">
-          <h4>🏆 1. صوت إتمام جميع الأسئلة بنتيجة 100%</h4>
-          <div id="status_perfect" class="help-text">الوضع الحالي: الافتراضي</div>
-          <div class="btn-row" style="margin-top:8px;">
-            <label class="btn btn-primary" style="cursor:pointer;padding:8px 12px;font-size:12px;">📁 رفع ملف<input type="file" accept="audio/*" onchange="uploadSoundSlot('perfect',this)"></label>
-            <button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="toggleRecordSlot('perfect',this)">⏺ تسجيل</button>
-            <button type="button" class="btn btn-ghost" style="padding:8px 12px;font-size:12px;" onclick="clearSoundSlot('perfect')">🗑️ إزالة</button>
-          </div>
-          <audio id="preview_perfect" controls></audio>
-        </div>
-        <div class="sound-slot">
-          <h4>📉 2. صوت إنهاء السباق بأقل من 100%</h4>
-          <div id="status_incomplete" class="help-text">الوضع الحالي: الافتراضي</div>
-          <div class="btn-row" style="margin-top:8px;">
-            <label class="btn btn-primary" style="cursor:pointer;padding:8px 12px;font-size:12px;">📁 رفع ملف<input type="file" accept="audio/*" onchange="uploadSoundSlot('incomplete',this)"></label>
-            <button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="toggleRecordSlot('incomplete',this)">⏺ تسجيل</button>
-            <button type="button" class="btn btn-ghost" style="padding:8px 12px;font-size:12px;" onclick="clearSoundSlot('incomplete')">🗑️ إزالة</button>
-          </div>
-          <audio id="preview_incomplete" controls></audio>
-        </div>
-        <div class="sound-slot">
-          <h4>✅ 3. صوت عند الإجابة الصحيحة</h4>
-          <div id="status_correct" class="help-text">الوضع الحالي: الافتراضي</div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:8px;cursor:pointer;">
-            <input type="checkbox" id="chkEnableAnswerSound"><span>تفعيل الأصوات المخصصة عند الإجابة على الأسئلة</span>
-          </label>
-          <div class="btn-row">
-            <label class="btn btn-primary" style="cursor:pointer;padding:8px 12px;font-size:12px;">📁 رفع ملف<input type="file" accept="audio/*" onchange="uploadSoundSlot('correct',this)"></label>
-            <button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="toggleRecordSlot('correct',this)">⏺ تسجيل</button>
-            <button type="button" class="btn btn-ghost" style="padding:8px 12px;font-size:12px;" onclick="clearSoundSlot('correct')">🗑️ إزالة</button>
-          </div>
-          <audio id="preview_correct" controls></audio>
-        </div>
-        <div class="sound-slot">
-          <h4>❌ 4. صوت عند الإجابة الخاطئة (أو انتهاء الوقت)</h4>
-          <div id="status_wrong" class="help-text">الوضع الحالي: الافتراضي</div>
-          <div class="btn-row" style="margin-top:8px;">
-            <label class="btn btn-primary" style="cursor:pointer;padding:8px 12px;font-size:12px;">📁 رفع ملف<input type="file" accept="audio/*" onchange="uploadSoundSlot('wrong',this)"></label>
-            <button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="toggleRecordSlot('wrong',this)">⏺ تسجيل</button>
-            <button type="button" class="btn btn-ghost" style="padding:8px 12px;font-size:12px;" onclick="clearSoundSlot('wrong')">🗑️ إزالة</button>
-          </div>
-          <audio id="preview_wrong" controls></audio>
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><h4 style="margin:0;">🔊 إعدادات ومسجل الأصوات</h4><button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px;" onclick="syncSoundsFromCloudManual()">☁️ مزامنة من السحابة</button></div>
+        <div class="sound-slot"><h4>🏆 1. صوت 100%</h4><div id="status_perfect" class="help-text">الوضع الحالي: الافتراضي</div><div class="btn-row" style="margin-top:8px;"><label class="btn btn-primary" style="cursor:pointer;padding:8px 12px;font-size:12px;">📁 رفع ملف<input type="file" accept="audio/*" onchange="uploadSoundSlot('perfect',this)"></label><button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="toggleRecordSlot('perfect',this)">⏺ تسجيل</button><button type="button" class="btn btn-ghost" style="padding:8px 12px;font-size:12px;" onclick="clearSoundSlot('perfect')">🗑️ إزالة</button></div><audio id="preview_perfect" controls></audio></div>
+        <div class="sound-slot"><h4>📉 2. صوت أقل من 100%</h4><div id="status_incomplete" class="help-text">الوضع الحالي: الافتراضي</div><div class="btn-row" style="margin-top:8px;"><label class="btn btn-primary" style="cursor:pointer;padding:8px 12px;font-size:12px;">📁 رفع ملف<input type="file" accept="audio/*" onchange="uploadSoundSlot('incomplete',this)"></label><button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="toggleRecordSlot('incomplete',this)">⏺ تسجيل</button><button type="button" class="btn btn-ghost" style="padding:8px 12px;font-size:12px;" onclick="clearSoundSlot('incomplete')">🗑️ إزالة</button></div><audio id="preview_incomplete" controls></audio></div>
+        <div class="sound-slot"><h4>✅ 3. صوت الإجابة الصحيحة</h4><div id="status_correct" class="help-text">الوضع الحالي: الافتراضي</div><label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:8px;cursor:pointer;"><input type="checkbox" id="chkEnableAnswerSound"><span>تفعيل الأصوات المخصصة عند الإجابة</span></label><div class="btn-row"><label class="btn btn-primary" style="cursor:pointer;padding:8px 12px;font-size:12px;">📁 رفع ملف<input type="file" accept="audio/*" onchange="uploadSoundSlot('correct',this)"></label><button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="toggleRecordSlot('correct',this)">⏺ تسجيل</button><button type="button" class="btn btn-ghost" style="padding:8px 12px;font-size:12px;" onclick="clearSoundSlot('correct')">🗑️ إزالة</button></div><audio id="preview_correct" controls></audio></div>
+        <div class="sound-slot"><h4>❌ 4. صوت الإجابة الخاطئة</h4><div id="status_wrong" class="help-text">الوضع الحالي: الافتراضي</div><div class="btn-row" style="margin-top:8px;"><label class="btn btn-primary" style="cursor:pointer;padding:8px 12px;font-size:12px;">📁 رفع ملف<input type="file" accept="audio/*" onchange="uploadSoundSlot('wrong',this)"></label><button type="button" class="btn btn-danger" style="padding:8px 12px;font-size:12px;" onclick="toggleRecordSlot('wrong',this)">⏺ تسجيل</button><button type="button" class="btn btn-ghost" style="padding:8px 12px;font-size:12px;" onclick="clearSoundSlot('wrong')">🗑️ إزالة</button></div><audio id="preview_wrong" controls></audio></div>
         <div id="recordLiveStatus" class="help-text"></div>
-        <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px;cursor:pointer;">
-          <input type="checkbox" id="chkSpeakAfterCustom"><span>نطق اسم المتسابق بعد انتهاء الصوت المخصص في شاشة النتائج</span>
-        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px;cursor:pointer;"><input type="checkbox" id="chkSpeakAfterCustom"><span>نطق اسم المتسابق بعد الصوت المخصص</span></label>
       </div>
 
       <div class="tab-pane" id="tab-settings">
-        <div class="btn-row" style="margin-bottom:16px;">
-          <button id="btnSyncNow" class="btn-primary">☁️ مزامنة الآن</button>
-          <button id="btnReloadBundle" class="btn-warning">📥 إعادة تحميل code-SCHOOLE.json</button>
-        </div>
-        <h4 style="margin:0 0 10px;">📁 إدارة التصنيفات</h4>
-        <div id="categoriesList"></div>
-        <button id="btnAddCategory" class="btn-primary" style="margin-top:8px;">➕ إضافة تصنيف</button>
-        <h4 style="margin:24px 0 10px;">⚙️ إعدادات عامة</h4>
-        <div class="form-row">
-          <div class="form-field"><label>الحد الأقصى للأسئلة في الفقرة (10-50)</label><input type="number" id="setMaxPerRound" min="10" max="50" value="50"></div>
-        </div>
-        <button id="btnSaveGeneral" class="btn-primary">💾 حفظ</button>
-        <h4 style="margin:24px 0 10px;color:#fca5a5;">⚠️ منطقة الخطر</h4>
-        <button id="btnResetAll" class="btn-danger">🔄 إعادة الإعدادات (مع حفظ نسخة احتياطية للأسئلة)</button>
+        <div class="btn-row" style="margin-bottom:16px;"><button id="btnSyncNow" class="btn-primary">☁️ مزامنة الآن</button><button id="btnReloadBundle" class="btn-warning">📥 إعادة تحميل code-SCHOOLE.json</button></div>
+        <h4 style="margin:0 0 10px;">📁 إدارة التصنيفات</h4><div id="categoriesList"></div><button id="btnAddCategory" class="btn-primary" style="margin-top:8px;">➕ إضافة تصنيف</button>
+        <h4 style="margin:24px 0 10px;">⚙️ إعدادات عامة</h4><div class="form-row"><div class="form-field"><label>الحد الأقصى للأسئلة في الفقرة (10-50)</label><input type="number" id="setMaxPerRound" min="10" max="50" value="50"></div></div><button id="btnSaveGeneral" class="btn-primary">💾 حفظ</button>
+        <h4 style="margin:24px 0 10px;color:#fca5a5;">⚠️ منطقة الخطر</h4><button id="btnResetAll" class="btn-danger">🔄 إعادة الإعدادات</button>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-const STORAGE_KEY = 'quizSystemV24';
-const LEGACY_STORAGE_KEYS = ['quizSystemV23','quizSystemV22','quizSystemV21','quizSystemV20','quizSystemV19','quizSystemV18','quizSystemV6'];
-const FIREBASE_URL = 'https://different-questions-default-rtdb.firebaseio.com/';
-const EXTERNAL_QUESTIONS_BUNDLE_URL = './code-SCHOOLE.json';
-const FALLBACK_QUESTIONS_BUNDLE_URL = './questions-bank-bundle.json';
-const SOUND_STORE_KEY = 'quizCustomSoundsV2';
-const SOUND_PREFS_KEY = 'quizSoundPrefsV2';
-const PENDING_ATTEMPTS_KEY = 'quizPendingAttemptsV1';
-const LOCAL_ATTEMPTS_KEY = 'quizLocalAttemptsV1';
-const REG_REQUESTS_KEY = 'quizPendingRegistrationsV1';
-const SOUND_CLOUD_PATH = '/quizSoundSettings.json';
-const IMAGE_CLOUD_PATH = '/quizQuestionImages.json';
-const DEVICE_FILTER_KEY = 'quizDeviceFilterV1';
-const DEVICE_TOKEN_KEY  = 'quizDeviceTokenV1';
-const QUESTION_TIME_LIMIT = 30;
-const LEVEL_DISTRIBUTION_TARGET = 1000;
+const STORAGE_KEY='quizSystemV24',LEGACY_STORAGE_KEYS=['quizSystemV23','quizSystemV22','quizSystemV21','quizSystemV20','quizSystemV19','quizSystemV18','quizSystemV6'];
+const FIREBASE_URL='https://different-questions-default-rtdb.firebaseio.com/';
+const EXTERNAL_QUESTIONS_BUNDLE_URL='./code-SCHOOLE.json',FALLBACK_QUESTIONS_BUNDLE_URL='./questions-bank-bundle.json';
+const SOUND_STORE_KEY='quizCustomSoundsV2',SOUND_PREFS_KEY='quizSoundPrefsV2',PENDING_ATTEMPTS_KEY='quizPendingAttemptsV1',LOCAL_ATTEMPTS_KEY='quizLocalAttemptsV1',REG_REQUESTS_KEY='quizPendingRegistrationsV1';
+const SOUND_CLOUD_PATH='/quizSoundSettings.json',IMAGE_CLOUD_PATH='/quizQuestionImages.json',DEVICE_FILTER_KEY='quizDeviceFilterV1',DEVICE_TOKEN_KEY='quizDeviceTokenV1';
+const QUESTION_TIME_LIMIT=30,LEVEL_DISTRIBUTION_TARGET=1000;
 
-let questionTimer = null, timeLeft = QUESTION_TIME_LIMIT;
-let audioCtx = null, activeAudioEl = null;
-let mediaRecorder = null, recordingSlot = null, recordedChunks = [], recordTimer = null, recordSec = 0;
-let cloudImagesCache = {}, currentImageCloudKey = '';
-let lastAttemptRecord = null;
-let deviceFilter = { mode:'off', allow:[], deny:[] };
-let activeQuestionMode = 'school';
-let externalBundleQuestions = [];
-let registrationRequests = [];
+let questionTimer=null,timeLeft=QUESTION_TIME_LIMIT,audioCtx=null,activeAudioEl=null,mediaRecorder=null,recordingSlot=null,recordedChunks=[],recordTimer=null,recordSec=0;
+let cloudImagesCache={},currentImageCloudKey='',lastAttemptRecord=null,deviceFilter={mode:'off',allow:[],deny:[]},activeQuestionMode='school',externalBundleQuestions=[],registrationRequests=[];
 
-const DEFAULT_CATEGORIES = {
-  math: 'الرياضيات والجداول', animals: 'الحيوانات وغذائها', science: 'العلوم والفضاء',
-  industries: 'الصناعات', plants: 'النباتات والطبيعة', earth_space: 'الأرض والفضاء',
-  arabic: 'اللغة العربية', geography: 'الجغرافيا والأعلام', general: 'معلومات عامة',
-  riddles: 'ألغاز وتفكير', values: 'سلوك وصحة', english: 'اللغة الإنجليزية',
-  history: 'التاريخ والحضارات', islamic: 'التربية الإسلامية', algebra_logic: 'جبر ومنطق',
-  school_stem: 'العلوم والفيزياء والكيمياء والأحياء', school_cs: 'الحاسب والبرمجة'
-};
-const SCHOOL_GRADES = [
-  { key:'p1', label:'الصف الأول الابتدائي', level:1 },{ key:'p2', label:'الصف الثاني الابتدائي', level:1 },
-  { key:'p3', label:'الصف الثالث الابتدائي', level:1 },{ key:'p4', label:'الصف الرابع الابتدائي', level:2 },
-  { key:'p5', label:'الصف الخامس الابتدائي', level:2 },{ key:'p6', label:'الصف السادس الابتدائي', level:2 },
-  { key:'m1', label:'الصف الأول المتوسط', level:3 },{ key:'m2', label:'الصف الثاني المتوسط', level:3 },
-  { key:'m3', label:'الصف الثالث المتوسط', level:3 },{ key:'h1', label:'الصف الأول الثانوي', level:4 },
-  { key:'h2', label:'الصف الثاني الثانوي', level:4 },{ key:'h3', label:'الصف الثالث الثانوي', level:4 }
-];
-const CURRICULUM_LABELS = { gov: 'حكومي', private: 'أهلي', intl: 'عالمي (IB / IGCSE / SAT)' };
-const SCHOOL_SUBJECTS = {
-  math: 'الرياضيات', science: 'العلوم', physics: 'الفيزياء', chemistry: 'الكيمياء',
-  biology: 'الأحياء', arabic: 'اللغة العربية', english: 'اللغة الإنجليزية', islamic: 'التربية الإسلامية',
-  social: 'الدراسات الاجتماعية', history: 'التاريخ', geography: 'الجغرافيا', cs: 'الحاسب والبرمجة'
-};
-const ROLES = { admin:{name:'مدير',canEdit:true,canManageUsers:true}, editor:{name:'محرر',canEdit:true,canManageUsers:false}, player:{name:'لاعب',canEdit:false,canManageUsers:false} };
-const DEFAULT_USERS = [
-  { id:'u_admin', username:'admin', password:'admin', displayName:'المدير', role:'admin' },
-  { id:'u_editor', username:'editor', password:'editor', displayName:'المحرر', role:'editor' },
-  { id:'u_player', username:'player', password:'player', displayName:'اللاعب', role:'player' }
-];
-const WORLD_COUNTRIES = [
-  ['sa','المملكة العربية السعودية','الرياض'],['ae','الإمارات العربية المتحدة','أبوظبي'],['eg','مصر','القاهرة'],
-  ['jo','الأردن','عمّان'],['kw','الكويت','مدينة الكويت'],['qa','قطر','الدوحة'],['bh','البحرين','المنامة'],
-  ['om','عمان','مسقط'],['ma','المغرب','الرباط'],['dz','الجزائر','الجزائر'],['tn','تونس','تونس'],
-  ['iq','العراق','بغداد'],['sy','سوريا','دمشق'],['lb','لبنان','بيروت'],['ye','اليمن','صنعاء'],
-  ['jp','اليابان','طوكيو'],['kr','كوريا الجنوبية','سول'],['cn','الصين','بكين'],['in','الهند','نيودلهي'],
-  ['tr','تركيا','أنقرة'],['fr','فرنسا','باريس'],['de','ألمانيا','برلين'],['gb','المملكة المتحدة','لندن'],
-  ['it','إيطاليا','روما'],['es','إسبانيا','مدريد'],['br','البرازيل','برازيليا'],['ca','كندا','أوتاوا'],
-  ['us','الولايات المتحدة','واشنطن'],['kz','كازاخستان','أستانا'],['au','أستراليا','كانبرا']
-];
-const KNOWLEDGE_SEEDS = {
-  plants:[['أي جزء من النبات يثبته في التربة ويمتص الماء؟','الجذر',['الزهرة','الثمرة','الورقة'],1,'يمتص الجذر الماء والأملاح.'],['ما أعلى قمة جبلية في العالم؟','إيفرست',['كليمنجارو','توبقال','مون بلان'],2,'تقع في جبال الهيمالايا.'],['ما العملية التي يصنع بها النبات غذاءه بوجود الضوء؟','البناء الضوئي',['التنفس','النتح','التخمر'],3,'يحول النبات الضوء إلى غذاء.'],['ما نوع السحب المرتفعة الرقيقة التي تشبه خيوط الريش؟','السمحاق',['الركام','الضباب','الطبقية'],4,'سحب جليدية عالية.']],
-  animals:[['ما الغذاء الأساسي للأرنب؟','الجزر والخضروات الورقية',['الأسماك','اللحوم','الحشرات'],1,'الأرانب عاشبة.'],['كيف تتنفس الأسماك تحت الماء؟','بالخياشيم',['بالرئتين','بالأجنحة','بالجلد'],2,'تستخلص الأكسجين المذاب.'],['كم عدد أرجل الحشرة البالغة؟','6 أرجل',['4 أرجل','8 أرجل','10 أرجل'],3,'للحشرات ستة أرجل مفصلية.'],['إلى أي طائفة ينتمي فرس البحر؟','الأسماك العظمية',['الثدييات','البرمائيات','الزواحف'],4,'فرس البحر من الأسماك العظمية.']],
-  history:[['في أي بلد توجد الأهرامات الشهيرة؟','مصر',['العراق','الأردن','المغرب'],1,'بنى الفراعنة الأهرامات.'],['ما السد التاريخي الذي اشتهر به السبأيون في اليمن؟','سد مأرب',['السد العالي','سد الفرات','سد أسوان'],2,'من أبرز منجزات سبأ.'],['ماذا كان يُلقّب ملوك حمير في اليمن القديم؟','التبابعة',['الفراعنة','القياصرة','الأكاسرة'],3,'لقب ملوك حمير.'],['ماذا كان يُلقّب ملوك الفرس الساسانيين؟','كسرى',['قيصر','النجاشي','فرعون'],4,'لقب ملوك الفرس.']],
-  english:[['ما معنى كلمة Tree بالعربية؟','شجرة',['نهر','جبل','قلم'],1,'Tree = شجرة.'],['أكمل الجملة: The sky is ____.','blue',['heavy','hungry','loud'],2,'السماء زرقاء.'],['اختر الفعل الصحيح: Yesterday, I ____ a book.','read',['reads','reading','am read'],3,'ماضٍ بسيط.'],['ما معنى المصطلح Break a leg؟','تمنٍ بالتوفيق',['إصابة قدم','الركض','التوقف'],4,'عبارة اصطلاحية إنجليزية.']],
-  riddles:[['ما الشيء الذي يكتب ولا يقرأ؟','القلم',['الدفتر','الممحاة','المسطرة'],1,'أداة كتابة.'],['ما الشيء الذي له أسنان ولا يعض؟','المشط',['المنشار','الأسد','التمساح'],2,'لتمشيط الشعر.'],['ما الشيء الذي كلما أخذت منه كبر؟','الحفرة',['الكعكة','الحقيبة','البالون'],3,'يزداد حجمها بالحفر.'],['ما الشيء الذي يطير بلا جناح ويبكي بلا عين؟','السحاب',['الطائر','الطائرة','النحلة'],4,'يهطل منه المطر.']],
-  general:[['كم عدد أيام الأسبوع؟','7',['5','6','8'],1,'الأسبوع 7 أيام.'],['كم عدد فصول السنة؟','4 فصول',['2','3','6'],2,'الربيع والصيف والخريف والشتاء.'],['ما أطول نهر في العالم؟','النيل',['الأمازون','الفرات','دجلة'],3,'نهر النيل.'],['ما أكبر محيط في العالم؟','المحيط الهادئ',['الأطلسي','الهندي','المتجمد'],4,'يغطي مساحة شاسعة.']]
-};
+const DEFAULT_CATEGORIES={math:'الرياضيات والجداول',animals:'الحيوانات وغذائها',science:'العلوم والفضاء',industries:'الصناعات',plants:'النباتات والطبيعة',earth_space:'الأرض والفضاء',arabic:'اللغة العربية',geography:'الجغرافيا والأعلام',general:'معلومات عامة',riddles:'ألغاز وتفكير',values:'سلوك وصحة',english:'اللغة الإنجليزية',history:'التاريخ والحضارات',islamic:'التربية الإسلامية',algebra_logic:'جبر ومنطق',school_stem:'العلوم والفيزياء والكيمياء والأحياء',school_cs:'الحاسب والبرمجة'};
+const SCHOOL_GRADES=[{key:'p1',label:'الصف الأول الابتدائي',level:1},{key:'p2',label:'الصف الثاني الابتدائي',level:1},{key:'p3',label:'الصف الثالث الابتدائي',level:1},{key:'p4',label:'الصف الرابع الابتدائي',level:2},{key:'p5',label:'الصف الخامس الابتدائي',level:2},{key:'p6',label:'الصف السادس الابتدائي',level:2},{key:'m1',label:'الصف الأول المتوسط',level:3},{key:'m2',label:'الصف الثاني المتوسط',level:3},{key:'m3',label:'الصف الثالث المتوسط',level:3},{key:'h1',label:'الصف الأول الثانوي',level:4},{key:'h2',label:'الصف الثاني الثانوي',level:4},{key:'h3',label:'الصف الثالث الثانوي',level:4}];
+const CURRICULUM_LABELS={gov:'حكومي',private:'أهلي',intl:'عالمي (IB / IGCSE / SAT)'};
+const SCHOOL_SUBJECTS={math:'الرياضيات',science:'العلوم',physics:'الفيزياء',chemistry:'الكيمياء',biology:'الأحياء',arabic:'اللغة العربية',english:'اللغة الإنجليزية',islamic:'التربية الإسلامية',social:'الدراسات الاجتماعية',history:'التاريخ',geography:'الجغرافيا',cs:'الحاسب والبرمجة'};
+const ROLES={admin:{name:'مدير',canEdit:true,canManageUsers:true},editor:{name:'محرر',canEdit:true,canManageUsers:false},player:{name:'لاعب',canEdit:false,canManageUsers:false}};
+const DEFAULT_USERS=[{id:'u_admin',username:'admin',password:'admin',displayName:'المدير',role:'admin'},{id:'u_editor',username:'editor',password:'editor',displayName:'المحرر',role:'editor'},{id:'u_player',username:'player',password:'player',displayName:'اللاعب',role:'player'}];
+const WORLD_COUNTRIES=[['sa','المملكة العربية السعودية','الرياض'],['ae','الإمارات العربية المتحدة','أبوظبي'],['eg','مصر','القاهرة'],['jo','الأردن','عمّان'],['kw','الكويت','مدينة الكويت'],['qa','قطر','الدوحة'],['bh','البحرين','المنامة'],['om','عمان','مسقط'],['ma','المغرب','الرباط'],['dz','الجزائر','الجزائر'],['tn','تونس','تونس'],['iq','العراق','بغداد'],['sy','سوريا','دمشق'],['lb','لبنان','بيروت'],['ye','اليمن','صنعاء'],['jp','اليابان','طوكيو'],['kr','كوريا الجنوبية','سول'],['cn','الصين','بكين'],['in','الهند','نيودلهي'],['tr','تركيا','أنقرة'],['fr','فرنسا','باريس'],['de','ألمانيا','برلين'],['gb','المملكة المتحدة','لندن'],['it','إيطاليا','روما'],['es','إسبانيا','مدريد'],['br','البرازيل','برازيليا'],['ca','كندا','أوتاوا'],['us','الولايات المتحدة','واشنطن'],['kz','كازاخستان','أستانا'],['au','أستراليا','كانبرا']];
+const KNOWLEDGE_SEEDS={plants:[['أي جزء من النبات يثبته في التربة ويمتص الماء؟','الجذر',['الزهرة','الثمرة','الورقة'],1,'يمتص الجذر الماء والأملاح.'],['ما أعلى قمة جبلية في العالم؟','إيفرست',['كليمنجارو','توبقال','مون بلان'],2,'تقع في جبال الهيمالايا.'],['ما العملية التي يصنع بها النبات غذاءه بوجود الضوء؟','البناء الضوئي',['التنفس','النتح','التخمر'],3,'يحول النبات الضوء إلى غذاء.'],['ما نوع السحب المرتفعة الرقيقة التي تشبه خيوط الريش؟','السمحاق',['الركام','الضباب','الطبقية'],4,'سحب جليدية عالية.']],animals:[['ما الغذاء الأساسي للأرنب؟','الجزر والخضروات الورقية',['الأسماك','اللحوم','الحشرات'],1,'الأرانب عاشبة.'],['كيف تتنفس الأسماك تحت الماء؟','بالخياشيم',['بالرئتين','بالأجنحة','بالجلد'],2,'تستخلص الأكسجين المذاب.'],['كم عدد أرجل الحشرة البالغة؟','6 أرجل',['4 أرجل','8 أرجل','10 أرجل'],3,'للحشرات ستة أرجل مفصلية.'],['إلى أي طائفة ينتمي فرس البحر؟','الأسماك العظمية',['الثدييات','البرمائيات','الزواحف'],4,'فرس البحر من الأسماك العظمية.']],history:[['في أي بلد توجد الأهرامات الشهيرة؟','مصر',['العراق','الأردن','المغرب'],1,'بنى الفراعنة الأهرامات.'],['ما السد التاريخي الذي اشتهر به السبأيون في اليمن؟','سد مأرب',['السد العالي','سد الفرات','سد أسوان'],2,'من أبرز منجزات سبأ.'],['ماذا كان يُلقّب ملوك حمير في اليمن القديم؟','التبابعة',['الفراعنة','القياصرة','الأكاسرة'],3,'لقب ملوك حمير.'],['ماذا كان يُلقّب ملوك الفرس الساسانيين؟','كسرى',['قيصر','النجاشي','فرعون'],4,'لقب ملوك الفرس.']],english:[['ما معنى كلمة Tree بالعربية؟','شجرة',['نهر','جبل','قلم'],1,'Tree = شجرة.'],['أكمل الجملة: The sky is ____.','blue',['heavy','hungry','loud'],2,'السماء زرقاء.'],['اختر الفعل الصحيح: Yesterday, I ____ a book.','read',['reads','reading','am read'],3,'ماضٍ بسيط.'],['ما معنى المصطلح Break a leg؟','تمنٍ بالتوفيق',['إصابة قدم','الركض','التوقف'],4,'عبارة اصطلاحية إنجليزية.']],riddles:[['ما الشيء الذي يكتب ولا يقرأ؟','القلم',['الدفتر','الممحاة','المسطرة'],1,'أداة كتابة.'],['ما الشيء الذي له أسنان ولا يعض؟','المشط',['المنشار','الأسد','التمساح'],2,'لتمشيط الشعر.'],['ما الشيء الذي كلما أخذت منه كبر؟','الحفرة',['الكعكة','الحقيبة','البالون'],3,'يزداد حجمها بالحفر.'],['ما الشيء الذي يطير بلا جناح ويبكي بلا عين؟','السحاب',['الطائر','الطائرة','النحلة'],4,'يهطل منه المطر.']],general:[['كم عدد أيام الأسبوع؟','7',['5','6','8'],1,'الأسبوع 7 أيام.'],['كم عدد فصول السنة؟','4 فصول',['2','3','6'],2,'الربيع والصيف والخريف والشتاء.'],['ما أطول نهر في العالم؟','النيل',['الأمازون','الفرات','دجلة'],3,'نهر النيل.'],['ما أكبر محيط في العالم؟','المحيط الهادئ',['الأطلسي','الهندي','المتجمد'],4,'يغطي مساحة شاسعة.']]};
 
-function makeSlideSvgDataUrl(title, subtitle, accentColor='#38bdf8'){
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><rect width="640" height="260" rx="18" fill="url(#g)"/><circle cx="560" cy="52" r="90" fill="${accentColor}" opacity="0.14"/><circle cx="80" cy="220" r="70" fill="#22c55e" opacity="0.12"/><rect x="24" y="24" width="592" height="212" rx="14" fill="none" stroke="${accentColor}" stroke-opacity="0.45" stroke-width="2"/><text x="320" y="112" text-anchor="middle" fill="#f8fafc" font-family="Tahoma,Arial,sans-serif" font-size="28" font-weight="bold">${title.replace(/[<>&"]/g,'')}</text><text x="320" y="158" text-anchor="middle" fill="#94a3b8" font-family="Tahoma,Arial,sans-serif" font-size="18">${subtitle.replace(/[<>&"]/g,'')}</text></svg>`;
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
+function makeSlideSvgDataUrl(title,subtitle,accentColor='#38bdf8'){const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><rect width="640" height="260" rx="18" fill="url(#g)"/><circle cx="560" cy="52" r="90" fill="${accentColor}" opacity="0.14"/><circle cx="80" cy="220" r="70" fill="#22c55e" opacity="0.12"/><rect x="24" y="24" width="592" height="212" rx="14" fill="none" stroke="${accentColor}" stroke-opacity="0.45" stroke-width="2"/><text x="320" y="112" text-anchor="middle" fill="#f8fafc" font-family="Tahoma,Arial,sans-serif" font-size="28" font-weight="bold">${title.replace(/[<>&"]/g,'')}</text><text x="320" y="158" text-anchor="middle" fill="#94a3b8" font-family="Tahoma,Arial,sans-serif" font-size="18">${subtitle.replace(/[<>&"]/g,'')}</text></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
+function generateSchoolCurriculumBank(){const bank=[];const curricula=['gov','private','intl'];const templates={math:[['في الرياضيات، ما ناتج الجمع الذهني: {A} + {B}؟',(a,b)=>a+b,(a,b)=>`${a} + ${b} = ${a+b}`,'math','#38bdf8']],science:[['ما العضو المسؤول عن ضخ الدم في جسم الإنسان؟',()=>'القلب',()=>'يضخ القلب الدم المؤكسج وغير المؤكسج.','science','#22c55e']],physics:[['وفق قانون نيوتن الثاني، ماذا تساوي القوة المحصلة؟',()=>'الكتلة × التسارع',()=>'F = m × a','school_stem','#f59e0b']],chemistry:[['ما الرمز الكيميائي لعنصر الصوديوم؟',()=>'Na',()=>'الرمز الكيميائي للصوديوم هو Na.','school_stem','#a855f7']],biology:[['أين تحدث عملية البناء الضوئي داخل الخلية النباتية؟',()=>'البلاستيدات الخضراء',()=>'تحتوي البلاستيدات على الكلوروفيل.','school_stem','#10b981']],arabic:[['ما إعراب الفاعل في الجملة الفعلية المثبتة؟',()=>'مرفوع دائماً',()=>'الفاعل من المرفوعات.','arabic','#c8a45d']],english:[['Choose the correct plural of "child":',()=>'children',()=>'Child is an irregular noun.','english','#60a5fa']],islamic:[['كم عدد أركان الإيمان؟',()=>'ستة أركان',()=>'الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر.','islamic','#34d399']],social:[['ما الهدف الأساسي من الخريطة الكنتورية؟',()=>'تمثيل التضاريس والارتفاعات',()=>'تصل خطوط الكنتور النقاط متساوية الارتفاع.','geography','#fbbf24']],history:[['ما الحضارة التي عرفت الكتابة المسمارية؟',()=>'بلاد الرافدين',()=>'نشأت الكتابة المسمارية في العراق القديم.','history','#f97316']],geography:[['ما الخط الوهمي الذي يقسم الكرة الأرضية إلى نصفين شمالي وجنوبي؟',()=>'خط الاستواء',()=>'دائرة العرض صفر.','geography','#2dd4bf']],cs:[['أي بنية برمجية تُستخدم لتنفيذ كود بناءً على شرط؟',()=>'الجملة الشرطية (if)',()=>'تتحقق من الشرط قبل التنفيذ.','school_cs','#818cf8']]};const subjEntries=Object.entries(SCHOOL_SUBJECTS);SCHOOL_GRADES.forEach((grade,gIdx)=>{curricula.forEach((curr,cIdx)=>{subjEntries.forEach(([subjKey,subjName],sIdx)=>{const pair=templates[subjKey]||templates.science,tpl=pair[0],a=(gIdx+2)*3+sIdx,b=(cIdx+2)*4,qText=tpl[0].replace('{A}',a).replace('{B}',b),ans=String(tpl[1](a,b)),exp=tpl[2](a,b);const distractors={'القلب':['الرئتان','الكبد','المعدة'],'الكتلة × التسارع':['الكتلة ÷ التسارع','السرعة × الزمن','الضغط × المساحة'],'Na':['So','Sd','Au'],'البلاستيدات الخضراء':['الميتوكوندريا','النواة','الريبوسومات'],'مرفوع دائماً':['منصوب دائماً','مجرور دائماً','مجزوم دائماً'],'children':['childs','childes','childrenes'],'ستة أركان':['خمسة أركان','أربعة أركان','سبعة أركان'],'تمثيل التضاريس والارتفاعات':['قياس سرعة الرياح','تحديد كثافة السكان','حساب عمق البحار'],'بلاد الرافدين':['حضارة المايا','حضارة الإنكا','حضارة الإغريق'],'خط الاستواء':['خط غرينتش','مدار السرطان','الدائرة القطبية'],'الجملة الشرطية (if)':['مؤقت النظام','محرك البحث','بطاقة الشبكة']};let wrongs=distractors[ans]?[...distractors[ans]]:[String(Number(ans)+2||'خيار أ'),String(Number(ans)+5||'خيار ب'),String(Math.max(1,Number(ans)-1)||'خيار ج')];wrongs=wrongs.filter(w=>w!==ans).slice(0,3);while(wrongs.length<3)wrongs.push(`خيار بديل ${wrongs.length+1}`);bank.push({id:`SCH_${grade.key.toUpperCase()}_${curr.toUpperCase()}_${subjKey.toUpperCase()}_${sIdx+1}`,track:'school',grade:grade.key,gradeLabel:grade.label,curriculum:curr,curriculumLabel:CURRICULUM_LABELS[curr],subject:subjKey,subjectLabel:subjName,category:tpl[3],level:grade.level,question:qText,options:shuffleArr([ans,...wrongs]),answer:ans,explanation:`${grade.label} • ${CURRICULUM_LABELS[curr]} • ${subjName}: ${exp}`,imageUrl:makeSlideSvgDataUrl(`${subjName} — ${grade.label}`,`منهج ${CURRICULUM_LABELS[curr]}`,tpl[4]),imageCloudKey:'',source:'school'});});});});return bank;}
 
-function generateSchoolCurriculumBank(){
-  const bank = [];
-  const curricula = ['gov','private','intl'];
-  const templates = {
-    math:[['في الرياضيات، ما ناتج الجمع الذهني: {A} + {B}؟',(a,b)=>a+b,(a,b)=>`${a} + ${b} = ${a+b}`,'math','#38bdf8']],
-    science:[['ما العضو المسؤول عن ضخ الدم في جسم الإنسان؟',()=>'القلب',()=>'يضخ القلب الدم المؤكسج وغير المؤكسج.','science','#22c55e']],
-    physics:[['وفق قانون نيوتن الثاني، ماذا تساوي القوة المحصلة؟',()=>'الكتلة × التسارع',()=>'F = m × a','school_stem','#f59e0b']],
-    chemistry:[['ما الرمز الكيميائي لعنصر الصوديوم؟',()=>'Na',()=>'الرمز الكيميائي للصوديوم هو Na.','school_stem','#a855f7']],
-    biology:[['أين تحدث عملية البناء الضوئي داخل الخلية النباتية؟',()=>'البلاستيدات الخضراء',()=>'تحتوي البلاستيدات على الكلوروفيل.','school_stem','#10b981']],
-    arabic:[['ما إعراب الفاعل في الجملة الفعلية المثبتة؟',()=>'مرفوع دائماً',()=>'الفاعل من المرفوعات.','arabic','#c8a45d']],
-    english:[['Choose the correct plural of "child":',()=>'children',()=>'Child is an irregular noun.','english','#60a5fa']],
-    islamic:[['كم عدد أركان الإيمان؟',()=>'ستة أركان',()=>'الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر.','islamic','#34d399']],
-    social:[['ما الهدف الأساسي من الخريطة الكنتورية؟',()=>'تمثيل التضاريس والارتفاعات',()=>'تصل خطوط الكنتور النقاط متساوية الارتفاع.','geography','#fbbf24']],
-    history:[['ما الحضارة التي عرفت الكتابة المسمارية؟',()=>'بلاد الرافدين',()=>'نشأت الكتابة المسمارية في العراق القديم.','history','#f97316']],
-    geography:[['ما الخط الوهمي الذي يقسم الكرة الأرضية إلى نصفين شمالي وجنوبي؟',()=>'خط الاستواء',()=>'دائرة العرض صفر.','geography','#2dd4bf']],
-    cs:[['أي بنية برمجية تُستخدم لتنفيذ كود بناءً على شرط؟',()=>'الجملة الشرطية (if)',()=>'تتحقق من الشرط قبل التنفيذ.','school_cs','#818cf8']]
-  };
-  const subjEntries = Object.entries(SCHOOL_SUBJECTS);
-  SCHOOL_GRADES.forEach((grade,gIdx)=>{
-    curricula.forEach((curr,cIdx)=>{
-      subjEntries.forEach(([subjKey,subjName],sIdx)=>{
-        const pair = templates[subjKey] || templates.science;
-        const tpl = pair[0];
-        const a = (gIdx+2)*3+sIdx, b = (cIdx+2)*4;
-        const qText = tpl[0].replace('{A}',a).replace('{B}',b);
-        const ans = String(tpl[1](a,b));
-        const exp = tpl[2](a,b);
-        const distractors = {
-          'القلب':['الرئتان','الكبد','المعدة'],'الكتلة × التسارع':['الكتلة ÷ التسارع','السرعة × الزمن','الضغط × المساحة'],
-          'Na':['So','Sd','Au'],'البلاستيدات الخضراء':['الميتوكوندريا','النواة','الريبوسومات'],
-          'مرفوع دائماً':['منصوب دائماً','مجرور دائماً','مجزوم دائماً'],'children':['childs','childes','childrenes'],
-          'ستة أركان':['خمسة أركان','أربعة أركان','سبعة أركان'],'تمثيل التضاريس والارتفاعات':['قياس سرعة الرياح','تحديد كثافة السكان','حساب عمق البحار'],
-          'بلاد الرافدين':['حضارة المايا','حضارة الإنكا','حضارة الإغريق'],'خط الاستواء':['خط غرينتش','مدار السرطان','الدائرة القطبية'],
-          'الجملة الشرطية (if)':['مؤقت النظام','محرك البحث','بطاقة الشبكة']
-        };
-        let wrongs = distractors[ans] ? [...distractors[ans]] : [String(Number(ans)+2||'خيار أ'),String(Number(ans)+5||'خيار ب'),String(Math.max(1,Number(ans)-1)||'خيار ج')];
-        wrongs = wrongs.filter(w=>w!==ans).slice(0,3);
-        while(wrongs.length<3) wrongs.push(`خيار بديل ${wrongs.length+1}`);
-        bank.push({
-          id:`SCH_${grade.key.toUpperCase()}_${curr.toUpperCase()}_${subjKey.toUpperCase()}_${sIdx+1}`,
-          track:'school',grade:grade.key,gradeLabel:grade.label,curriculum:curr,curriculumLabel:CURRICULUM_LABELS[curr],
-          subject:subjKey,subjectLabel:subjName,category:tpl[3],level:grade.level,question:qText,
-          options:shuffleArr([ans,...wrongs]),answer:ans,
-          explanation:`${grade.label} • ${CURRICULUM_LABELS[curr]} • ${subjName}: ${exp}`,
-          imageUrl:makeSlideSvgDataUrl(`${subjName} — ${grade.label}`,`منهج ${CURRICULUM_LABELS[curr]}`,tpl[4]),
-          imageCloudKey:'',source:'school'
-        });
-      });
-    });
-  });
-  return bank;
-}
-
-let store = { version:24,questions:[],userQuestions:[],categories:{...DEFAULT_CATEGORIES},settings:{maxPerRound:50},users:DEFAULT_USERS.map(u=>({...u})) };
-let ROUNDS=[],currentRoundIdx=0,currentQuestions=[],currentQIdx=0,score=0,wrongAnswers=[];
-let answeredCurrent=false,used5050=false,usedHint=false,lifes={fifty:3,hint:3};
-let editingId=null,selectedIds=new Set(),listPage=0;
-const LIST_PAGE_SIZE=50;
-let currentUser=null,quizStartTime=null,userAnswers=[];
+let store={version:24,questions:[],userQuestions:[],categories:{...DEFAULT_CATEGORIES},settings:{maxPerRound:50},users:DEFAULT_USERS.map(u=>({...u}))};
+let ROUNDS=[],currentRoundIdx=0,currentQuestions=[],currentQIdx=0,score=0,wrongAnswers=[],answeredCurrent=false,used5050=false,usedHint=false,lifes={fifty:3,hint:3};
+let editingId=null,selectedIds=new Set(),listPage=0;const LIST_PAGE_SIZE=50;let currentUser=null,quizStartTime=null,userAnswers=[];
 
 function genId(p){return (p||'u')+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);}
 function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
@@ -821,7 +575,7 @@ function toast(msg,type){type=type||'info';const t=document.createElement('div')
 function formatDateTime(ts){const d=new Date(ts||Date.now());return d.toLocaleDateString('ar-SA')+' — '+d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});}
 function isOnlineReady(){return typeof navigator!=='undefined'&&navigator.onLine&&FIREBASE_URL&&FIREBASE_URL.trim()!=='';}
 function updateNetworkUI(){const pill=document.getElementById('netStatusPill'),online=typeof navigator!=='undefined'&&navigator.onLine;if(pill){pill.textContent=online?'☁️ متصل':'📴 أوفلاين';pill.className='pill net-pill '+(online?'online':'offline');}const cnt=document.getElementById('pendingQueueCount');if(cnt)cnt.textContent=String(getPendingAttempts().length);}
-async function cloudFetch(path,options={}){if(!isOnlineReady())return null;const ctrl=typeof AbortController!=='undefined'?new AbortController():null;const timer=ctrl?setTimeout(()=>ctrl.abort(),5000):null;try{const res=await fetch(FIREBASE_URL.replace(/\/$/,'')+path,{...options,signal:ctrl?ctrl.signal:undefined});if(!res.ok)return null;return await res.json();}catch(e){return null;}finally{if(timer)clearTimeout(timer);}}
+async function cloudFetch(path,options={}){if(!isOnlineReady())return null;const ctrl=typeof AbortController!=='undefined'?new AbortController():null;const timer=ctrl?setTimeout(()=>ctrl.abort(),4000):null;try{const res=await fetch(FIREBASE_URL.replace(/\/$/,'')+path,{...options,signal:ctrl?ctrl.signal:undefined});if(!res.ok)return null;return await res.json();}catch(e){return null;}finally{if(timer)clearTimeout(timer);}}
 function isAdmin(){return currentUser&&currentUser.role==='admin';}
 function canEdit(){return currentUser&&(currentUser.role==='admin'||currentUser.role==='editor');}
 function canManageUsers(){return isAdmin();}
@@ -830,8 +584,8 @@ function toggleLoginPass(){const inp=document.getElementById('loginPassword'),bt
 function saveDeviceFilter(){try{localStorage.setItem(DEVICE_FILTER_KEY,JSON.stringify(deviceFilter));}catch(e){}}
 function getBrowserFingerprint(){const parts=[navigator.userAgent||"",navigator.language||"",navigator.platform||"",`${screen.width}x${screen.height}x${screen.colorDepth}`,Intl.DateTimeFormat().resolvedOptions().timeZone||"",navigator.hardwareConcurrency||0,navigator.deviceMemory||0];let hash=5381;const str=parts.join("|");for(let i=0;i<str.length;i++){hash=((hash<<5)+hash)+str.charCodeAt(i);hash|=0;}return "fp_"+Math.abs(hash).toString(36);}
 function getDeviceToken(){let token=localStorage.getItem(DEVICE_TOKEN_KEY);if(!token){token="dev_"+crypto.getRandomValues(new Uint32Array(2)).join("");localStorage.setItem(DEVICE_TOKEN_KEY,token);}return token;}
-async function getClientIP(){try{if(!navigator.onLine)return "offline";const res=await fetch("https://api.ipify.org?format=json",{cache:"no-store"});const data=await res.json();return data.ip||"unknown";}catch(e){return "unknown";}}
-async function isDeviceAllowed(){if(deviceFilter.mode==="off")return true;if(currentUser&&currentUser.role==="admin")return true;const fp=getBrowserFingerprint(),token=getDeviceToken(),ip=await getClientIP();const list=deviceFilter.mode==="allow"?deviceFilter.allow:deviceFilter.deny;const matched=list.some(entry=>{if(!entry)return false;if(entry.ip&&entry.ip===ip)return true;if(entry.fp&&entry.fp===fp)return true;if(entry.token&&entry.token===token)return true;return false;});return deviceFilter.mode==="allow"?matched:!matched;}
+async function getClientIP(){if(!navigator.onLine)return "offline";const ctrl=typeof AbortController!=='undefined'?new AbortController():null;const timer=ctrl?setTimeout(()=>ctrl.abort(),2500):null;try{const res=await fetch("https://api.ipify.org?format=json",{cache:"no-store",signal:ctrl?ctrl.signal:undefined});const data=await res.json();return data.ip||"unknown";}catch(e){return "unknown";}finally{if(timer)clearTimeout(timer);}}
+async function isDeviceAllowed(){if(!deviceFilter||deviceFilter.mode==="off")return true;if(currentUser&&currentUser.role==="admin")return true;const fp=getBrowserFingerprint(),token=getDeviceToken(),ip=await getClientIP();if(ip==="offline"||ip==="unknown")return true;const list=deviceFilter.mode==="allow"?deviceFilter.allow:deviceFilter.deny;if(!Array.isArray(list)||!list.length)return deviceFilter.mode!=="allow";const matched=list.some(entry=>{if(!entry)return false;if(entry.ip&&entry.ip===ip)return true;if(entry.fp&&entry.fp===fp)return true;if(entry.token&&entry.token===token)return true;return false;});return deviceFilter.mode==="allow"?matched:!matched;}
 async function requireDeviceAllowed(){if(await isDeviceAllowed())return true;const ip=await getClientIP();document.body.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0f172a;color:#f8fafc;font-family:Tahoma,sans-serif;text-align:center;padding:24px;"><div style="max-width:520px;border:1px solid rgba(56,189,248,.3);border-radius:20px;padding:32px;background:#1e293b;box-shadow:0 20px 50px rgba(0,0,0,.5);"><h2 style="color:#38bdf8;margin-top:0;">🚫 الوصول مرفوض</h2><p style="line-height:1.9;">هذا الجهاز غير مصرّح له بالوصول إلى التطبيق.</p><hr style="border-color:rgba(56,189,248,.2);margin:18px 0;"><div style="font-size:12px;color:#94a3b8;text-align:right;direction:ltr;"><div><strong>IP:</strong> ${escapeHtml(ip)}</div><div><strong>FP:</strong> ${escapeHtml(getBrowserFingerprint())}</div><div><strong>Token:</strong> ${escapeHtml(getDeviceToken())}</div></div></div></div>`;throw new Error("ACCESS_DENIED");}
 
 function normalizeStrictQuestion(text){return String(text||'').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[؟?.,،!؛:()«»"'\[\]#]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();}
@@ -862,114 +616,18 @@ function renderRoundChips(){const grid=document.getElementById('roundsGrid');if(
 function refreshCategorySelects(){const counts={};store.questions.forEach(q=>{counts[q.category]=(counts[q.category]||0)+1;});const opts=Object.entries(store.categories).map(([k,v])=>'<option value="'+k+'">'+escapeHtml(v)+' ('+(counts[k]||0).toLocaleString('en-US')+')</option>').join('');['catSelect','listCategory'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const cur=el.value;el.innerHTML='<option value="all">جميع الأنواع ('+store.questions.length.toLocaleString('en-US')+')</option>'+opts;if(cur&&[...el.options].some(o=>o.value===cur))el.value=cur;});['bulkCategory','addCategory','importDefaultCat'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const cur=el.value;el.innerHTML=(id==='bulkCategory'?'<option value="">-- تصنيف --</option>':'')+opts;if(cur&&[...el.options].some(o=>o.value===cur))el.value=cur;});}
 function setMainTab(tabName){activeQuestionMode=tabName==='general'?'general':'school';document.getElementById('modeTabSchool').classList.toggle('active',activeQuestionMode==='school');document.getElementById('modeTabOther').classList.toggle('active',activeQuestionMode==='general');document.getElementById('schoolFiltersBox').classList.toggle('hidden',activeQuestionMode!=='school');document.getElementById('generalFiltersBox').classList.toggle('hidden',activeQuestionMode!=='general');const title=document.getElementById('homeTitle'),sub=document.getElementById('homeSubtitle');if(activeQuestionMode==='school'){title.textContent='🏫 الأسئلة المدرسية';sub.textContent='فلترة حسب الصف الدراسي، المادة، نوع المدرسة، وعدد الأسئلة';}else{title.textContent='🌐 الأسئلة العامة';sub.textContent='فلترة حسب العمر، نوع السؤال، وعدد الأسئلة';}document.getElementById('quizPanel').classList.add('hidden');document.getElementById('resultPanel').classList.add('hidden');document.getElementById('homePanel').classList.remove('hidden');rebuildRounds();}
 
-/* طلبات تسجيل المستخدمين وموافقة المدير + العدادات */
-function getPendingRegCount(){
-  return registrationRequests.filter(r=>r && r.status==='pending').length;
-}
-function updatePendingRegBadges(){
-  const count = getPendingRegCount();
-  const showAdminBadge = !!(canManageUsers() && count > 0);
-  const adminBadge = document.getElementById('adminRegBadge');
-  if(adminBadge){
-    adminBadge.textContent = String(count);
-    adminBadge.classList.toggle('hidden', !showAdminBadge);
-  }
-  const usersTabBadge = document.getElementById('usersTabRegBadge');
-  if(usersTabBadge){
-    usersTabBadge.textContent = String(count);
-    usersTabBadge.classList.toggle('hidden', !(canManageUsers() && count > 0));
-  }
-  const regCountEl = document.getElementById('regPendingCount');
-  if(regCountEl){
-    regCountEl.textContent = String(count);
-  }
-}
+function getPendingRegCount(){return registrationRequests.filter(r=>r&&r.status==='pending').length;}
+function updatePendingRegBadges(){const count=getPendingRegCount();const showAdminBadge=!!(canManageUsers()&&count>0);const adminBadge=document.getElementById('adminRegBadge');if(adminBadge){adminBadge.textContent=String(count);adminBadge.classList.toggle('hidden',!showAdminBadge);}const usersTabBadge=document.getElementById('usersTabRegBadge');if(usersTabBadge){usersTabBadge.textContent=String(count);usersTabBadge.classList.toggle('hidden',!(canManageUsers()&&count>0));}const regCountEl=document.getElementById('regPendingCount');if(regCountEl)regCountEl.textContent=String(count);}
 function loadLocalRegRequests(){try{registrationRequests=(JSON.parse(localStorage.getItem(REG_REQUESTS_KEY)||'[]')||[]).filter(r=>r&&r.status==='pending');}catch(e){registrationRequests=[];}updatePendingRegBadges();}
 function saveLocalRegRequests(){try{localStorage.setItem(REG_REQUESTS_KEY,JSON.stringify(registrationRequests));}catch(e){}updatePendingRegBadges();}
-async function fetchRegistrationRequests(){
-  loadLocalRegRequests();
-  const data = await cloudFetch('/registrationRequests.json');
-  if(data && typeof data === 'object'){
-    const arr = Object.entries(data).map(([reqId, v])=>({ reqId, ...v })).filter(x=>x && x.status === 'pending');
-    const map = new Map();
-    [...arr, ...registrationRequests.filter(x=>x.status==='pending')].forEach(x=>map.set(x.reqId, x));
-    registrationRequests = Array.from(map.values()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    saveLocalRegRequests();
-  }
-  renderRegistrationRequests();
-}
-async function submitRegistrationRequest(){
-  const displayName = document.getElementById('regDisplayName').value.trim();
-  const username = document.getElementById('regUsername').value.trim().toLowerCase();
-  const password = document.getElementById('regPassword').value;
-  const role = document.getElementById('regRole').value || 'player';
-  const note = document.getElementById('regNote').value.trim();
-  const errEl = document.getElementById('loginError');
-  errEl.textContent = '';
-  if(!displayName || !username || !password){ errEl.textContent = '⚠️ أكمل الاسم واسم المستخدم وكلمة المرور'; return; }
-  if(store.users.some(u=>String(u.username||'').toLowerCase()===username)){ errEl.textContent = '❌ اسم المستخدم مسجّل مسبقاً'; return; }
-  const reqId = 'reg_' + Date.now() + '_' + Math.random().toString(36).slice(2,6);
-  const payload = { reqId, displayName, username, password, role, note, status:'pending', createdAt:Date.now() };
-  registrationRequests.unshift(payload);
-  saveLocalRegRequests();
-  const ok = await cloudFetch('/registrationRequests/'+reqId+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-  ['regDisplayName','regUsername','regPassword','regNote'].forEach(id=>document.getElementById(id).value='');
-  switchAuthMode('login');
-  toast(ok ? '📨 تم إرسال طلبك للمدير للموافقة عليه' : '📴 حُفظ طلبك محلياً وسيُرفع عند الاتصال', ok?'success':'warn');
-}
-function renderRegistrationRequests(){
-  updatePendingRegBadges();
-  const box = document.getElementById('regRequestsList');
-  if(!box) return;
-  const pending = registrationRequests.filter(r=>r.status==='pending');
-  if(!pending.length){ box.innerHTML = '<div class="help-text">لا توجد طلبات تسجيل معلّقة حالياً.</div>'; return; }
-  box.innerHTML = pending.map(r=>`
-    <div class="attempt-item">
-      <div>
-        <b>👤 ${escapeHtml(r.displayName||r.username)}</b> <code>${escapeHtml(r.username)}</code>
-        <span class="role-badge ${escapeHtml(r.role||'player')}">${escapeHtml((ROLES[r.role]||ROLES.player).name)}</span>
-        <div class="help-text">📅 ${escapeHtml(formatDateTime(r.createdAt))}${r.note?' • '+escapeHtml(r.note):''}</div>
-      </div>
-      <div class="btn-row" style="gap:6px;">
-        <button type="button" class="btn-success" style="padding:6px 12px;font-size:12px;" onclick="approveRegistration('${escapeHtml(r.reqId)}')">✅ موافقة</button>
-        <button type="button" class="btn-danger" style="padding:6px 12px;font-size:12px;" onclick="rejectRegistration('${escapeHtml(r.reqId)}')">✖ رفض</button>
-      </div>
-    </div>`).join('');
-}
-async function approveRegistration(reqId){
-  if(!canManageUsers()) return toast('غير مصرح','error');
-  const req = registrationRequests.find(r=>r.reqId===reqId);
-  if(!req) return;
-  if(!store.users.some(u=>u.username.toLowerCase()===String(req.username).toLowerCase())){
-    store.users.push({ id:genId('u'), username:req.username, password:req.password, displayName:req.displayName||req.username, role:ROLES[req.role]?req.role:'player' });
-    saveStore();
-    await syncUsersToCloud();
-  }
-  registrationRequests = registrationRequests.filter(r=>r.reqId!==reqId);
-  saveLocalRegRequests();
-  await cloudFetch('/registrationRequests/'+reqId+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'approved',approvedAt:Date.now()})});
-  renderUsers(); renderRegistrationRequests();
-  toast('✅ تمت الموافقة وإضافة المستخدم','success');
-}
-async function rejectRegistration(reqId){
-  if(!canManageUsers()) return toast('غير مصرح','error');
-  registrationRequests = registrationRequests.filter(r=>r.reqId!==reqId);
-  saveLocalRegRequests();
-  await cloudFetch('/registrationRequests/'+reqId+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'rejected',rejectedAt:Date.now()})});
-  renderRegistrationRequests();
-  toast('تم رفض الطلب','warn');
-}
-window.approveRegistration = approveRegistration;
-window.rejectRegistration = rejectRegistration;
+async function fetchRegistrationRequests(){loadLocalRegRequests();const data=await cloudFetch('/registrationRequests.json');if(data&&typeof data==='object'){const arr=Object.entries(data).map(([reqId,v])=>({reqId,...v})).filter(x=>x&&x.status==='pending');const map=new Map();[...arr,...registrationRequests.filter(x=>x.status==='pending')].forEach(x=>map.set(x.reqId,x));registrationRequests=Array.from(map.values()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));saveLocalRegRequests();}renderRegistrationRequests();}
+async function submitRegistrationRequest(){const displayName=document.getElementById('regDisplayName').value.trim(),username=document.getElementById('regUsername').value.trim().toLowerCase(),password=document.getElementById('regPassword').value,role=document.getElementById('regRole').value||'player',note=document.getElementById('regNote').value.trim(),errEl=document.getElementById('loginError');errEl.textContent='';if(!displayName||!username||!password){errEl.textContent='⚠️ أكمل الاسم واسم المستخدم وكلمة المرور';return;}if(store.users.some(u=>String(u.username||'').toLowerCase()===username)){errEl.textContent='❌ اسم المستخدم مسجّل مسبقاً';return;}const reqId='reg_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);const payload={reqId,displayName,username,password,role,note,status:'pending',createdAt:Date.now()};registrationRequests.unshift(payload);saveLocalRegRequests();const ok=await cloudFetch('/registrationRequests/'+reqId+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});['regDisplayName','regUsername','regPassword','regNote'].forEach(id=>document.getElementById(id).value='');switchAuthMode('login');toast(ok?'📨 تم إرسال طلبك للمدير للموافقة عليه':'📴 حُفظ طلبك محلياً وسيُرفع عند الاتصال',ok?'success':'warn');}
+function renderRegistrationRequests(){updatePendingRegBadges();const box=document.getElementById('regRequestsList');if(!box)return;const pending=registrationRequests.filter(r=>r.status==='pending');if(!pending.length){box.innerHTML='<div class="help-text">لا توجد طلبات تسجيل معلّقة حالياً.</div>';return;}box.innerHTML=pending.map(r=>`<div class="attempt-item"><div><b>👤 ${escapeHtml(r.displayName||r.username)}</b> <code>${escapeHtml(r.username)}</code><span class="role-badge ${escapeHtml(r.role||'player')}">${escapeHtml((ROLES[r.role]||ROLES.player).name)}</span><div class="help-text">📅 ${escapeHtml(formatDateTime(r.createdAt))}${r.note?' • '+escapeHtml(r.note):''}</div></div><div class="btn-row" style="gap:6px;"><button type="button" class="btn-success" style="padding:6px 12px;font-size:12px;" onclick="approveRegistration('${escapeHtml(r.reqId)}')">✅ موافقة</button><button type="button" class="btn-danger" style="padding:6px 12px;font-size:12px;" onclick="rejectRegistration('${escapeHtml(r.reqId)}')">✖ رفض</button></div></div>`).join('');}
+async function approveRegistration(reqId){if(!canManageUsers())return toast('غير مصرح','error');const req=registrationRequests.find(r=>r.reqId===reqId);if(!req)return;if(!store.users.some(u=>u.username.toLowerCase()===String(req.username).toLowerCase())){store.users.push({id:genId('u'),username:req.username,password:req.password,displayName:req.displayName||req.username,role:ROLES[req.role]?req.role:'player'});saveStore();await syncUsersToCloud();}registrationRequests=registrationRequests.filter(r=>r.reqId!==reqId);saveLocalRegRequests();await cloudFetch('/registrationRequests/'+reqId+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'approved',approvedAt:Date.now()})});renderUsers();renderRegistrationRequests();toast('✅ تمت الموافقة وإضافة المستخدم','success');}
+async function rejectRegistration(reqId){if(!canManageUsers())return toast('غير مصرح','error');registrationRequests=registrationRequests.filter(r=>r.reqId!==reqId);saveLocalRegRequests();await cloudFetch('/registrationRequests/'+reqId+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'rejected',rejectedAt:Date.now()})});renderRegistrationRequests();toast('تم رفض الطلب','warn');}
+window.approveRegistration=approveRegistration;window.rejectRegistration=rejectRegistration;
 
-function switchAuthMode(mode){
-  const isReg = mode === 'register';
-  document.getElementById('authTabLogin').classList.toggle('active', !isReg);
-  document.getElementById('authTabRegister').classList.toggle('active', isReg);
-  document.getElementById('loginFormBox').classList.toggle('hidden', isReg);
-  document.getElementById('registerFormBox').classList.toggle('hidden', !isReg);
-  document.getElementById('loginError').textContent = '';
-}
+function switchAuthMode(mode){const isReg=mode==='register';document.getElementById('authTabLogin').classList.toggle('active',!isReg);document.getElementById('authTabRegister').classList.toggle('active',isReg);document.getElementById('loginFormBox').classList.toggle('hidden',isReg);document.getElementById('registerFormBox').classList.toggle('hidden',!isReg);document.getElementById('loginError').textContent='';}
 
 function getSoundStore(){try{return JSON.parse(localStorage.getItem(SOUND_STORE_KEY))||{};}catch(e){return{};}}
 function saveSoundStore(obj){try{localStorage.setItem(SOUND_STORE_KEY,JSON.stringify(obj));return true;}catch(e){toast('❌ حجم الصوت كبير على التخزين المحلي','error');return false;}}
@@ -1107,13 +765,16 @@ window.addEventListener('online',async()=>{updateNetworkUI();await flushPendingA
 window.addEventListener('offline',updateNetworkUI);
 
 (async function initApp(){
-  try{await requireDeviceAllowed();}catch(e){return;}
   try{const df=JSON.parse(localStorage.getItem(DEVICE_FILTER_KEY)||"null");if(df&&typeof df==="object")deviceFilter={...deviceFilter,...df};}catch(e){}
   try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(saved&&saved.version)loadStore();}catch(e){loadStore();}
   loadLocalRegRequests();
   populateSchoolFilters();refreshSoundTabUI();updateNetworkUI();
-  const cu=await fetchUsersFromCloud();if(cu&&cu.length){store.users=cu;saveStore();}
-  await Promise.all([loadExternalBundleFromFile(false),flushPendingAttempts(),fetchSoundsFromCloud(),fetchImagesFromCloud(),fetchRegistrationRequests()]);
+  try{await requireDeviceAllowed();}catch(e){return;}
+  try{
+    const cu=await fetchUsersFromCloud();
+    if(cu&&cu.length){store.users=cu;saveStore();}
+    await Promise.all([loadExternalBundleFromFile(false),flushPendingAttempts(),fetchSoundsFromCloud(),fetchImagesFromCloud(),fetchRegistrationRequests()]);
+  }catch(e){}
   const uid=localStorage.getItem('currentUserId'),found=uid?store.users.find(u=>u.id===uid):null;
   if(found){currentUser=found;enterApp();}else{document.body.classList.add('not-logged-in');}
 })();
