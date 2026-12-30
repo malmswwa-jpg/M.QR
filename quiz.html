@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f172a">
-<title>تحدي المعرفة — نظام متكامل (أوفلاين + سحابة + صوت)</title>
+<title>تحدي المعرفة</title>
 <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D8%AA%D8%AD%D8%AF%D9%8A%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%81%D8%A9%22%2C%22short_name%22%3A%22%D8%AA%D8%AD%D8%AF%D9%8A%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%81%D8%A9%22%2C%22start_url%22%3A%22.%2Fquiz.html%22%2C%22display%22%3A%22standalone%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22ar%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%7D">
 <style>
   :root {
@@ -25,6 +25,10 @@
   .pill b{color:var(--primary);}
   .net-pill.online{border-color:#16a34a;color:#bbf7d0;}
   .net-pill.offline{border-color:#d97706;color:#fde68a;}
+  .mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px;}
+  @media(max-width:700px){.mode-tabs{grid-template-columns:1fr;}}
+  .mode-tab-btn{background:var(--card);border:2px solid var(--border);color:var(--text);padding:13px 16px;border-radius:14px;font-weight:bold;font-size:14px;}
+  .mode-tab-btn.active{background:linear-gradient(135deg,#0284c7,#22c55e);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(2,132,199,.3);}
   .panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.22);}
   .panel h2{margin:0 0 6px;font-size:19px;}
   .panel p.sub{margin:0 0 18px;color:var(--muted);font-size:13px;}
@@ -82,6 +86,13 @@
   .quiz-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;}
   .lifelines{display:flex;gap:8px;flex-wrap:wrap;}
   .life-btn{background:#312e81;color:#e0e7ff;border:1px solid #4338ca;padding:9px 13px;font-size:13px;}
+  .slide-stage{background:linear-gradient(180deg,#122036,#0b1322);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:16px;}
+  .slide-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+  .slide-visual{display:flex;justify-content:center;align-items:center;background:#0b1220;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:16px;min-height:220px;}
+  .slide-visual img{max-width:100%;max-height:280px;border-radius:10px;}
+  .slide-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-top:12px;}
+  .slide-thumb{flex:0 0 auto;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;font-size:12px;}
+  .slide-thumb.active{background:var(--primary-dark);border-color:var(--primary);color:#fff;}
   .result-box{text-align:center;padding:10px;}
   .result-stars{font-size:40px;letter-spacing:6px;margin:10px 0;}
   .result-score{font-size:26px;font-weight:bold;color:var(--primary);margin:6px 0;}
@@ -181,7 +192,6 @@
   .sound-slot h4{margin:0 0 6px;font-size:14px;}
   .sound-slot audio{width:100%;margin-top:8px;display:none;}
   .rec-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ef4444;margin-left:6px;animation:timerPulse .6s infinite alternate;}
-  /* Device filter UI */
   .device-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:12px;font-size:12px;}
   .device-summary .box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;direction:ltr;text-align:left;}
   .device-summary .box b{color:var(--primary);display:block;font-size:10px;margin-bottom:3px;}
@@ -236,9 +246,40 @@
     </div>
   </div>
 
+  <div class="mode-tabs" role="tablist" aria-label="اختيار نوع الأسئلة والعرض">
+    <button type="button" id="modeTabSchool" class="mode-tab-btn active" data-mode="school">🏫 الأسئلة المدرسية (1 ابتدائي – 3 ثانوي)</button>
+    <button type="button" id="modeTabOther" class="mode-tab-btn" data-mode="general">🌐 الأسئلة الأخرى والعامة</button>
+    <button type="button" id="modeTabSlides" class="mode-tab-btn" data-mode="slides">🖼️ عرض الشرائح (صور واختيارات)</button>
+  </div>
+
   <div id="homePanel" class="panel">
-    <h2>🚀 اختر الفئة العمرية والإعدادات وابدأ</h2>
-    <p class="sub">سهل (3–6) • متوسط (7–10) • صعب (11–15) • متفوق (16–22)</p>
+    <h2 id="homeTitle">🚀 اختر المرحلة والمنهج والمادة وابدأ</h2>
+    <p id="homeSubtitle" class="sub">مناهج حكومية وأهلية وعالمية • من الصف الأول الابتدائي إلى الثالث الثانوي</p>
+
+    <div id="schoolFiltersBox" class="form-grid">
+      <div class="field">
+        <label>المرحلة / الصف الدراسي:</label>
+        <select id="gradeSelect">
+          <option value="all">جميع الصفوف (1 ابتدائي – 3 ثانوي)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>نوع المنهج:</label>
+        <select id="curriculumSelect">
+          <option value="all">الكل (حكومي + أهلي + عالمي)</option>
+          <option value="gov">حكومي</option>
+          <option value="private">أهلي</option>
+          <option value="intl">عالمي (IB / IGCSE / SAT)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>المادة الدراسية:</label>
+        <select id="subjectSelect">
+          <option value="all">جميع المواد</option>
+        </select>
+      </div>
+    </div>
+
     <div class="form-grid">
       <div class="field">
         <label>الفئة العمرية:</label>
@@ -269,7 +310,44 @@
     <div class="btn-row" style="margin-top:18px;">
       <button id="btnStartSelected" class="btn-primary" style="flex:1;min-width:200px;">▶ ابدأ الفقرة المحددة</button>
       <button id="btnRandomRound" class="btn-warning">🎲 جولة عشوائية</button>
+      <button id="btnOpenSlidesFromHome" class="btn-success">🖼️ فتح عرض الشرائح</button>
     </div>
+  </div>
+
+  <div id="slidesPanel" class="panel hidden">
+    <div class="quiz-top">
+      <div>
+        <h2 style="margin:0 0 4px;">🖼️ عارض الشرائح التفاعلي (صور واختيارات)</h2>
+        <p class="sub" style="margin:0;">يعرض الشرائح المدرسية أو العامة مع الصور والاختيارات وإمكانية التحقق الفوري</p>
+      </div>
+      <div class="btn-row">
+        <select id="slidePoolSelect" style="width:auto;">
+          <option value="school">شرائح الأسئلة المدرسية</option>
+          <option value="general">شرائح الأسئلة الأخرى</option>
+          <option value="all">الكل</option>
+        </select>
+        <button type="button" id="btnSlideAutoPlay" class="btn-ghost">⏯ تشغيل تلقائي: إيقاف</button>
+      </div>
+    </div>
+    <div class="slide-stage">
+      <div class="slide-meta">
+        <span id="slideBadge" class="badge">شريحة 1 / 1</span>
+        <span id="slideCurriculumBadge" class="badge easy">حكومي</span>
+        <span id="slideSubjectBadge" class="badge">الرياضيات</span>
+      </div>
+      <div id="slideVisual" class="slide-visual"></div>
+      <p id="slideQuestionText" class="question-text" style="margin-bottom:14px;">...</p>
+      <div id="slideOptionsGrid" class="options-grid"></div>
+      <div id="slideFeedbackBox" class="feedback-box"></div>
+    </div>
+    <div class="quiz-controls">
+      <div class="btn-row">
+        <button type="button" id="btnSlidePrev" class="btn-ghost">⬅ الشريحة السابقة</button>
+        <button type="button" id="btnSlideNext" class="btn-primary">الشريحة التالية ➔</button>
+      </div>
+      <button type="button" id="btnSlideBackHome" class="btn-ghost">🏠 العودة للإعدادات</button>
+    </div>
+    <div id="slideThumbs" class="slide-thumbs"></div>
   </div>
 
   <div id="quizPanel" class="panel hidden">
@@ -356,6 +434,7 @@
           <select id="listSource">
             <option value="all">كل المصادر</option>
             <option value="builtin">أساسية</option>
+            <option value="school">مدرسية</option>
             <option value="math">رياضيات مولّدة</option>
             <option value="ext">موازنة معرفية</option>
             <option value="user">أسئلة المستخدم</option>
@@ -609,9 +688,11 @@ let mediaRecorder = null, recordingSlot = null, recordedChunks = [], recordTimer
 let cloudImagesCache = {}, currentImageCloudKey = '';
 let lastAttemptRecord = null;
 let deviceFilter = { mode:'off', allow:[], deny:[] };
+let activeQuestionMode = 'school'; // 'school' | 'general'
+let slideDeck = [], currentSlideIdx = 0, slideAutoTimer = null;
 
 /* ============================================================
-   [2] بيانات التصنيفات والمستخدمين
+   [2] بيانات التصنيفات والمراحل والمناهج
    ============================================================ */
 const DEFAULT_CATEGORIES = {
   math: 'الرياضيات والجداول',
@@ -628,7 +709,42 @@ const DEFAULT_CATEGORIES = {
   english: 'اللغة الإنجليزية',
   history: 'التاريخ والحضارات',
   islamic: 'التربية الإسلامية',
-  algebra_logic: 'جبر ومنطق'
+  algebra_logic: 'جبر ومنطق',
+  school_stem: 'العلوم والفيزياء والكيمياء والأحياء',
+  school_cs: 'الحاسب والبرمجة'
+};
+const SCHOOL_GRADES = [
+  { key:'p1', label:'الصف الأول الابتدائي', level:1 },
+  { key:'p2', label:'الصف الثاني الابتدائي', level:1 },
+  { key:'p3', label:'الصف الثالث الابتدائي', level:1 },
+  { key:'p4', label:'الصف الرابع الابتدائي', level:2 },
+  { key:'p5', label:'الصف الخامس الابتدائي', level:2 },
+  { key:'p6', label:'الصف السادس الابتدائي', level:2 },
+  { key:'m1', label:'الصف الأول المتوسط', level:3 },
+  { key:'m2', label:'الصف الثاني المتوسط', level:3 },
+  { key:'m3', label:'الصف الثالث المتوسط', level:3 },
+  { key:'h1', label:'الصف الأول الثانوي', level:4 },
+  { key:'h2', label:'الصف الثاني الثانوي', level:4 },
+  { key:'h3', label:'الصف الثالث الثانوي', level:4 }
+];
+const CURRICULUM_LABELS = {
+  gov: 'حكومي',
+  private: 'أهلي',
+  intl: 'عالمي (IB / IGCSE / SAT)'
+};
+const SCHOOL_SUBJECTS = {
+  math: 'الرياضيات',
+  science: 'العلوم',
+  physics: 'الفيزياء',
+  chemistry: 'الكيمياء',
+  biology: 'الأحياء',
+  arabic: 'اللغة العربية',
+  english: 'اللغة الإنجليزية',
+  islamic: 'التربية الإسلامية',
+  social: 'الدراسات الاجتماعية',
+  history: 'التاريخ',
+  geography: 'الجغرافيا',
+  cs: 'الحاسب والبرمجة'
 };
 const ROLES = {
   admin: { name: 'مدير', canEdit: true, canManageUsers: true },
@@ -688,6 +804,139 @@ const KNOWLEDGE_SEEDS = {
     ['ما أكبر محيط في العالم؟','المحيط الهادئ',['الأطلسي','الهندي','المتجمد'],4,'يغطي مساحة شاسعة.']
   ]
 };
+
+function makeSlideSvgDataUrl(title, subtitle, accentColor='#38bdf8'){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>
+    <rect width="640" height="260" rx="18" fill="url(#g)"/>
+    <circle cx="560" cy="52" r="90" fill="${accentColor}" opacity="0.14"/>
+    <circle cx="80" cy="220" r="70" fill="#22c55e" opacity="0.12"/>
+    <rect x="24" y="24" width="592" height="212" rx="14" fill="none" stroke="${accentColor}" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="320" y="112" text-anchor="middle" fill="#f8fafc" font-family="Tahoma,Arial,sans-serif" font-size="28" font-weight="bold">${title.replace(/[<>&"]/g,'')}</text>
+    <text x="320" y="158" text-anchor="middle" fill="#94a3b8" font-family="Tahoma,Arial,sans-serif" font-size="18">${subtitle.replace(/[<>&"]/g,'')}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function generateSchoolCurriculumBank(){
+  const bank = [];
+  const curricula = ['gov','private','intl'];
+  const templates = {
+    math: [
+      ['في الرياضيات، ما ناتج الجمع الذهني: {A} + {B}؟', (a,b)=>a+b, (a,b)=>`${a} + ${b} = ${a+b}`, 'math', '#38bdf8'],
+      ['احسب مساحة مستطيل طوله {A} سم وعرضه {B} سم.', (a,b)=>a*b, (a,b)=>`المساحة = ${a} × ${b} = ${a*b} سم²`, 'math', '#38bdf8']
+    ],
+    science: [
+      ['أي حالة من حالات المادة يتخذ فيها الجسم شكل وحجم الإناء أو يمتد؟', ()=>'الغازية', ()=>'الغازات تنتشر لملء الحيز المتاح.', 'science', '#22c55e'],
+      ['ما العضو المسؤول عن ضخ الدم في جسم الإنسان؟', ()=>'القلب', ()=>'يضخ القلب الدم المؤكسج وغير المؤكسج.', 'science', '#22c55e']
+    ],
+    physics: [
+      ['وفق قانون نيوتن الثاني، ماذا تساوي القوة المحصلة؟', ()=>'الكتلة × التسارع', ()=>'F = m × a', 'school_stem', '#f59e0b'],
+      ['ما وحدة قياس المقاومة الكهربائية في النظام الدولي؟', ()=>'الأوم', ()=>'تُقاس المقاومة بالأوم (Ω).', 'school_stem', '#f59e0b']
+    ],
+    chemistry: [
+      ['ما الرمز الكيميائي لعنصر الصوديوم؟', ()=>'Na', ()=>'الرمز الكيميائي للصوديوم هو Na.', 'school_stem', '#a855f7'],
+      ['ما نوع الرابطة التي تنشأ بين ذرتين تتشاركان في إلكترونات؟', ()=>'تساهمية', ()=>'الرابطة التساهمية قائمة على المشاركة بالإلكترونات.', 'school_stem', '#a855f7']
+    ],
+    biology: [
+      ['أين تحدث عملية البناء الضوئي داخل الخلية النباتية؟', ()=>'البلاستيدات الخضراء', ()=>'تحتوي البلاستيدات على الكلوروفيل.', 'school_stem', '#10b981'],
+      ['ما الجزيء الذي يحمل الشفرة الوراثية في الكائنات الحية؟', ()=>'DNA', ()=>'الحمض النووي منقوص الأكسجين.', 'school_stem', '#10b981']
+    ],
+    arabic: [
+      ['ما إعراب الفاعل في الجملة الفعلية المثبتة؟', ()=>'مرفوع دائماً', ()=>'الفاعل من المرفوعات.', 'arabic', '#c8a45d'],
+      ['ما نوع الأسلوب في: «ما أجملَ السماءَ»؟', ()=>'تعجب قياسي', ()=>'صيغة ما أفعله.', 'arabic', '#c8a45d']
+    ],
+    english: [
+      ['Choose the correct plural of "child":', ()=>'children', ()=>'Child is an irregular noun.', 'english', '#60a5fa'],
+      ['Which tense describes a general scientific fact?', ()=>'Present Simple', ()=>'Example: Water boils at 100°C.', 'english', '#60a5fa']
+    ],
+    islamic: [
+      ['كم عدد أركان الإيمان؟', ()=>'ستة أركان', ()=>'الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر.', 'islamic', '#34d399'],
+      ['ما السورة التي تُعدل ثلث القرآن؟', ()=>'سورة الإخلاص', ()=>'ثبت ذلك في الحديث الصحيح.', 'islamic', '#34d399']
+    ],
+    social: [
+      ['ما الهدف الأساسي من الخريطة الكنتورية؟', ()=>'تمثيل التضاريس والارتفاعات', ()=>'تصل خطوط الكنتور النقاط متساوية الارتفاع.', 'geography', '#fbbf24'],
+      ['أي مما يلي يُعد من الموارد المتجددة؟', ()=>'الطاقة الشمسية', ()=>'الطاقة الشمسية متجددة ومستدامة.', 'earth_space', '#38bdf8']
+    ],
+    history: [
+      ['ما الحضارة التي عرفت الكتابة المسمارية؟', ()=>'بلاد الرافدين', ()=>'نشأت الكتابة المسمارية في العراق القديم.', 'history', '#f97316'],
+      ['ما أهمية الوثائق التاريخية للمؤرخ؟', ()=>'توثيق الأحداث والتحقق منها', ()=>'الوثائق مصدر أولي للدراسة.', 'history', '#f97316']
+    ],
+    geography: [
+      ['ما الخط الوهمي الذي يقسم الكرة الأرضية إلى نصفين شمالي وجنوبي؟', ()=>'خط الاستواء', ()=>'دائرة العرض صفر.', 'geography', '#2dd4bf'],
+      ['أي قارة يمر بها خط الاستواء ومدارا السرطان والجدي؟', ()=>'إفريقيا', ()=>'تتميز إفريقيا بتنوع مناخي واسع.', 'geography', '#2dd4bf']
+    ],
+    cs: [
+      ['أي بنية برمجية تُستخدم لتنفيذ كود بناءً على شرط؟', ()=>'الجملة الشرطية (if)', ()=>'تتحقق من الشرط قبل التنفيذ.', 'school_cs', '#818cf8'],
+      ['ما معنى HTTP في شبكات الحاسب؟', ()=>'بروتوكول نقل النصوص التشعبية', ()=>'يُستخدم لنقل صفحات الويب.', 'school_cs', '#818cf8']
+    ]
+  };
+
+  const subjEntries = Object.entries(SCHOOL_SUBJECTS);
+  SCHOOL_GRADES.forEach((grade, gIdx) => {
+    curricula.forEach((curr, cIdx) => {
+      subjEntries.forEach(([subjKey, subjName], sIdx) => {
+        const pair = templates[subjKey] || templates.science;
+        const tpl = pair[(gIdx + sIdx) % pair.length];
+        const a = (gIdx + 2) * 3 + sIdx;
+        const b = (cIdx + 2) * 4;
+        const qText = tpl[0].replace('{A}', a).replace('{B}', b);
+        const ans = String(tpl[1](a, b));
+        const exp = tpl[2](a, b);
+        const cat = tpl[3];
+        const accent = tpl[4];
+        const distractors = {
+          'الغازية': ['الصلبة','السائلة','البلازما'],
+          'القلب': ['الرئتان','الكبد','المعدة'],
+          'الكتلة × التسارع': ['الكتلة ÷ التسارع','السرعة × الزمن','الضغط × المساحة'],
+          'الأوم': ['الفولت','الأمبير','الواط'],
+          'Na': ['So','Sd','Au'],
+          'تساهمية': ['مغناطيسية','نووية','هيدروجينية'],
+          'البلاستيدات الخضراء': ['الميتوكوندريا','النواة','الريبوسومات'],
+          'DNA': ['RNA','ATP','ADP'],
+          'مرفوع دائماً': ['منصوب دائماً','مجرور دائماً','مجزوم دائماً'],
+          'تعجب قياسي': ['استفهام حقيقي','نداء تعجبي','قسم صريح'],
+          'children': ['childs','childes','childrenes'],
+          'Present Simple': ['Past Continuous','Future Perfect','Past Perfect'],
+          'ستة أركان': ['خمسة أركان','أربعة أركان','سبعة أركان'],
+          'سورة الإخلاص': ['سورة الفلق','سورة الناس','سورة الكوثر'],
+          'تمثيل التضاريس والارتفاعات': ['قياس سرعة الرياح','تحديد كثافة السكان','حساب عمق البحار'],
+          'الطاقة الشمسية': ['الفحم الحجري','النفط الخام','الغاز الطبيعي'],
+          'بلاد الرافدين': ['حضارة المايا','حضارة الإنكا','حضارة الإغريق'],
+          'توثيق الأحداث والتحقق منها': ['تغيير الوقائع','إهمال المصادر','الاعتماد على الخيال'],
+          'خط الاستواء': ['خط غرينتش','مدار السرطان','الدائرة القطبية'],
+          'إفريقيا': ['أوروبا','أنتاركتيكا','أمريكا الشمالية'],
+          'الجملة الشرطية (if)': ['مؤقت النظام','محرك البحث','بطاقة الشبكة'],
+          'بروتوكول نقل النصوص التشعبية': ['نظام ضغط الملفات','لغة تنسيق الخطوط','محرك قواعد بيانات']
+        };
+        let wrongs = distractors[ans] ? [...distractors[ans]] : [String(Number(ans)+2 || 'خيار أ'), String(Number(ans)+5 || 'خيار ب'), String(Math.max(1, Number(ans)-1) || 'خيار ج')];
+        wrongs = wrongs.filter(w => w !== ans).slice(0,3);
+        while(wrongs.length < 3) wrongs.push(`خيار بديل ${wrongs.length+1}`);
+
+        bank.push({
+          id: `SCH_${grade.key.toUpperCase()}_${curr.toUpperCase()}_${subjKey.toUpperCase()}_${sIdx+1}`,
+          track: 'school',
+          grade: grade.key,
+          gradeLabel: grade.label,
+          curriculum: curr,
+          curriculumLabel: CURRICULUM_LABELS[curr],
+          subject: subjKey,
+          subjectLabel: subjName,
+          category: cat,
+          level: grade.level,
+          question: qText,
+          options: shuffleArr([ans, ...wrongs]),
+          answer: ans,
+          explanation: `${grade.label} • ${CURRICULUM_LABELS[curr]} • ${subjName}: ${exp}`,
+          imageUrl: makeSlideSvgDataUrl(`${subjName} — ${grade.label}`, `منهج ${CURRICULUM_LABELS[curr]}`, accent),
+          imageCloudKey: '',
+          source: 'school'
+        });
+      });
+    });
+  });
+  return bank;
+}
 
 /* ============================================================
    [3] الحالة العامة
@@ -768,7 +1017,7 @@ function strictDeduplicateQuestions(list){
   const clean=[];
   for(const q of sorted){
     if(!q||!q.question||!q.answer)continue;
-    const key=`${q.category||'general'}::${normalizeStrictQuestion(q.question)}::${normalizeStrictQuestion(q.answer)}`;
+    const key=`${q.track||'general'}::${q.grade||''}::${q.curriculum||''}::${q.category||'general'}::${normalizeStrictQuestion(q.question)}::${normalizeStrictQuestion(q.answer)}`;
     if(seen.has(key))continue;
     seen.add(key);clean.push(q);
   }
@@ -787,7 +1036,7 @@ function validateAndNormalizeImportedQuestions(rawData){
     const parsedLevel=parseInt(item.level,10);
     const level=[1,2,3,4].includes(parsedLevel)?parsedLevel:2;
     const category=String(item.category||'general').trim()||'general';
-    valid.push({ id:item.id||genId('imp'),category,level,question,options:shuffleArr(options),answer,explanation:String(item.explanation||`الإجابة الصحيحة: ${answer}`).trim(),imageUrl:String(item.imageUrl||'').trim(),imageCloudKey:String(item.imageCloudKey||'').trim(),source:item.source==='builtin'?'builtin':'user' });
+    valid.push({ id:item.id||genId('imp'),track:item.track==='school'?'school':'general',grade:item.grade||'',gradeLabel:item.gradeLabel||'',curriculum:item.curriculum||'',curriculumLabel:item.curriculumLabel||'',subject:item.subject||'',subjectLabel:item.subjectLabel||'',category,level,question,options:shuffleArr(options),answer,explanation:String(item.explanation||`الإجابة الصحيحة: ${answer}`).trim(),imageUrl:String(item.imageUrl||'').trim(),imageCloudKey:String(item.imageCloudKey||'').trim(),source:item.source==='builtin'?'builtin':'user' });
   }
   return strictDeduplicateQuestions(valid);
 }
@@ -807,10 +1056,10 @@ function generateMathTablesBank(){
   const makeOpts=(ans)=>{ const set=new Set([String(ans)]); while(set.size<4){const cand=Math.max(0,ans+randInt(-5,6));if(cand!==ans)set.add(String(cand));} return shuffleArr([...set]); };
   for(let a=1;a<=12;a++){
     for(let b=1;b<=12;b++){
-      const sum=a+b; bank.push({id:`M_ADD_${id++}`,category:'math',level:a<=6&&b<=6?1:2,question:`ما ناتج الجمع: ${a} + ${b} ؟`,options:makeOpts(sum),answer:String(sum),explanation:`${a} + ${b} = ${sum}`,source:'math',imageUrl:'',imageCloudKey:''});
-      const hi=Math.max(a,b),lo=Math.min(a,b),diff=hi-lo; bank.push({id:`M_SUB_${id++}`,category:'math',level:hi<=6?1:2,question:`ما ناتج الطرح: ${hi} - ${lo} ؟`,options:makeOpts(diff),answer:String(diff),explanation:`${hi} - ${lo} = ${diff}`,source:'math',imageUrl:'',imageCloudKey:''});
-      const prod=a*b; bank.push({id:`M_MUL_${id++}`,category:'math',level:a<=6&&b<=6?2:3,question:`ما ناتج الضرب: ${a} × ${b} ؟`,options:makeOpts(prod),answer:String(prod),explanation:`${a} × ${b} = ${prod}`,source:'math',imageUrl:'',imageCloudKey:''});
-      bank.push({id:`M_DIV_${id++}`,category:'math',level:b<=6?2:3,question:`ما ناتج القسمة: ${prod} ÷ ${a} ؟`,options:makeOpts(b),answer:String(b),explanation:`${prod} ÷ ${a} = ${b}`,source:'math',imageUrl:'',imageCloudKey:''});
+      const sum=a+b; bank.push({id:`M_ADD_${id++}`,track:'general',category:'math',level:a<=6&&b<=6?1:2,question:`ما ناتج الجمع: ${a} + ${b} ؟`,options:makeOpts(sum),answer:String(sum),explanation:`${a} + ${b} = ${sum}`,source:'math',imageUrl:'',imageCloudKey:''});
+      const hi=Math.max(a,b),lo=Math.min(a,b),diff=hi-lo; bank.push({id:`M_SUB_${id++}`,track:'general',category:'math',level:hi<=6?1:2,question:`ما ناتج الطرح: ${hi} - ${lo} ؟`,options:makeOpts(diff),answer:String(diff),explanation:`${hi} - ${lo} = ${diff}`,source:'math',imageUrl:'',imageCloudKey:''});
+      const prod=a*b; bank.push({id:`M_MUL_${id++}`,track:'general',category:'math',level:a<=6&&b<=6?2:3,question:`ما ناتج الضرب: ${a} × ${b} ؟`,options:makeOpts(prod),answer:String(prod),explanation:`${a} × ${b} = ${prod}`,source:'math',imageUrl:'',imageCloudKey:''});
+      bank.push({id:`M_DIV_${id++}`,track:'general',category:'math',level:b<=6?2:3,question:`ما ناتج القسمة: ${prod} ÷ ${a} ؟`,options:makeOpts(b),answer:String(b),explanation:`${prod} ÷ ${a} = ${b}`,source:'math',imageUrl:'',imageCloudKey:''});
     }
   }
   return bank;
@@ -820,15 +1069,16 @@ function buildKnowledgeSeedQuestions(){
   const names=WORLD_COUNTRIES.map(([,n])=>n), capitals=WORLD_COUNTRIES.map(([, ,c])=>c);
   WORLD_COUNTRIES.forEach(([code,name,capital],i)=>{
     const level=(i%4)+1;
-    out.push({id:`GEO_FLAG_${code.toUpperCase()}`,category:'geography',level,imageUrl:`flags/${code}.png`,question:'ما اسم الدولة التي ينتمي إليها هذا العلم؟',options:shuffleArr([name,...shuffleArr(names.filter(x=>x!==name)).slice(0,3)]),answer:name,explanation:`علم ${name}.`,source:'builtin',imageCloudKey:''});
-    out.push({id:`GEO_CAP_${code.toUpperCase()}`,category:'geography',level,imageUrl:'',question:`ما عاصمة ${name}؟`,options:shuffleArr([capital,...shuffleArr(capitals.filter(x=>x!==capital)).slice(0,3)]),answer:capital,explanation:`عاصمة ${name} هي ${capital}.`,source:'builtin',imageCloudKey:''});
+    out.push({id:`GEO_FLAG_${code.toUpperCase()}`,track:'general',category:'geography',level,imageUrl:`flags/${code}.png`,question:'ما اسم الدولة التي ينتمي إليها هذا العلم؟',options:shuffleArr([name,...shuffleArr(names.filter(x=>x!==name)).slice(0,3)]),answer:name,explanation:`علم ${name}.`,source:'builtin',imageCloudKey:''});
+    out.push({id:`GEO_CAP_${code.toUpperCase()}`,track:'general',category:'geography',level,imageUrl:'',question:`ما عاصمة ${name}؟`,options:shuffleArr([capital,...shuffleArr(capitals.filter(x=>x!==capital)).slice(0,3)]),answer:capital,explanation:`عاصمة ${name} هي ${capital}.`,source:'builtin',imageCloudKey:''});
   });
-  Object.entries(KNOWLEDGE_SEEDS).forEach(([cat,rows])=>{ rows.forEach(([q,a,w,lvl,exp],i)=>{ out.push({id:`SEED_${cat.toUpperCase()}_${i+1}`,category:cat,level:lvl,imageUrl:'',question:q,options:shuffleArr([a,...w]),answer:a,explanation:exp,source:'builtin',imageCloudKey:''}); }); });
+  Object.entries(KNOWLEDGE_SEEDS).forEach(([cat,rows])=>{ rows.forEach(([q,a,w,lvl,exp],i)=>{ out.push({id:`SEED_${cat.toUpperCase()}_${i+1}`,track:'general',category:cat,level:lvl,imageUrl:'',question:q,options:shuffleArr([a,...w]),answer:a,explanation:exp,source:'builtin',imageCloudKey:''}); }); });
   return out;
 }
 function buildBalancedQuestions(userQs=[]){
-  const base=strictDeduplicateQuestions([...userQs,...buildKnowledgeSeedQuestions(),...generateMathTablesBank()]);
-  const seen=new Set(base.map(q=>`${q.category||'general'}::${normalizeStrictQuestion(q.question)}::${normalizeStrictQuestion(q.answer)}`));
+  const schoolQs = generateSchoolCurriculumBank();
+  const base=strictDeduplicateQuestions([...userQs,...schoolQs,...buildKnowledgeSeedQuestions(),...generateMathTablesBank()]);
+  const seen=new Set(base.map(q=>`${q.track||'general'}::${q.grade||''}::${q.curriculum||''}::${q.category||'general'}::${normalizeStrictQuestion(q.question)}::${normalizeStrictQuestion(q.answer)}`));
   const combined=[...base];
   const nonMathCats=Object.keys(DEFAULT_CATEGORIES).filter(c=>c!=='math'&&c!=='algebra_logic');
   const byLevel={1:0,2:0,3:0,4:0};
@@ -840,11 +1090,11 @@ function buildBalancedQuestions(userQs=[]){
       const seeds=KNOWLEDGE_SEEDS[cat]||KNOWLEDGE_SEEDS.general;
       const [qBase,ans,wrongs, ,exp]=seeds[seq%seeds.length];
       const qText=`[معيار ${lvl}-${seq}] ${qBase}`;
-      const key=`${cat}::${normalizeStrictQuestion(qText)}::${normalizeStrictQuestion(ans)}`;
+      const key=`general::::::${cat}::${normalizeStrictQuestion(qText)}::${normalizeStrictQuestion(ans)}`;
       seq++;
       if(seen.has(key))continue;
       seen.add(key);
-      combined.push({id:`BAL_${lvl}_${seq}`,category:cat,level:lvl,question:qText,options:shuffleArr([ans,...wrongs]),answer:ans,explanation:exp,source:'ext',imageUrl:'',imageCloudKey:''});
+      combined.push({id:`BAL_${lvl}_${seq}`,track:'general',category:cat,level:lvl,question:qText,options:shuffleArr([ans,...wrongs]),answer:ans,explanation:exp,source:'ext',imageUrl:'',imageCloudKey:''});
       byLevel[lvl]++;
     }
   }
@@ -866,18 +1116,65 @@ function loadStore(){
   saveStore();
 }
 function saveStore(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:24,categories:store.categories,settings:store.settings,users:store.users,userQuestions:store.userQuestions}));}catch(e){} }
+
+function populateSchoolFilters(){
+  const gSel = document.getElementById('gradeSelect');
+  if(gSel && gSel.options.length <= 1){
+    SCHOOL_GRADES.forEach(g=>{
+      const opt = document.createElement('option');
+      opt.value = g.key;
+      opt.textContent = g.label;
+      gSel.appendChild(opt);
+    });
+  }
+  const sSel = document.getElementById('subjectSelect');
+  if(sSel && sSel.options.length <= 1){
+    Object.entries(SCHOOL_SUBJECTS).forEach(([k,v])=>{
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = v;
+      sSel.appendChild(opt);
+    });
+  }
+}
+
+function getFilteredPoolByMode(){
+  const catFilter = document.getElementById('catSelect')?.value || 'all';
+  const ageFilter = document.getElementById('ageSelect')?.value || 'all';
+  let pool = store.questions.filter(q=>{
+    if(activeQuestionMode === 'school'){
+      if(q.track !== 'school') return false;
+      const gradeVal = document.getElementById('gradeSelect')?.value || 'all';
+      const currVal = document.getElementById('curriculumSelect')?.value || 'all';
+      const subjVal = document.getElementById('subjectSelect')?.value || 'all';
+      if(gradeVal !== 'all' && q.grade !== gradeVal) return false;
+      if(currVal !== 'all' && q.curriculum !== currVal) return false;
+      if(subjVal !== 'all' && q.subject !== subjVal) return false;
+    } else {
+      if(q.track === 'school') return false;
+    }
+    if(ageFilter !== 'all' && q.level !== parseInt(ageFilter,10)) return false;
+    if(catFilter !== 'all' && q.category !== catFilter) return false;
+    return true;
+  });
+  return pool;
+}
+
 function rebuildRounds(){
-  const qs=store.questions,N=qs.length;
-  let perRound=Math.max(10,Math.min(50,store.settings.maxPerRound||50));
-  if(N>perRound*60)perRound=Math.ceil(N/60);
-  const roundCount=Math.max(1,Math.ceil(N/perRound));
-  ROUNDS=[];
-  for(let r=0;r<roundCount;r++)ROUNDS.push({index:r,questions:qs.slice(r*perRound,(r+1)*perRound)});
-  if(currentRoundIdx>=ROUNDS.length)currentRoundIdx=0;
-  const tc=document.getElementById('totalCount'),rc=document.getElementById('roundCount');
-  if(tc)tc.textContent=N.toLocaleString('en-US');
-  if(rc)rc.textContent=ROUNDS.length;
-  renderRoundChips();refreshCategorySelects();
+  populateSchoolFilters();
+  const pool = getFilteredPoolByMode();
+  const qs = pool.length ? pool : store.questions;
+  const N = qs.length;
+  let perRound = Math.max(10,Math.min(50,store.settings.maxPerRound||50));
+  if(N > perRound*60) perRound = Math.ceil(N/60);
+  const roundCount = Math.max(1,Math.ceil(N/perRound));
+  ROUNDS = [];
+  for(let r=0;r<roundCount;r++) ROUNDS.push({index:r,questions:qs.slice(r*perRound,(r+1)*perRound)});
+  if(currentRoundIdx >= ROUNDS.length) currentRoundIdx = 0;
+  const tc = document.getElementById('totalCount'), rc = document.getElementById('roundCount');
+  if(tc) tc.textContent = N.toLocaleString('en-US');
+  if(rc) rc.textContent = ROUNDS.length;
+  renderRoundChips(); refreshCategorySelects();
 }
 function renderRoundChips(){
   const grid=document.getElementById('roundsGrid');if(!grid)return;
@@ -896,6 +1193,103 @@ function refreshCategorySelects(){
   ['catSelect','listCategory'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const cur=el.value;el.innerHTML='<option value="all">جميع التصنيفات ('+store.questions.length.toLocaleString('en-US')+')</option>'+opts;if(cur&&[...el.options].some(o=>o.value===cur))el.value=cur;});
   ['bulkCategory','addCategory','importDefaultCat'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const cur=el.value;el.innerHTML=(id==='bulkCategory'?'<option value="">-- تصنيف --</option>':'')+opts;if(cur&&[...el.options].some(o=>o.value===cur))el.value=cur;});
 }
+
+function setMainTab(tabName){
+  stopSlideAutoPlay();
+  document.querySelectorAll('.mode-tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('quizPanel').classList.add('hidden');
+  document.getElementById('resultPanel').classList.add('hidden');
+  if(tabName === 'slides'){
+    document.getElementById('modeTabSlides').classList.add('active');
+    document.getElementById('homePanel').classList.add('hidden');
+    document.getElementById('slidesPanel').classList.remove('hidden');
+    buildSlideDeck();
+    return;
+  }
+  activeQuestionMode = tabName === 'general' ? 'general' : 'school';
+  document.getElementById(activeQuestionMode === 'school' ? 'modeTabSchool' : 'modeTabOther').classList.add('active');
+  document.getElementById('slidesPanel').classList.add('hidden');
+  document.getElementById('homePanel').classList.remove('hidden');
+  const schoolBox = document.getElementById('schoolFiltersBox');
+  const title = document.getElementById('homeTitle');
+  const sub = document.getElementById('homeSubtitle');
+  if(activeQuestionMode === 'school'){
+    schoolBox.classList.remove('hidden');
+    title.textContent = '🏫 الأسئلة المدرسية (1 ابتدائي – 3 ثانوي)';
+    sub.textContent = 'مناهج حكومية وأهلية وعالمية • جميع المواد الدراسية';
+  } else {
+    schoolBox.classList.add('hidden');
+    title.textContent = '🌐 الأسئلة الأخرى والعامة';
+    sub.textContent = 'ثقافة عامة، رياضيات ذهنية، ألغاز، جغرافيا وأعلام';
+  }
+  rebuildRounds();
+}
+
+/* ============================================================
+   [9.5] عارض الشرائح بالصور والاختيارات
+   ============================================================ */
+function buildSlideDeck(){
+  const poolType = document.getElementById('slidePoolSelect')?.value || 'school';
+  let items = store.questions.filter(q=>{
+    if(poolType === 'school') return q.track === 'school';
+    if(poolType === 'general') return q.track !== 'school';
+    return true;
+  });
+  if(poolType === 'school'){
+    const g = document.getElementById('gradeSelect')?.value || 'all';
+    const c = document.getElementById('curriculumSelect')?.value || 'all';
+    const s = document.getElementById('subjectSelect')?.value || 'all';
+    if(g !== 'all') items = items.filter(q=>q.grade===g);
+    if(c !== 'all') items = items.filter(q=>q.curriculum===c);
+    if(s !== 'all') items = items.filter(q=>q.subject===s);
+  }
+  slideDeck = items.slice(0, 40).map(q=>({
+    ...q,
+    imageUrl: resolveQuestionImage(q) || makeSlideSvgDataUrl(store.categories[q.category]||'شريحة معرفية', q.answer, '#38bdf8')
+  }));
+  currentSlideIdx = 0;
+  renderSlide();
+}
+function renderSlide(){
+  if(!slideDeck.length){
+    document.getElementById('slideQuestionText').textContent = 'لا توجد شرائح مطابقة للفلاتر الحالية.';
+    document.getElementById('slideVisual').innerHTML = '';
+    document.getElementById('slideOptionsGrid').innerHTML = '';
+    document.getElementById('slideThumbs').innerHTML = '';
+    return;
+  }
+  const s = slideDeck[currentSlideIdx];
+  document.getElementById('slideBadge').textContent = `شريحة ${currentSlideIdx+1} / ${slideDeck.length}`;
+  document.getElementById('slideCurriculumBadge').textContent = s.curriculumLabel || 'عام';
+  document.getElementById('slideSubjectBadge').textContent = s.subjectLabel || store.categories[s.category] || 'عام';
+  document.getElementById('slideVisual').innerHTML = `<img src="${escapeHtml(s.imageUrl)}" alt="صورة الشريحة">`;
+  document.getElementById('slideQuestionText').textContent = s.question;
+  const fb = document.getElementById('slideFeedbackBox');
+  fb.className = 'feedback-box'; fb.textContent = '';
+
+  const grid = document.getElementById('slideOptionsGrid');
+  grid.innerHTML = '';
+  const letters = ['أ','ب','ج','د'];
+  s.options.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="num">${letters[i]}</span><span>${escapeHtml(opt)}</span>`;
+    btn.onclick = ()=>{
+      [...grid.querySelectorAll('.option-btn')].forEach(b=>{ if(b.dataset.value===s.answer) b.classList.add('correct'); });
+      const ok = opt === s.answer;
+      if(!ok) btn.classList.add('wrong');
+      fb.className = 'feedback-box show ' + (ok ? 'ok' : 'bad');
+      fb.innerHTML = (ok ? '✅ إجابة صحيحة! ' : `❌ الإجابة الصحيحة: <b>${escapeHtml(s.answer)}</b>. `) + escapeHtml(s.explanation || '');
+    };
+    btn.dataset.value = opt;
+    grid.appendChild(btn);
+  });
+
+  const thumbs = document.getElementById('slideThumbs');
+  thumbs.innerHTML = slideDeck.map((item,idx)=>`<button type="button" class="slide-thumb ${idx===currentSlideIdx?'active':''}" onclick="jumpSlide(${idx})">${idx+1}. ${escapeHtml((item.subjectLabel||store.categories[item.category]||'').slice(0,18))}</button>`).join('');
+}
+function jumpSlide(idx){ currentSlideIdx = Math.max(0, Math.min(slideDeck.length-1, idx)); renderSlide(); }
+function stopSlideAutoPlay(){ if(slideAutoTimer){ clearInterval(slideAutoTimer); slideAutoTimer = null; const b=document.getElementById('btnSlideAutoPlay'); if(b) b.textContent='⏯ تشغيل تلقائي: إيقاف'; } }
 
 /* ============================================================
    [10] الصوت والسحابة
@@ -1002,15 +1396,16 @@ function handleTimeOut(){
 }
 function startRound(roundIdx){
   quizStartTime=Date.now();userAnswers=[];
-  const ageFilter=document.getElementById('ageSelect').value,catFilter=document.getElementById('catSelect').value;
   const size=Math.min(50,parseInt(document.getElementById('sizeSelect').value,10)||50);
-  let pool=store.questions.filter(q=>(ageFilter==='all'||q.level===parseInt(ageFilter,10))&&(catFilter==='all'||q.category===catFilter));
+  let pool=getFilteredPoolByMode();
   if(!pool.length){toast('لا توجد أسئلة مطابقة — تم عرض الكل','warn');pool=[...store.questions];}
-  const selected=shuffleArr([...pool]).slice(0,Math.min(size,pool.length));
+  const selected=(typeof roundIdx === 'number' && ROUNDS[roundIdx] && ROUNDS[roundIdx].questions.length)
+    ? ROUNDS[roundIdx].questions.slice(0,size)
+    : shuffleArr([...pool]).slice(0,Math.min(size,pool.length));
   currentQuestions=selected.map(q=>({...q,options:shuffleArr([...q.options])}));
   currentQIdx=0;score=0;wrongAnswers=[];lifes={fifty:3,hint:3};
   document.getElementById('roundBadge').textContent=roundIdx==='random'?'جولة عشوائية':'الفقرة '+(roundIdx+1);
-  document.getElementById('homePanel').classList.add('hidden');document.getElementById('resultPanel').classList.add('hidden');document.getElementById('quizPanel').classList.remove('hidden');
+  document.getElementById('homePanel').classList.add('hidden');document.getElementById('slidesPanel').classList.add('hidden');document.getElementById('resultPanel').classList.add('hidden');document.getElementById('quizPanel').classList.remove('hidden');
   renderQuestion();
 }
 function renderQuestion(){
@@ -1024,7 +1419,7 @@ function renderQuestion(){
   const diffNames={1:'سهل (3-6)',2:'متوسط (7-10)',3:'صعب (11-15)',4:'متفوق (16-22)'};
   const diffCls={1:'easy',2:'medium',3:'hard',4:'expert'};
   const db=document.getElementById('diffBadge');db.textContent=diffNames[q.level]||'سهل (3-6)';db.className='badge '+(diffCls[q.level]||'easy');
-  document.getElementById('catBadge').textContent=store.categories[q.category]||'عام';
+  document.getElementById('catBadge').textContent=q.subjectLabel ? `${q.subjectLabel} (${q.gradeLabel||''})` : (store.categories[q.category]||'عام');
   const qEl=document.getElementById('questionText');qEl.textContent=q.question;
   const existingImg=document.querySelector('.question-image');if(existingImg)existingImg.remove();
   const imgSrc=resolveQuestionImage(q);
@@ -1121,11 +1516,11 @@ function enterApp(){
 }
 function handleLogout(){
   if(!confirm('تسجيل الخروج؟'))return;
-  stopQuestionTimer();if('speechSynthesis'in window)window.speechSynthesis.cancel();
+  stopQuestionTimer();stopSlideAutoPlay();if('speechSynthesis'in window)window.speechSynthesis.cancel();
   if(activeAudioEl){activeAudioEl.pause();activeAudioEl=null;}
   currentUser=null;localStorage.removeItem('currentUserId');
   document.body.classList.add('not-logged-in');document.getElementById('adminModal').classList.remove('open');
-  document.getElementById('quizPanel').classList.add('hidden');document.getElementById('resultPanel').classList.add('hidden');document.getElementById('homePanel').classList.remove('hidden');
+  document.getElementById('quizPanel').classList.add('hidden');document.getElementById('slidesPanel').classList.add('hidden');document.getElementById('resultPanel').classList.add('hidden');document.getElementById('homePanel').classList.remove('hidden');
 }
 
 /* ============================================================
@@ -1143,9 +1538,9 @@ function renderList(){
   document.getElementById('listStats').textContent='عرض '+slice.length+' من '+total.toLocaleString('en-US')+' سؤال';
   document.getElementById('pageInfo').textContent='صفحة '+(listPage+1)+' / '+(maxPage+1);
   document.getElementById('pagePrev').disabled=listPage===0;document.getElementById('pageNext').disabled=listPage>=maxPage;
-  const lvlNames={1:'سهل',2:'متوسط',3:'صعب',4:'متفوق'},srcNames={builtin:'أساسي',math:'رياضيات',ext:'موازنة معرفية',user:'مستخدم'};
+  const lvlNames={1:'سهل',2:'متوسط',3:'صعب',4:'متفوق'},srcNames={builtin:'أساسي',school:'مدرسي',math:'رياضيات',ext:'موازنة معرفية',user:'مستخدم'};
   const list=document.getElementById('qList');
-  list.innerHTML=slice.map(q=>'<div class="q-row"><input type="checkbox" class="q-check" data-id="'+q.id+'" '+(selectedIds.has(q.id)?'checked':'')+'><div><div class="q-title">'+escapeHtml(q.question)+(q.imageCloudKey?' <span style="color:#22c55e;font-size:11px;">☁️🖼️</span>':(q.imageUrl?' <span style="color:#38bdf8;font-size:11px;">🖼️</span>':''))+'</div><div class="q-meta"><span class="chip lvl-'+q.level+'">'+lvlNames[q.level]+'</span><span class="chip">'+escapeHtml(store.categories[q.category]||q.category)+'</span><span class="chip src-'+q.source+'">'+(srcNames[q.source]||q.source)+'</span><span style="color:#86efac;">✅ '+escapeHtml(q.answer)+'</span></div></div><div class="q-actions"><button class="btn-primary" onclick="openEdit(\''+q.id+'\')">✏️</button><button class="btn-danger" onclick="deleteQ(\''+q.id+'\')">🗑️</button></div></div>').join('');
+  list.innerHTML=slice.map(q=>'<div class="q-row"><input type="checkbox" class="q-check" data-id="'+q.id+'" '+(selectedIds.has(q.id)?'checked':'')+'><div><div class="q-title">'+escapeHtml(q.question)+(q.imageCloudKey?' <span style="color:#22c55e;font-size:11px;">☁️🖼️</span>':(q.imageUrl?' <span style="color:#38bdf8;font-size:11px;">🖼️</span>':''))+'</div><div class="q-meta"><span class="chip lvl-'+q.level+'">'+lvlNames[q.level]+'</span><span class="chip">'+escapeHtml(q.subjectLabel||store.categories[q.category]||q.category)+'</span><span class="chip src-'+q.source+'">'+(srcNames[q.source]||q.source)+'</span><span style="color:#86efac;">✅ '+escapeHtml(q.answer)+'</span></div></div><div class="q-actions"><button class="btn-primary" onclick="openEdit(\''+q.id+'\')">✏️</button><button class="btn-danger" onclick="deleteQ(\''+q.id+'\')">🗑️</button></div></div>').join('');
   list.querySelectorAll('.q-check').forEach(cb=>{cb.onchange=()=>{if(cb.checked)selectedIds.add(cb.dataset.id);else selectedIds.delete(cb.dataset.id);updateBulkBar();};});
   updateBulkBar();
 }
@@ -1164,7 +1559,7 @@ function saveQuestion(andNew){
   if(!q||!a||w.length<3)return toast('أكمل السؤال والإجابة و3 خيارات خاطئة','error');
   const lvl=parseInt(document.getElementById('addLevel').value,10),cat=document.getElementById('addCategory').value,exp=document.getElementById('addExplanation').value.trim()||('الإجابة: '+a),img=document.getElementById('addImageUrl').value.trim();
   if(editingId){const target=store.questions.find(x=>x.id===editingId);if(target){target.question=q;target.answer=a;target.options=[a,...w];target.level=lvl;target.category=cat;target.explanation=exp;target.imageUrl=img;target.imageCloudKey=currentImageCloudKey||target.imageCloudKey||'';const uTarget=store.userQuestions.find(x=>x.id===editingId);if(uTarget)Object.assign(uTarget,target);}}
-  else{const newQ={id:genId('u'),question:q,answer:a,options:[a,...w],level:lvl,category:cat,explanation:exp,source:'user',imageUrl:img,imageCloudKey:currentImageCloudKey||''};store.userQuestions.push(newQ);store.questions.push(newQ);}
+  else{const newQ={id:genId('u'),track:activeQuestionMode,question:q,answer:a,options:[a,...w],level:lvl,category:cat,explanation:exp,source:'user',imageUrl:img,imageCloudKey:currentImageCloudKey||''};store.userQuestions.push(newQ);store.questions.push(newQ);}
   store.userQuestions=strictDeduplicateQuestions(store.userQuestions);store.questions=buildBalancedQuestions(store.userQuestions);
   saveStore();rebuildRounds();renderList();renderStats();toast('✅ تم الحفظ بدون تكرار','success');
   if(andNew&&!editingId){clearAddForm();document.getElementById('addQuestion').focus();}else{clearAddForm();switchTab('list');}
@@ -1215,7 +1610,7 @@ function deleteUser(id){
   saveStore();syncUsersToCloud();renderUsers();toast('🗑️ تم الحذف','success');
 }
 window.editUser=editUser;window.deleteUser=deleteUser;window.openEdit=openEdit;window.deleteQ=deleteQ;
-window.editCategory=editCategory;window.deleteCategory=deleteCategory;
+window.editCategory=editCategory;window.deleteCategory=deleteCategory;window.jumpSlide=jumpSlide;
 window.uploadSoundSlot=uploadSoundSlot;window.clearSoundSlot=clearSoundSlot;window.toggleRecordSlot=toggleRecordSlot;window.syncSoundsFromCloudManual=syncSoundsFromCloudManual;
 window.uploadAttemptRecord=uploadAttemptRecord;
 
@@ -1304,6 +1699,25 @@ async function switchTab(name){
 /* ============================================================
    [17] ربط الأحداث
    ============================================================ */
+document.getElementById('modeTabSchool').onclick=()=>setMainTab('school');
+document.getElementById('modeTabOther').onclick=()=>setMainTab('general');
+document.getElementById('modeTabSlides').onclick=()=>setMainTab('slides');
+document.getElementById('btnOpenSlidesFromHome').onclick=()=>setMainTab('slides');
+document.getElementById('gradeSelect').onchange=rebuildRounds;
+document.getElementById('curriculumSelect').onchange=rebuildRounds;
+document.getElementById('subjectSelect').onchange=rebuildRounds;
+document.getElementById('ageSelect').onchange=rebuildRounds;
+document.getElementById('catSelect').onchange=rebuildRounds;
+document.getElementById('slidePoolSelect').onchange=buildSlideDeck;
+document.getElementById('btnSlidePrev').onclick=()=>{stopSlideAutoPlay();currentSlideIdx=(currentSlideIdx-1+slideDeck.length)%Math.max(1,slideDeck.length);renderSlide();};
+document.getElementById('btnSlideNext').onclick=()=>{stopSlideAutoPlay();currentSlideIdx=(currentSlideIdx+1)%Math.max(1,slideDeck.length);renderSlide();};
+document.getElementById('btnSlideBackHome').onclick=()=>setMainTab(activeQuestionMode);
+document.getElementById('btnSlideAutoPlay').onclick=()=>{
+  if(slideAutoTimer){stopSlideAutoPlay();return;}
+  if(!slideDeck.length)return;
+  document.getElementById('btnSlideAutoPlay').textContent='⏸ إيقاف التلقائي';
+  slideAutoTimer=setInterval(()=>{currentSlideIdx=(currentSlideIdx+1)%slideDeck.length;renderSlide();},4500);
+};
 document.getElementById('chkEnableAnswerSound').onchange=async e=>{const p=getSoundPrefs();p.answerEnabled=e.target.checked;saveSoundPrefs(p);await syncSoundsToCloud();};
 document.getElementById('chkSpeakAfterCustom').onchange=async e=>{const p=getSoundPrefs();p.speakAfter=e.target.checked;saveSoundPrefs(p);await syncSoundsToCloud();};
 document.getElementById('btnSyncNow').onclick=async()=>{updateNetworkUI();await flushPendingAttempts();await fetchSoundsFromCloud();await fetchImagesFromCloud();toast('🔄 تمت محاولة المزامنة','success');};
@@ -1331,9 +1745,9 @@ document.getElementById('btnNewCategory').onclick=()=>{if(!canEdit())return toas
 document.getElementById('addImageUrl').addEventListener('input',updateImagePreview);
 document.getElementById('btnPreviewImg').onclick=updateImagePreview;
 document.getElementById('addImageFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const compressed=await compressImageFile(f,640,0.72);document.getElementById('addImageUrl').value=compressed;updateImagePreview();const savedKey=await syncImageToCloud('img_'+(editingId||genId('q')),compressed,f.name);if(savedKey){document.getElementById('imageCloudStatus').textContent=isOnlineReady()?`☁️ تم رفع ومزامنة الصورة (${savedKey})`:`📴 حُفظت الصورة محلياً (${savedKey})`;toast('✅ تم تجهيز الصورة','success');}}catch(err){toast('❌ تعذّر معالجة الصورة','error');}e.target.value='';});
-document.getElementById('btnUploadImgCloud').onclick=async()=>{const url=(document.getElementById('addImageUrl').value||'').trim();if(!url)return toast('أدخل رابط الصورة أو ارفعها أولاً','warn');const key='img_'+Date.now().toString(36);const res=await syncImageToCloud(key,url,'uploaded');document.getElementById('imageCloudStatus').textContent=res?`☁️ المفتاح: ${key}`:'📴 تعذّر الرفع السحابي';};
+document.getElementById('btnUploadImgCloud').onclick=async()=>{const url=(document.getElementById('addImageUrl')?.value||'').trim();if(!url)return toast('أدخل رابط الصورة أو ارفعها أولاً','warn');const key='img_'+Date.now().toString(36);const res=await syncImageToCloud(key,url,'uploaded');document.getElementById('imageCloudStatus').textContent=res?`☁️ المفتاح: ${key}`:'📴 تعذّر الرفع السحابي';};
 document.getElementById('btnClearImage').onclick=()=>{document.getElementById('addImageUrl').value='';currentImageCloudKey='';document.getElementById('imageCloudStatus').textContent='';updateImagePreview();};
-document.getElementById('btnImportText').onclick=()=>{if(!canEdit())return toast('غير مصرح','error');const txt=document.getElementById('importText').value.trim();if(!txt)return toast('الصق الأسئلة أولاً','warn');const defCat=document.getElementById('importDefaultCat').value,defLvl=parseInt(document.getElementById('importDefaultLvl').value,10);const raw=txt.split('\n').map(l=>l.trim()).filter(Boolean).map(line=>{const p=line.split('|');if(p.length<3)return null;const q=p[0].trim(),a=p[1].trim(),w=(p[2]||'').split(',').map(s=>s.trim()).filter(Boolean);if(!q||!a||w.length<3)return null;return{id:genId('u'),question:q,answer:a,options:[a,...w.slice(0,3)],level:p[3]?Math.min(4,Math.max(1,parseInt(p[3],10)||defLvl)):defLvl,category:defCat,explanation:(p[4]||'').trim()||('الإجابة: '+a),source:'user',imageUrl:'',imageCloudKey:''};}).filter(Boolean);const clean=validateAndNormalizeImportedQuestions(raw);if(clean.length){store.userQuestions=strictDeduplicateQuestions([...store.userQuestions,...clean]);store.questions=buildBalancedQuestions(store.userQuestions);saveStore();rebuildRounds();renderList();renderStats();document.getElementById('importText').value='';toast('✅ تم استيراد '+clean.length+' سؤالاً','success');}else toast('❌ لم يُعثر على أسئلة صالحة','error');};
+document.getElementById('btnImportText').onclick=()=>{if(!canEdit())return toast('غير مصرح','error');const txt=document.getElementById('importText').value.trim();if(!txt)return toast('الصق الأسئلة أولاً','warn');const defCat=document.getElementById('importDefaultCat').value,defLvl=parseInt(document.getElementById('importDefaultLvl').value,10);const raw=txt.split('\n').map(l=>l.trim()).filter(Boolean).map(line=>{const p=line.split('|');if(p.length<3)return null;const q=p[0].trim(),a=p[1].trim(),w=(p[2]||'').split(',').map(s=>s.trim()).filter(Boolean);if(!q||!a||w.length<3)return null;return{id:genId('u'),track:activeQuestionMode,question:q,answer:a,options:[a,...w.slice(0,3)],level:p[3]?Math.min(4,Math.max(1,parseInt(p[3],10)||defLvl)):defLvl,category:defCat,explanation:(p[4]||'').trim()||('الإجابة: '+a),source:'user',imageUrl:'',imageCloudKey:''};}).filter(Boolean);const clean=validateAndNormalizeImportedQuestions(raw);if(clean.length){store.userQuestions=strictDeduplicateQuestions([...store.userQuestions,...clean]);store.questions=buildBalancedQuestions(store.userQuestions);saveStore();rebuildRounds();renderList();renderStats();document.getElementById('importText').value='';toast('✅ تم استيراد '+clean.length+' سؤالاً','success');}else toast('❌ لم يُعثر على أسئلة صالحة','error');};
 document.getElementById('btnExportJSON').onclick=()=>{if(!canEdit())return toast('غير مصرح','error');downloadFile('quiz-backup-'+Date.now()+'.json',JSON.stringify({categories:store.categories,users:store.users,questions:store.userQuestions},null,2),'application/json');toast('📤 تم تصدير JSON','success');};
 document.getElementById('btnExportCSV').onclick=()=>{if(!canEdit())return toast('غير مصرح','error');const qs=getFilteredQuestions(),lines=['question,answer,level,category',...qs.map(q=>'"'+String(q.question).replace(/"/g,'""')+'","'+String(q.answer).replace(/"/g,'""')+'",'+q.level+','+q.category)];downloadFile('quiz-'+Date.now()+'.csv','\uFEFF'+lines.join('\n'),'text/csv;charset=utf-8');toast('📤 تم تصدير CSV','success');};
 document.getElementById('btnAddCategory').onclick=()=>{if(!canManageUsers())return toast('غير مصرح','error');const name=prompt('اسم التصنيف:');if(!name||!name.trim())return;store.categories['cat_'+Date.now().toString(36)]=name.trim();saveStore();refreshCategorySelects();renderCategoriesList();renderStats();toast('✅ تمت الإضافة','success');};
@@ -1352,7 +1766,6 @@ document.getElementById('btnNextRound').onclick=()=>{currentRoundIdx=(currentRou
 document.getElementById('btnBackHome').onclick=()=>{stopQuestionTimer();document.getElementById('resultPanel').classList.add('hidden');document.getElementById('homePanel').classList.remove('hidden');};
 document.getElementById('btnResend').onclick=()=>{if(!lastAttemptRecord)return toast('لا توجد نتيجة حديثة للرفع','warn');uploadAttemptRecord(lastAttemptRecord.attemptId,lastAttemptRecord.attempt);};
 
-// Device filter events
 document.getElementById('dfCopyCurrentBtn')?.addEventListener('click', copyCurrentDeviceInfo);
 document.getElementById('dfAddBtn')?.addEventListener('click', addDeviceEntry);
 document.getElementById('dfAddCurrentBtn')?.addEventListener('click', addCurrentDevice);
@@ -1385,6 +1798,7 @@ window.addEventListener('offline',updateNetworkUI);
   try{ await requireDeviceAllowed(); }catch(e){ return; }
   try{ const df=JSON.parse(localStorage.getItem(DEVICE_FILTER_KEY)||"null"); if(df && typeof df==="object") deviceFilter={...deviceFilter, ...df}; }catch(e){}
   try{ const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null"); if(saved && saved.version) loadStore(); }catch(e){ loadStore(); }
+  populateSchoolFilters();
   refreshSoundTabUI(); updateNetworkUI();
   const cu=await fetchUsersFromCloud(); if(cu&&cu.length){store.users=cu;saveStore();}
   await Promise.all([flushPendingAttempts(),fetchSoundsFromCloud(),fetchImagesFromCloud()]);
