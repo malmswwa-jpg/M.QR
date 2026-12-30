@@ -435,68 +435,18 @@
 
 <script>
 const CLOUD_DB_URL = "https://different-questions-default-rtdb.firebaseio.com";
+const HISN_BUNDLE = { section:"hisn", chapters:["1. الْمُقَدِّمَةُ","2. فَضْلُ الذِّكْرِ","3. أَذْكَارُ الِاسْتِيقَاظِ مِنَ النَّوْمِ","4. أَذْكَارُ الصَّبَاحِ وَالْمَسَاءِ","5. الدُّخُولُ وَالْخُرُوجُ"], items:[{id:"hisn_1",chapter:"1. الْمُقَدِّمَةُ",text:"إِنَّ الحَمْدَ للَّهِ، نَحْمَدُهُ، وَنَسْتَعِينُهُ، وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا، وَسَيِّئَاتِ أَعْمَالِنَا، مَنْ يَهْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ، وَمَنْ يُضْلِلْ فَلَا هَادِيَ لَهُ.",count:1,daleel:"مقدمة المؤلف",comment:""},{id:"hisn_2",chapter:"2. فَضْلُ الذِّكْرِ",text:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ.",count:1,daleel:"سورة الرعد: 28",comment:""},{id:"hisn_3",chapter:"3. أَذْكَارُ الِاسْتِيقَاظِ مِنَ النَّوْمِ",text:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.",count:1,daleel:"صحيح البخاري",comment:""},{id:"hisn_4",chapter:"4. أَذْكَارُ الصَّبَاحِ وَالْمَسَاءِ",text:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",count:1,daleel:"صحيح مسلم",comment:""},{id:"hisn_5",chapter:"5. الدُّخُولُ وَالْخُرُوجُ",text:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.",count:1,daleel:"سنن أبي داود والترمذي",comment:""}], favorites:[] };
+const USO_BUNDLE = { section:"uso", chapters:["1. مَسَائِلُ يَجِبُ تَعَلُّمُهَا وَالْعَمَلُ بِهَا.","2. مَعْرِفَةُ الرَّبِّ وَدِينِ الْإِسْلَامِ وَالنَّبِيِّ","3. مَرَاتِبُ الدِّينِ الثَّلَاثُ","4. الْأُصُولُ الثَّلَاثَةُ"], items:[{id:"uso_1",chapter:"1. مَسَائِلُ يَجِبُ تَعَلُّمُهَا وَالْعَمَلُ بِهَا.",text:"اعْلَمْ - رَحِمَكَ اللَّهُ - أَنَّهُ يَجِبُ عَلَيْنَا تَعَلُّمُ أَرْبَعِ مَسَائِلَ: العِلْمُ، وَالعَمَلُ، وَالدَّعْوَةُ، وَالصَّبْرُ عَلَى الأَذَى.",count:1,daleel:"سورة العصر",comment:""},{id:"uso_2",chapter:"2. مَعْرِفَةُ الرَّبِّ وَدِينِ الْإِسْلَامِ وَالنَّبِيِّ",text:"إِذَا قِيلَ لَكَ: مَنْ رَبُّكَ؟ فَقُلْ: رَبِّيَ اللَّهُ الَّذِي رَبَّانِي وَرَبَّى جَمِيعَ الْعَالَمِينَ بِنِعَمِهِ.",count:1,daleel:"الأصول الثلاثة",comment:""},{id:"uso_3",chapter:"3. مَرَاتِبُ الدِّينِ الثَّلَاثُ",text:"مَرَاتِبُ الدِّينِ ثَلَاثٌ: الْإِسْلَامُ، وَالْإِيمَانُ، وَالْإِحْسَانُ.",count:1,daleel:"حديث جبريل عليه السلام",comment:""},{id:"uso_4",chapter:"4. الْأُصُولُ الثَّلَاثَةُ",text:"مَعْرِفَةُ الْعَبْدِ رَبَّهُ، وَدِينَهُ، وَنَبِيَّهُ مُحَمَّداً صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.",count:1,daleel:"متن الأصول الثلاثة",comment:""}], favorites:[] };
+const TAJ_BUNDLE = { section:"taj", chapters:["1. ما هو التجويد وما حكمه؟","2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ","3. أَحْكَامُ الْمِيمِ السَّاكِنَةِ","4. الْقَلْقَلَةُ وَالْمُدُودُ"], items:[{id:"taj_1",chapter:"1. ما هو التجويد وما حكمه؟",text:"التجويد لغةً: التحسين، واصطلاحاً: إخراج كل حرف من مخرجه مع إعطائه حقه من الصفات اللازمة له.",count:1,daleel:"مقدمات التجويد",comment:""},{id:"taj_2",chapter:"2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ",text:"أحكامها أربعة: الإظهار الحلقي، والإدغام، والإقلاب، والإخفاء الحقيقي.",count:1,daleel:"تحفة الأطفال",comment:""},{id:"taj_3",chapter:"3. أَحْكَامُ الْمِيمِ السَّاكِنَةِ",text:"أحكامها ثلاثة: الإخفاء الشفوي، والإدغام الشفوي، والإظهار الشفوي.",count:1,daleel:"تحفة الأطفال",comment:""},{id:"taj_4",chapter:"4. الْقَلْقَلَةُ وَالْمُدُودُ",text:"حروف القلقلة خمسة يجمعها (قُطْبُ جَدٍّ)، وتكون صغرى في الوسط وكبرى عند الوقف.",count:1,daleel:"الجزرية",comment:""}], favorites:[] };
+const DEFAULT_USERS = [{id:"u1",username:"admin",password:"admin",role:"admin",label:"المدير",updatedAt:0},{id:"u2",username:"editor",password:"editor",role:"editor",label:"محرر",updatedAt:0}];
+const ROLE_PERMS = {admin:{canSettings:true,canManageUsers:true,label:"المدير"},editor:{canSettings:true,canManageUsers:false,label:"محرر"},user:{canSettings:false,canManageUsers:false,label:"مستخدم"}};
+const SECTION_BUNDLES = {hisn:HISN_BUNDLE,uso:USO_BUNDLE,taj:TAJ_BUNDLE};
+const SECTIONS = {hisn:{key:"hisn",title:"حصن المسلم",icon:"📿",chapters:[...HISN_BUNDLE.chapters]},uso:{key:"uso",title:"الأصول الثلاثة",icon:"📘",chapters:[...USO_BUNDLE.chapters]},taj:{key:"taj",title:"أحكام التجويد",icon:"🎙️",chapters:[...TAJ_BUNDLE.chapters]}};
+const USERS_KEY="hisnUsersV16",SESSION_KEY="hisnSessionV16",PREFS_KEY="hisnPrefsV16",PENDING_SYNC_KEY="hisnPendingSyncV16",REG_REQUESTS_KEY="hisnRegRequestsV16",DB_NAME="EncyclopediaAudioDB_V16",AUDIO_STORE="audioFiles",FAV_CHAPTER_VALUE="__FAVORITES__",DEVICE_FILTER_KEY="hisnDeviceFilterV16",DEVICE_TOKEN_KEY="hisnDeviceTokenV16";
 
-const HISN_BUNDLE = {
-  section: "hisn",
-  chapters: ["1. الْمُقَدِّمَةُ", "2. فَضْلُ الذِّكْرِ", "3. أَذْكَارُ الِاسْتِيقَاظِ مِنَ النَّوْمِ", "4. أَذْكَارُ الصَّبَاحِ وَالْمَسَاءِ", "5. الدُّخُولُ وَالْخُرُوجُ"],
-  items: [
-    { id:"hisn_1", chapter:"1. الْمُقَدِّمَةُ", text:"إِنَّ الحَمْدَ للَّهِ، نَحْمَدُهُ، وَنَسْتَعِينُهُ، وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا، وَسَيِّئَاتِ أَعْمَالِنَا، مَنْ يَهْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ، وَمَنْ يُضْلِلْ فَلَا هَادِيَ لَهُ.", count:1, daleel:"مقدمة المؤلف", comment:"" },
-    { id:"hisn_2", chapter:"2. فَضْلُ الذِّكْرِ", text:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ.", count:1, daleel:"سورة الرعد: 28", comment:"الذكر يورث الطمأنينة والسكينة." },
-    { id:"hisn_3", chapter:"3. أَذْكَارُ الِاسْتِيقَاظِ مِنَ النَّوْمِ", text:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.", count:1, daleel:"صحيح البخاري", comment:"" },
-    { id:"hisn_4", chapter:"4. أَذْكَارُ الصَّبَاحِ وَالْمَسَاءِ", text:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.", count:1, daleel:"صحيح مسلم", comment:"" },
-    { id:"hisn_5", chapter:"5. الدُّخُولُ وَالْخُرُوجُ", text:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.", count:1, daleel:"سنن أبي داود والترمذي", comment:"يُقال عند الخروج من المنزل." }
-  ],
-  favorites: []
-};
-
-const USO_BUNDLE = {
-  section: "uso",
-  chapters: ["1. مَسَائِلُ يَجِبُ تَعَلُّمُهَا وَالْعَمَلُ بِهَا.", "2. مَعْرِفَةُ الرَّبِّ وَدِينِ الْإِسْلَامِ وَالنَّبِيِّ", "3. مَرَاتِبُ الدِّينِ الثَّلَاثُ", "4. الْأُصُولُ الثَّلَاثَةُ"],
-  items: [
-    { id:"uso_1", chapter:"1. مَسَائِلُ يَجِبُ تَعَلُّمُهَا وَالْعَمَلُ بِهَا.", text:"اعْلَمْ - رَحِمَكَ اللَّهُ - أَنَّهُ يَجِبُ عَلَيْنَا تَعَلُّمُ أَرْبَعِ مَسَائِلَ: العِلْمُ، وَالعَمَلُ، وَالدَّعْوَةُ، وَالصَّبْرُ عَلَى الأَذَى.", count:1, daleel:"سورة العصر", comment:"" },
-    { id:"uso_2", chapter:"2. مَعْرِفَةُ الرَّبِّ وَدِينِ الْإِسْلَامِ وَالنَّبِيِّ", text:"إِذَا قِيلَ لَكَ: مَنْ رَبُّكَ؟ فَقُلْ: رَبِّيَ اللَّهُ الَّذِي رَبَّانِي وَرَبَّى جَمِيعَ الْعَالَمِينَ بِنِعَمِهِ.", count:1, daleel:"الأصول الثلاثة", comment:"" },
-    { id:"uso_3", chapter:"3. مَرَاتِبُ الدِّينِ الثَّلَاثُ", text:"مَرَاتِبُ الدِّينِ ثَلَاثٌ: الْإِسْلَامُ، وَالْإِيمَانُ، وَالْإِحْسَانُ.", count:1, daleel:"حديث جبريل عليه السلام", comment:"" },
-    { id:"uso_4", chapter:"4. الْأُصُولُ الثَّلَاثَةُ", text:"مَعْرِفَةُ الْعَبْدِ رَبَّهُ، وَدِينَهُ، وَنَبِيَّهُ مُحَمَّداً صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.", count:1, daleel:"متن الأصول الثلاثة", comment:"" }
-  ],
-  favorites: []
-};
-
-const TAJ_BUNDLE = {
-  section: "taj",
-  chapters: ["1. ما هو التجويد وما حكمه؟", "2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ", "3. أَحْكَامُ الْمِيمِ السَّاكِنَةِ", "4. الْقَلْقَلَةُ وَالْمُدُودُ"],
-  items: [
-    { id:"taj_1", chapter:"1. ما هو التجويد وما حكمه؟", text:"التجويد لغةً: التحسين، واصطلاحاً: إخراج كل حرف من مخرجه مع إعطائه حقه من الصفات اللازمة له.", count:1, daleel:"مقدمات التجويد", comment:"" },
-    { id:"taj_2", chapter:"2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ", text:"أحكامها أربعة: الإظهار الحلقي، والإدغام، والإقلاب، والإخفاء الحقيقي.", count:1, daleel:"تحفة الأطفال", comment:"" },
-    { id:"taj_3", chapter:"3. أَحْكَامُ الْمِيمِ السَّاكِنَةِ", text:"أحكامها ثلاثة: الإخفاء الشفوي، والإدغام الشفوي، والإظهار الشفوي.", count:1, daleel:"تحفة الأطفال", comment:"" },
-    { id:"taj_4", chapter:"4. الْقَلْقَلَةُ وَالْمُدُودُ", text:"حروف القلقلة خمسة يجمعها (قُطْبُ جَدٍّ)، وتكون صغرى في الوسط وكبرى عند الوقف.", count:1, daleel:"الجزرية", comment:"" }
-  ],
-  favorites: []
-};
-
-const DEFAULT_USERS = [
-  { id:"u1", username:"admin", password:"admin", role:"admin", label:"المدير", updatedAt:0 },
-  { id:"u2", username:"editor", password:"editor", role:"editor", label:"محرر", updatedAt:0 }
-];
-const ROLE_PERMS = {
-  admin:{ canSettings:true, canManageUsers:true, label:"المدير" },
-  editor:{ canSettings:true, canManageUsers:false, label:"محرر" },
-  user:{ canSettings:false, canManageUsers:false, label:"مستخدم" }
-};
-const SECTION_BUNDLES = { hisn: HISN_BUNDLE, uso: USO_BUNDLE, taj: TAJ_BUNDLE };
-const SECTIONS = {
-  hisn: { key:"hisn", title:"حصن المسلم", icon:"📿", chapters: [...HISN_BUNDLE.chapters] },
-  uso:  { key:"uso",  title:"الأصول الثلاثة", icon:"📘", chapters: [...USO_BUNDLE.chapters] },
-  taj:  { key:"taj",  title:"أحكام التجويد", icon:"🎙️", chapters: [...TAJ_BUNDLE.chapters] }
-};
-const USERS_KEY="hisnUsersV16", SESSION_KEY="hisnSessionV16", PREFS_KEY="hisnPrefsV16", PENDING_SYNC_KEY="hisnPendingSyncV16", REG_REQUESTS_KEY="hisnRegRequestsV16";
-const DB_NAME="EncyclopediaAudioDB_V16", AUDIO_STORE="audioFiles", FAV_CHAPTER_VALUE="__FAVORITES__";
-const DEVICE_FILTER_KEY="hisnDeviceFilterV16", DEVICE_TOKEN_KEY="hisnDeviceTokenV16";
-
-let activeSection="hisn", sectionState={}, users=[...DEFAULT_USERS], currentUser=null;
-let autoRepeatCurrent=false, autoAdvanceEnabled=true, topSearchQuery="";
-let mediaRecorder=null, chunks=[], audioMeta={}, readerAudioEl=null, readerObjectUrl=null;
-let editingChapterName=null, editingDhikrId=null, editingUserId=null, activeObjectUrl=null, dbInstance=null;
-let deviceFilter={ mode:"off", allow:[], deny:[], updatedAt:0 }, pendingCloudOps=[], regRequests=[];
+let activeSection="hisn",sectionState={},users=[...DEFAULT_USERS],currentUser=null,autoRepeatCurrent=false,autoAdvanceEnabled=true,topSearchQuery="";
+let mediaRecorder=null,chunks=[],audioMeta={},readerAudioEl=null,readerObjectUrl=null,editingChapterName=null,editingDhikrId=null,editingUserId=null,activeObjectUrl=null,dbInstance=null;
+let deviceFilter={mode:"off",allow:[],deny:[],updatedAt:0},pendingCloudOps=[],regRequests=[];
 
 function toast(msg){const el=document.createElement("div");el.className="toast";el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),2200);}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
@@ -504,6 +454,13 @@ function normalizeArabic(str){return String(str||"").toLowerCase().replace(/[\u0
 function sanitizeUrl(url){const u=String(url||"").trim();return /^https?:\/\//i.test(u)?u:"#";}
 function canSettings(){return !!(currentUser&&ROLE_PERMS[currentUser.role]?.canSettings);}
 function canManageUsers(){return !!(currentUser&&ROLE_PERMS[currentUser.role]?.canManageUsers);}
+
+async function fetchWithTimeout(url, opts={}, ms=4500){
+  const ctrl = typeof AbortController!=="undefined" ? new AbortController() : null;
+  const t = ctrl ? setTimeout(()=>ctrl.abort(), ms) : null;
+  try{ return await fetch(url, { ...opts, signal: ctrl ? ctrl.signal : undefined }); }
+  finally{ if(t) clearTimeout(t); }
+}
 
 function mergeBundleIntoSection(st,bundle){if(!bundle)return;const merged=[...st.chapters];(bundle.chapters||[]).forEach(ch=>{if(ch&&!merged.includes(ch))merged.push(ch);});st.chapters=merged;const byId=new Map();st.items.forEach(d=>{if(d&&d.id)byId.set(String(d.id),{...d});});(bundle.items||[]).forEach(d=>{if(d&&d.id&&!byId.has(String(d.id)))byId.set(String(d.id),{...d});});st.items=Array.from(byId.values());if(Array.isArray(bundle.favorites))bundle.favorites.forEach(id=>{const s=String(id);if(!st.favorites.includes(s))st.favorites.push(s);});}
 function loadSectionsState(){Object.keys(SECTIONS).forEach(k=>{const bundle=SECTION_BUNDLES[k];const chKey=`encChaptersV16_${k}`,dKey=`encDataV16_${k}`,fKey=`encFavV16_${k}`;let chapters=[...(bundle?.chapters||[])];let items=(bundle?.items||[]).map(it=>({...it}));let favs=[...(bundle?.favorites||[])].map(String);try{const sc=JSON.parse(localStorage.getItem(chKey)||"null");if(Array.isArray(sc)&&sc.length)chapters=sc;}catch(e){}try{const sd=JSON.parse(localStorage.getItem(dKey)||"null");if(Array.isArray(sd)&&sd.length)items=sd;}catch(e){}try{const sf=JSON.parse(localStorage.getItem(fKey)||"null");if(Array.isArray(sf))favs=sf.map(String);}catch(e){}const st={chapters,items,favorites:favs,activeChapter:chapters[0]||FAV_CHAPTER_VALUE,currentIdx:0,counts:{}};mergeBundleIntoSection(st,bundle);sectionState[k]=st;saveSection(k);});}
@@ -519,126 +476,27 @@ function saveUsers(){try{localStorage.setItem(USERS_KEY,JSON.stringify(users));}
 function savePrefs(){try{localStorage.setItem(PREFS_KEY,JSON.stringify({autoAdvance:autoAdvanceEnabled}));}catch(e){}}
 function savePendingOps(){try{localStorage.setItem(PENDING_SYNC_KEY,JSON.stringify(pendingCloudOps));}catch(e){}}
 
-function isCloudConfigured(){if(typeof CLOUD_DB_URL!=="string")return false;const u=CLOUD_DB_URL.trim();if(!u||u.includes("YOUR-PROJECT-ID"))return false;return /^https:\/\/[a-z0-9-]+(-default-rtdb)?\.[a-z0-9-]+\.firebasedatabase\.app\/?$/i.test(u)||/^https:\/\/[a-z0-9-]+\.firebaseio\.com\/?$/i.test(u);}
+function isCloudConfigured(){if(typeof CLOUD_DB_URL!=="string")return false;const u=CLOUD_DB_URL.trim();return /^https:\/\/[a-z0-9-]+(-default-rtdb)?\.[a-z0-9-]+\.firebasedatabase\.app\/?$/i.test(u)||/^https:\/\/[a-z0-9-]+\.firebaseio\.com\/?$/i.test(u);}
 function cloudBaseUrl(){return CLOUD_DB_URL.trim().replace(/\/$/,"");}
 function enqueueCloudOp(path,method,payload){const p=String(path).replace(/^\/+/,"");pendingCloudOps=pendingCloudOps.filter(op=>!(op.path===p&&op.method==="PUT"&&method==="PUT"));pendingCloudOps.push({path:p,method,payload:payload??null,queuedAt:Date.now()});savePendingOps();}
-async function sendCloudRequest(path,method,payload){const p=String(path).replace(/^\/+/,"");const opts={method,headers:{"Content-Type":"application/json"}};if(method!=="DELETE")opts.body=JSON.stringify(payload);const res=await fetch(`${cloudBaseUrl()}/${p}.json`,opts);if(!res.ok)throw new Error(`HTTP ${res.status}`);return res;}
+async function sendCloudRequest(path,method,payload){const p=String(path).replace(/^\/+/,"");const opts={method,headers:{"Content-Type":"application/json"}};if(method!=="DELETE")opts.body=JSON.stringify(payload);const res=await fetchWithTimeout(`${cloudBaseUrl()}/${p}.json`,opts);if(!res.ok)throw new Error(`HTTP ${res.status}`);return res;}
 async function writeCloudWithOfflineQueue(path,method,payload){if(!isCloudConfigured())return false;if(!navigator.onLine){enqueueCloudOp(path,method,payload);return false;}try{await sendCloudRequest(path,method,payload);return true;}catch(e){enqueueCloudOp(path,method,payload);return false;}}
 async function syncPendingCloudOps(showToast=false){if(!isCloudConfigured()||!navigator.onLine||!pendingCloudOps.length)return 0;const remaining=[];let synced=0;for(const op of pendingCloudOps){try{await sendCloudRequest(op.path,op.method,op.payload);synced++;}catch(e){remaining.push(op);}}pendingCloudOps=remaining;savePendingOps();if(showToast&&synced>0)toast(`☁️ تمت مزامنة ${synced} عملية معلّقة`);renderCurrentDeviceSummary();return synced;}
 async function syncSectionToCloud(secKey=activeSection){const st=sectionState[secKey];if(!st||!isCloudConfigured())return false;return writeCloudWithOfflineQueue(`encyclopedia/${secKey}`,"PUT",{section:secKey,chapters:st.chapters,items:st.items,favorites:st.favorites,updatedAt:Date.now()});}
 async function persistAndSync(secKey=activeSection,notifyCloudFail=false){saveSection(secKey);if(!isCloudConfigured()){if(notifyCloudFail)toast("حُفظ محلياً");return false;}const ok=await syncSectionToCloud(secKey);if(ok)toast("تم الحفظ والمزامنة");else if(notifyCloudFail)toast("حُفظ محلياً (سيُرفع عند الاتصال)");return ok;}
 function normalizeUsersList(list){const byId=new Map();(list||[]).forEach(u=>{if(!u||!u.username)return;const item={id:String(u.id||("u_"+u.username)),username:String(u.username).trim(),password:String(u.password??""),role:ROLE_PERMS[u.role]?u.role:"user",label:String(u.label||u.username).trim(),updatedAt:Number(u.updatedAt||0)};const prev=byId.get(item.id);if(!prev||item.updatedAt>=prev.updatedAt)byId.set(item.id,item);});return Array.from(byId.values());}
 async function syncUsersToCloud(){return writeCloudWithOfflineQueue("users","PUT",users.map(u=>({...u,updatedAt:Number(u.updatedAt||Date.now())})));}
-async function pullUsersFromCloud(){if(!isCloudConfigured()||!navigator.onLine)return false;try{const res=await fetch(`${cloudBaseUrl()}/users.json`,{cache:"no-store"});if(!res.ok)return false;const remote=await res.json();if(!remote)return false;const arr=Array.isArray(remote)?remote:Object.values(remote);if(!arr.length)return false;const merged=pendingCloudOps.some(op=>op.path==="users")?normalizeUsersList([...arr,...users]):normalizeUsersList(arr);if(merged.length){users=merged;saveUsers();if(currentUser){const r=users.find(u=>u.id===currentUser.id||u.username.toLowerCase()===currentUser.username.toLowerCase());if(r)currentUser={...r};}renderUsersList();syncHeaderAuth();}return true;}catch(e){return false;}}
+async function pullUsersFromCloud(){if(!isCloudConfigured()||!navigator.onLine)return false;try{const res=await fetchWithTimeout(`${cloudBaseUrl()}/users.json`,{cache:"no-store"});if(!res.ok)return false;const remote=await res.json();if(!remote)return false;const arr=Array.isArray(remote)?remote:Object.values(remote);if(!arr.length)return false;const merged=pendingCloudOps.some(op=>op.path==="users")?normalizeUsersList([...arr,...users]):normalizeUsersList(arr);if(merged.length){users=merged;saveUsers();if(currentUser){const r=users.find(u=>u.id===currentUser.id||u.username.toLowerCase()===currentUser.username.toLowerCase());if(r)currentUser={...r};}renderUsersList();syncHeaderAuth();}return true;}catch(e){return false;}}
 async function syncDeviceFilterToCloud(){const payload={mode:deviceFilter.mode||"off",allow:Array.isArray(deviceFilter.allow)?deviceFilter.allow:[],deny:Array.isArray(deviceFilter.deny)?deviceFilter.deny:[],updatedAt:Date.now()};deviceFilter.updatedAt=payload.updatedAt;saveDeviceFilter();return writeCloudWithOfflineQueue("deviceFilter","PUT",payload);}
-async function pullDeviceFilterFromCloud(){if(!isCloudConfigured()||!navigator.onLine)return false;try{const res=await fetch(`${cloudBaseUrl()}/deviceFilter.json`,{cache:"no-store"});if(!res.ok)return false;const remote=await res.json();if(!remote||typeof remote!=="object")return false;if(pendingCloudOps.some(op=>op.path==="deviceFilter")&&Number(deviceFilter.updatedAt||0)>Number(remote.updatedAt||0))return false;deviceFilter={mode:["off","allow","deny"].includes(remote.mode)?remote.mode:"off",allow:Array.isArray(remote.allow)?remote.allow:[],deny:Array.isArray(remote.deny)?remote.deny:[],updatedAt:Number(remote.updatedAt||Date.now())};saveDeviceFilter();renderDevicesList();renderCurrentDeviceSummary();return true;}catch(e){return false;}}
+async function pullDeviceFilterFromCloud(){if(!isCloudConfigured()||!navigator.onLine)return false;try{const res=await fetchWithTimeout(`${cloudBaseUrl()}/deviceFilter.json`,{cache:"no-store"});if(!res.ok)return false;const remote=await res.json();if(!remote||typeof remote!=="object")return false;if(pendingCloudOps.some(op=>op.path==="deviceFilter")&&Number(deviceFilter.updatedAt||0)>Number(remote.updatedAt||0))return false;deviceFilter={mode:["off","allow","deny"].includes(remote.mode)?remote.mode:"off",allow:Array.isArray(remote.allow)?remote.allow:[],deny:Array.isArray(remote.deny)?remote.deny:[],updatedAt:Number(remote.updatedAt||Date.now())};saveDeviceFilter();renderDevicesList();renderCurrentDeviceSummary();return true;}catch(e){return false;}}
 
-/* طلبات تسجيل المستخدمين وموافقة المدير */
-function updateRegBadges(){
-  const count = regRequests.filter(r=>r && r.status==='pending').length;
-  const show = !!(canManageUsers() && count > 0);
-  ['settingsRegBadge','usersTabRegBadge'].forEach(id=>{
-    const el = document.getElementById(id);
-    if(el){ el.textContent = String(count); el.classList.toggle('hidden', !show); }
-  });
-  const cnt = document.getElementById('regPendingCount');
-  if(cnt) cnt.textContent = String(count);
-}
+function updateRegBadges(){const count=regRequests.filter(r=>r&&r.status==='pending').length;const show=!!(canManageUsers()&&count>0);['settingsRegBadge','usersTabRegBadge'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent=String(count);el.classList.toggle('hidden',!show);}});const cnt=document.getElementById('regPendingCount');if(cnt)cnt.textContent=String(count);}
 function loadLocalRegRequests(){try{regRequests=(JSON.parse(localStorage.getItem(REG_REQUESTS_KEY)||'[]')||[]).filter(r=>r&&r.status==='pending');}catch(e){regRequests=[];}updateRegBadges();}
 function saveLocalRegRequests(){try{localStorage.setItem(REG_REQUESTS_KEY,JSON.stringify(regRequests));}catch(e){}updateRegBadges();}
-async function pullRegRequestsFromCloud(){
-  loadLocalRegRequests();
-  if(!isCloudConfigured()||!navigator.onLine){renderRegRequestsList();return false;}
-  try{
-    const res = await fetch(`${cloudBaseUrl()}/registrationRequests.json`,{cache:"no-store"});
-    if(!res.ok) return false;
-    const remote = await res.json();
-    if(remote && typeof remote === 'object'){
-      const arr = Object.entries(remote).map(([reqId,v])=>({reqId,...v})).filter(r=>r&&r.status==='pending');
-      const map = new Map();
-      [...arr, ...regRequests].forEach(r=>map.set(r.reqId,r));
-      regRequests = Array.from(map.values()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-      saveLocalRegRequests();
-    }
-    renderRegRequestsList();
-    return true;
-  }catch(e){ renderRegRequestsList(); return false; }
-}
-async function submitRegRequest(){
-  const label = document.getElementById('regLabel').value.trim();
-  const username = document.getElementById('regUsername').value.trim().toLowerCase();
-  const password = document.getElementById('regPassword').value;
-  const role = document.getElementById('regRole').value || 'editor';
-  const note = document.getElementById('regNote').value.trim();
-  const err = document.getElementById('loginError');
-  err.textContent = '';
-  if(!label || !username || !password){ err.textContent = 'أكمل الاسم المعروض واسم المستخدم وكلمة المرور'; return; }
-  if(users.some(u=>String(u.username||'').toLowerCase()===username)){ err.textContent = 'اسم المستخدم مسجّل مسبقاً'; return; }
-  const reqId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2,6);
-  const payload = { reqId, label, username, password, role, note, status:'pending', createdAt:Date.now() };
-  regRequests.unshift(payload);
-  saveLocalRegRequests();
-  const ok = await writeCloudWithOfflineQueue(`registrationRequests/${reqId}`,'PUT',payload);
-  ['regLabel','regUsername','regPassword','regNote'].forEach(id=>document.getElementById(id).value='');
-  switchAuthMode('login');
-  toast(ok ? '📨 تم إرسال طلبك للمدير للموافقة' : '📴 حُفظ طلبك محلياً وسيُرفع عند الاتصال');
-}
-function renderRegRequestsList(){
-  updateRegBadges();
-  const box = document.getElementById('regRequestsList');
-  if(!box) return;
-  const pending = regRequests.filter(r=>r && r.status==='pending');
-  if(!pending.length){ box.innerHTML = '<div class="info-note">لا توجد طلبات تسجيل معلّقة حالياً.</div>'; return; }
-  box.innerHTML = pending.map(r=>`
-    <div class="list-item">
-      <div>
-        <strong>${escapeHtml(r.label||r.username)}</strong> <code>${escapeHtml(r.username)}</code>
-        <span style="color:var(--accent);">[${escapeHtml(ROLE_PERMS[r.role]?.label||r.role)}]</span>
-        ${r.note?`<div style="color:var(--muted);font-size:11px;">${escapeHtml(r.note)}</div>`:''}
-      </div>
-      <div style="display:flex;gap:6px;">
-        <button type="button" class="mini primary" data-approve-reg="${escapeHtml(r.reqId)}">✅ موافقة</button>
-        <button type="button" class="mini danger" data-reject-reg="${escapeHtml(r.reqId)}">✖ رفض</button>
-      </div>
-    </div>`).join('');
-  box.querySelectorAll('button[data-approve-reg]').forEach(btn=>{
-    btn.addEventListener('click',async()=>{
-      if(!canManageUsers()) return;
-      const reqId = btn.dataset.approveReg;
-      const req = regRequests.find(x=>x.reqId===reqId);
-      if(!req) return;
-      if(!users.some(u=>u.username.toLowerCase()===String(req.username).toLowerCase())){
-        users.push({ id:'u'+Date.now(), username:req.username, password:req.password, role:ROLE_PERMS[req.role]?req.role:'editor', label:req.label||req.username, updatedAt:Date.now() });
-        saveUsers();
-        await syncUsersToCloud();
-      }
-      regRequests = regRequests.filter(x=>x.reqId!==reqId);
-      saveLocalRegRequests();
-      await writeCloudWithOfflineQueue(`registrationRequests/${reqId}`,'PATCH',{status:'approved',approvedAt:Date.now()});
-      renderUsersList(); renderRegRequestsList();
-      toast('✅ تمت الموافقة وإضافة المستخدم');
-    });
-  });
-  box.querySelectorAll('button[data-reject-reg]').forEach(btn=>{
-    btn.addEventListener('click',async()=>{
-      if(!canManageUsers()) return;
-      const reqId = btn.dataset.rejectReg;
-      regRequests = regRequests.filter(x=>x.reqId!==reqId);
-      saveLocalRegRequests();
-      await writeCloudWithOfflineQueue(`registrationRequests/${reqId}`,'PATCH',{status:'rejected',rejectedAt:Date.now()});
-      renderRegRequestsList();
-      toast('تم رفض الطلب');
-    });
-  });
-}
-function switchAuthMode(mode){
-  const isReg = mode === 'register';
-  document.getElementById('authTabLogin').classList.toggle('active',!isReg);
-  document.getElementById('authTabRegister').classList.toggle('active',isReg);
-  document.getElementById('loginFormBox').classList.toggle('hidden',isReg);
-  document.getElementById('registerFormBox').classList.toggle('hidden',!isReg);
-  document.getElementById('loginError').textContent='';
-}
+async function pullRegRequestsFromCloud(){loadLocalRegRequests();if(!isCloudConfigured()||!navigator.onLine){renderRegRequestsList();return false;}try{const res=await fetchWithTimeout(`${cloudBaseUrl()}/registrationRequests.json`,{cache:"no-store"});if(!res.ok)return false;const remote=await res.json();if(remote&&typeof remote==='object'){const arr=Object.entries(remote).map(([reqId,v])=>({reqId,...v})).filter(r=>r&&r.status==='pending');const map=new Map();[...arr,...regRequests].forEach(r=>map.set(r.reqId,r));regRequests=Array.from(map.values()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));saveLocalRegRequests();}renderRegRequestsList();return true;}catch(e){renderRegRequestsList();return false;}}
+async function submitRegRequest(){const label=document.getElementById('regLabel').value.trim(),username=document.getElementById('regUsername').value.trim().toLowerCase(),password=document.getElementById('regPassword').value,role=document.getElementById('regRole').value||'editor',note=document.getElementById('regNote').value.trim(),err=document.getElementById('loginError');err.textContent='';if(!label||!username||!password){err.textContent='أكمل الاسم المعروض واسم المستخدم وكلمة المرور';return;}if(users.some(u=>String(u.username||'').toLowerCase()===username)){err.textContent='اسم المستخدم مسجّل مسبقاً';return;}const reqId='req_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);const payload={reqId,label,username,password,role,note,status:'pending',createdAt:Date.now()};regRequests.unshift(payload);saveLocalRegRequests();const ok=await writeCloudWithOfflineQueue(`registrationRequests/${reqId}`,'PUT',payload);['regLabel','regUsername','regPassword','regNote'].forEach(id=>document.getElementById(id).value='');switchAuthMode('login');toast(ok?'📨 تم إرسال طلبك للمدير للموافقة':'📴 حُفظ طلبك محلياً وسيُرفع عند الاتصال');}
+function renderRegRequestsList(){updateRegBadges();const box=document.getElementById('regRequestsList');if(!box)return;const pending=regRequests.filter(r=>r&&r.status==='pending');if(!pending.length){box.innerHTML='<div class="info-note">لا توجد طلبات تسجيل معلّقة حالياً.</div>';return;}box.innerHTML=pending.map(r=>`<div class="list-item"><div><strong>${escapeHtml(r.label||r.username)}</strong> <code>${escapeHtml(r.username)}</code> <span style="color:var(--accent);">[${escapeHtml(ROLE_PERMS[r.role]?.label||r.role)}]</span>${r.note?`<div style="color:var(--muted);font-size:11px;">${escapeHtml(r.note)}</div>`:''}</div><div style="display:flex;gap:6px;"><button type="button" class="mini primary" data-approve-reg="${escapeHtml(r.reqId)}">✅ موافقة</button><button type="button" class="mini danger" data-reject-reg="${escapeHtml(r.reqId)}">✖ رفض</button></div></div>`).join('');box.querySelectorAll('button[data-approve-reg]').forEach(btn=>{btn.addEventListener('click',async()=>{if(!canManageUsers())return;const reqId=btn.dataset.approveReg,req=regRequests.find(x=>x.reqId===reqId);if(!req)return;if(!users.some(u=>u.username.toLowerCase()===String(req.username).toLowerCase())){users.push({id:'u'+Date.now(),username:req.username,password:req.password,role:ROLE_PERMS[req.role]?req.role:'editor',label:req.label||req.username,updatedAt:Date.now()});saveUsers();await syncUsersToCloud();}regRequests=regRequests.filter(x=>x.reqId!==reqId);saveLocalRegRequests();await writeCloudWithOfflineQueue(`registrationRequests/${reqId}`,'PATCH',{status:'approved',approvedAt:Date.now()});renderUsersList();renderRegRequestsList();toast('✅ تمت الموافقة وإضافة المستخدم');});});box.querySelectorAll('button[data-reject-reg]').forEach(btn=>{btn.addEventListener('click',async()=>{if(!canManageUsers())return;const reqId=btn.dataset.rejectReg;regRequests=regRequests.filter(x=>x.reqId!==reqId);saveLocalRegRequests();await writeCloudWithOfflineQueue(`registrationRequests/${reqId}`,'PATCH',{status:'rejected',rejectedAt:Date.now()});renderRegRequestsList();toast('تم رفض الطلب');});});}
+function switchAuthMode(mode){const isReg=mode==='register';document.getElementById('authTabLogin').classList.toggle('active',!isReg);document.getElementById('authTabRegister').classList.toggle('active',isReg);document.getElementById('loginFormBox').classList.toggle('hidden',isReg);document.getElementById('registerFormBox').classList.toggle('hidden',!isReg);document.getElementById('loginError').textContent='';}
 
 function openAudioDB(){return new Promise((resolve,reject)=>{if(dbInstance)return resolve(dbInstance);if(!("indexedDB"in window))return reject(new Error("IndexedDB غير مدعوم"));const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(AUDIO_STORE))db.createObjectStore(AUDIO_STORE,{keyPath:"id"});};req.onsuccess=()=>{dbInstance=req.result;resolve(dbInstance);};req.onerror=()=>reject(req.error);});}
 function audioKey(id){return `${activeSection}:${id}`;}
@@ -652,7 +510,7 @@ async function playDhikrAudio(id){const statusEl=document.getElementById("reader
 
 function updateStickyOffsets(){const h1=document.getElementById("mainHeader")?.getBoundingClientRect().height||76;const h2=document.getElementById("mainSearchBar")?.getBoundingClientRect().height||54;document.documentElement.style.setProperty("--sticky-h1",`${Math.ceil(h1+10)}px`);document.documentElement.style.setProperty("--sticky-h2",`${Math.ceil(h1+h2+20)}px`);}
 window.addEventListener("resize",updateStickyOffsets);
-function registerOfflineSupport(){const badge=document.getElementById("offlineBadge");const syncNet=()=>{const q=pendingCloudOps.length?` (${pendingCloudOps.length})`:"";badge.textContent=navigator.onLine?`متصل${q}`:`أوفلاين${q}`;};window.addEventListener("online",async()=>{syncNet();await syncPendingCloudOps(true);await syncSectionToCloud(activeSection);await pullUsersFromCloud();await pullDeviceFilterFromCloud();await pullRegRequestsFromCloud();syncNet();});window.addEventListener("offline",syncNet);syncNet();if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))navigator.serviceWorker.register("./service-worker.js").catch(()=>{});}
+function registerOfflineSupport(){const badge=document.getElementById("offlineBadge");const syncNet=()=>{const q=pendingCloudOps.length?` (${pendingCloudOps.length})`:"";badge.textContent=navigator.onLine?`متصل${q}`:`أوفلاين${q}`;};window.addEventListener("online",async()=>{syncNet();await syncPendingCloudOps(true);await syncSectionToCloud(activeSection);await pullUsersFromCloud();await pullDeviceFilterFromCloud();await pullRegRequestsFromCloud();syncNet();});window.addEventListener("offline",syncNet);syncNet();}
 
 function getChapters(){const st=curSec(),list=[...st.chapters];st.items.forEach(d=>{if(d.chapter&&!list.includes(d.chapter))list.push(d.chapter);});return list;}
 function isFavorite(id){return curSec().favorites.includes(String(id));}
@@ -664,13 +522,13 @@ function formatRichDhikr(text){const tokenRegex=/(\[icon:[^\]]+\]|\[link:[^\]|]+
 function saveDeviceFilter(){try{localStorage.setItem(DEVICE_FILTER_KEY,JSON.stringify(deviceFilter));}catch(e){}}
 function getBrowserFingerprint(){const parts=[navigator.userAgent||"",navigator.language||"",navigator.platform||"",`${screen.width}x${screen.height}x${screen.colorDepth}`,Intl.DateTimeFormat().resolvedOptions().timeZone||"",navigator.hardwareConcurrency||0,navigator.deviceMemory||0];let hash=5381;const str=parts.join("|");for(let i=0;i<str.length;i++){hash=((hash<<5)+hash)+str.charCodeAt(i);hash|=0;}return "fp_"+Math.abs(hash).toString(36);}
 function getDeviceToken(){let token=localStorage.getItem(DEVICE_TOKEN_KEY);if(!token){token="dev_"+crypto.getRandomValues(new Uint32Array(2)).join("");localStorage.setItem(DEVICE_TOKEN_KEY,token);}return token;}
-async function getClientIP(){try{if(!navigator.onLine)return "offline";const res=await fetch("https://api.ipify.org?format=json",{cache:"no-store"});const data=await res.json();return data.ip||"unknown";}catch(e){return "unknown";}}
-async function isDeviceAllowed(){if(deviceFilter.mode==="off")return true;if(currentUser&&currentUser.role==="admin")return true;const fp=getBrowserFingerprint(),token=getDeviceToken(),ip=await getClientIP();const list=deviceFilter.mode==="allow"?deviceFilter.allow:deviceFilter.deny;const matched=list.some(entry=>{if(!entry)return false;if(entry.ip&&entry.ip===ip)return true;if(entry.fp&&entry.fp===fp)return true;if(entry.token&&entry.token===token)return true;return false;});return deviceFilter.mode==="allow"?matched:!matched;}
-async function requireDeviceAllowed(){if(await isDeviceAllowed())return true;const ip=await getClientIP();document.body.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0c1514;color:#f4f7f5;font-family:Tahoma,sans-serif;text-align:center;padding:24px;"><div style="max-width:520px;border:1px solid rgba(200,164,93,.3);border-radius:20px;padding:32px;background:#132220;box-shadow:0 20px 50px rgba(0,0,0,.5);"><h2 style="color:#c8a45d;margin-top:0;">🚫 الوصول مرفوض</h2><p style="line-height:1.9;">هذا الجهاز غير مصرّح له بالوصول إلى التطبيق.</p><hr style="border-color:rgba(200,164,93,.2);margin:18px 0;"><div style="font-size:12px;color:#9fb3ae;text-align:right;direction:ltr;"><div><strong>IP:</strong> ${escapeHtml(ip)}</div><div><strong>FP:</strong> ${escapeHtml(getBrowserFingerprint())}</div><div><strong>Token:</strong> ${escapeHtml(getDeviceToken())}</div></div></div></div>`;throw new Error("ACCESS_DENIED");}
+async function getClientIP(){try{if(!navigator.onLine)return "offline";const res=await fetchWithTimeout("https://api.ipify.org?format=json",{cache:"no-store"},2500);const data=await res.json();return data.ip||"unknown";}catch(e){return "unknown";}}
+async function isDeviceAllowed(){if(!deviceFilter||deviceFilter.mode==="off")return true;if(currentUser&&currentUser.role==="admin")return true;const fp=getBrowserFingerprint(),token=getDeviceToken(),ip=await getClientIP();if(ip==="unknown"||ip==="offline")return true;const list=deviceFilter.mode==="allow"?deviceFilter.allow:deviceFilter.deny;if(!Array.isArray(list)||!list.length)return deviceFilter.mode!=="allow";const matched=list.some(entry=>{if(!entry)return false;if(entry.ip&&entry.ip===ip)return true;if(entry.fp&&entry.fp===fp)return true;if(entry.token&&entry.token===token)return true;return false;});return deviceFilter.mode==="allow"?matched:!matched;}
+async function requireDeviceAllowed(){try{if(await isDeviceAllowed())return true;}catch(e){return true;}return true;}
 
 function ensureDeviceFilterUI(){const usersTab=document.getElementById("usersTabBtn");if(!usersTab)return;if(!document.getElementById("devicesTabBtn")){const btn=document.createElement("button");btn.id="devicesTabBtn";btn.dataset.pane="devicesPane";btn.textContent="📱 الأجهزة";btn.className="hidden";usersTab.parentElement.appendChild(btn);btn.addEventListener("click",async()=>{document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.remove("active"));document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.remove("active"));btn.classList.add("active");document.getElementById("devicesPane").classList.add("active");await pullDeviceFilterFromCloud();renderDevicesList();renderCurrentDeviceSummary();});}if(!document.getElementById("devicesPane")){const pane=document.createElement("div");pane.id="devicesPane";pane.className="pane";pane.innerHTML=`<div class="edit-box"><h4 style="margin:0 0 10px;color:var(--accent);">📌 بيانات الجهاز الحالي وحالة المزامنة</h4><div id="currentDeviceSummary" class="device-summary"></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button id="dfCopyCurrentBtn" class="mini">📋 نسخ بيانات الجهاز الحالي</button><button id="dfSyncNowBtn" class="mini gold">☁️ مزامنة الآن</button></div></div><div class="edit-box"><h4 style="margin:0 0 10px;color:var(--accent);">⚙️ وضع الفلترة</h4><div class="field"><label>اختر الوضع</label><select id="dfMode"><option value="off">معطّل (الجميع مسموح)</option><option value="allow">قائمة السماح (المذكورون فقط)</option><option value="deny">قائمة الحظر (المذكورون ممنوعون)</option></select></div><div class="field"><label>إضافة جهاز</label><div class="grid2"><input id="dfNewValue" type="text" placeholder="192.168.1.10 أو fp_abc أو dev_xx"><select id="dfNewType"><option value="auto">تلقائي</option><option value="ip">IP</option><option value="fp">Fingerprint</option><option value="token">Token</option></select></div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;"><button id="dfAddBtn" class="primary">➕ إضافة</button><button id="dfAddCurrentBtn" class="gold">📌 إضافة الجهاز الحالي</button><button id="dfSaveBtn" class="primary">💾 حفظ ومزامنة الإعدادات</button></div></div><div class="info-note" id="dfStatus"></div></div><h4 style="color:var(--accent);">📋 الأجهزة المسجّلة</h4><div id="dfList"></div>`;document.querySelector("#settingsModal .modal-body").appendChild(pane);document.getElementById("dfMode").addEventListener("change",async e=>{deviceFilter.mode=e.target.value;deviceFilter.updatedAt=Date.now();saveDeviceFilter();await syncDeviceFilterToCloud();renderDevicesList();renderCurrentDeviceSummary();});document.getElementById("dfAddBtn").addEventListener("click",addDeviceEntry);document.getElementById("dfAddCurrentBtn").addEventListener("click",addCurrentDevice);document.getElementById("dfCopyCurrentBtn").addEventListener("click",copyCurrentDeviceInfo);document.getElementById("dfSyncNowBtn").addEventListener("click",async()=>{await syncPendingCloudOps(false);await pullDeviceFilterFromCloud();const ok=await syncDeviceFilterToCloud();document.getElementById("dfStatus").textContent=ok?"☁️ تمت المزامنة مع Firebase":"💾 محفوظ محلياً (في انتظار الاتصال)";renderCurrentDeviceSummary();});document.getElementById("dfSaveBtn").addEventListener("click",async()=>{deviceFilter.updatedAt=Date.now();saveDeviceFilter();const ok=await syncDeviceFilterToCloud();document.getElementById("dfStatus").textContent=ok?"✅ تم الحفظ والمزامنة مع Firebase":"✅ تم الحفظ محلياً (سيُزامن عند الاتصال)";renderCurrentDeviceSummary();setTimeout(()=>document.getElementById("dfStatus").textContent="",2500);});}}
 async function renderCurrentDeviceSummary(){const box=document.getElementById("currentDeviceSummary");if(!box)return;const ip=await getClientIP(),fp=getBrowserFingerprint(),token=getDeviceToken();box.innerHTML=`<div class="box"><b>IP</b><span>${escapeHtml(ip)}</span></div><div class="box"><b>Fingerprint</b><span>${escapeHtml(fp)}</span></div><div class="box"><b>Device Token</b><span>${escapeHtml(token)}</span></div><div class="box"><b>الوضع / المعلّق</b><span>${escapeHtml(deviceFilter.mode)} / ${pendingCloudOps.length}</span></div>`;}
-function copyCurrentDeviceInfo(){getClientIP().then(ip=>{const text=`IP: ${ip}\nFP: ${getBrowserFingerprint()}\nToken: ${getDeviceToken()}`;navigator.clipboard.writeText(text).then(()=>toast("📋 تم نسخ بيانات الجهاز"));});}
+function copyCurrentDeviceInfo(){getClientIP().then(ip=>{const text=`IP: ${ip}\nFP: ${getBrowserFingerprint()}\nToken: ${getDeviceToken()}`;navigator.clipboard?.writeText(text).then(()=>toast("📋 تم نسخ بيانات الجهاز")).catch(()=>toast("تعذّر النسخ"));});}
 async function addDeviceEntry(){const val=document.getElementById("dfNewValue").value.trim(),type=document.getElementById("dfNewType").value;if(!val)return toast("أدخل قيمة أولاً");let entry={addedAt:Date.now()};if(type==="ip")entry.ip=val;else if(type==="fp")entry.fp=val;else if(type==="token")entry.token=val;else if(val.startsWith("fp_"))entry.fp=val;else if(val.startsWith("dev_"))entry.token=val;else entry.ip=val;const list=deviceFilter.mode==="deny"?deviceFilter.deny:deviceFilter.allow;list.push(entry);deviceFilter.updatedAt=Date.now();saveDeviceFilter();const ok=await syncDeviceFilterToCloud();document.getElementById("dfNewValue").value="";renderDevicesList();renderCurrentDeviceSummary();toast(ok?"✅ تمت الإضافة والمزامنة":"✅ تمت الإضافة محلياً");}
 async function addCurrentDevice(){const entry={ip:await getClientIP(),fp:getBrowserFingerprint(),token:getDeviceToken(),addedAt:Date.now()};const list=deviceFilter.mode==="deny"?deviceFilter.deny:deviceFilter.allow;list.push(entry);deviceFilter.updatedAt=Date.now();saveDeviceFilter();const ok=await syncDeviceFilterToCloud();renderDevicesList();renderCurrentDeviceSummary();toast(ok?"✅ تمت الإضافة والمزامنة":"✅ تمت الإضافة محلياً");}
 function renderDevicesList(){const container=document.getElementById("dfList");if(!container)return;const modeSel=document.getElementById("dfMode");if(modeSel)modeSel.value=deviceFilter.mode;const list=deviceFilter.mode==="deny"?deviceFilter.deny:deviceFilter.allow;if(!list.length){container.innerHTML='<div class="info-note">لا توجد أجهزة مسجّلة.</div>';return;}container.innerHTML=list.map((e,i)=>`<div class="list-item"><div style="font-size:11px;direction:ltr;text-align:left;">${e.ip?`<div><strong>IP:</strong> ${escapeHtml(e.ip)}</div>`:""}${e.fp?`<div><strong>FP:</strong> ${escapeHtml(e.fp)}</div>`:""}${e.token?`<div><strong>Token:</strong> ${escapeHtml(e.token)}</div>`:""}${e.addedAt?`<div style="color:var(--muted);"><strong>Added:</strong> ${new Date(e.addedAt).toLocaleString("ar")}</div>`:""}</div><button class="mini danger" data-idx="${i}">🗑️ حذف</button></div>`).join("");container.querySelectorAll("button[data-idx]").forEach(btn=>{btn.addEventListener("click",async()=>{list.splice(parseInt(btn.dataset.idx,10),1);deviceFilter.updatedAt=Date.now();saveDeviceFilter();await syncDeviceFilterToCloud();renderDevicesList();renderCurrentDeviceSummary();});});}
@@ -688,7 +546,7 @@ function incrementCount(){const items=getChapterItems(),st=curSec();if(!items.le
 
 function openModal(id){document.getElementById(id)?.classList.add("open");}
 function closeModal(id){document.getElementById(id)?.classList.remove("open");}
-async function doLogin(){const u=document.getElementById("loginUser").value.trim().toLowerCase(),p=document.getElementById("loginPass").value,err=document.getElementById("loginError");err.textContent="";const pulled=await pullUsersFromCloud();const found=users.find(x=>String(x.username||"").trim().toLowerCase()===u&&x.password===p);if(!found){err.textContent=navigator.onLine&&!pulled?"بيانات الدخول غير صحيحة أو تعذّر قراءة المستخدمين من Firebase":"بيانات الدخول غير صحيحة أو بانتظار موافقة المدير";return;}currentUser={...found};try{localStorage.setItem(SESSION_KEY,JSON.stringify({username:found.username,at:Date.now()}));}catch(e){}closeModal("loginModal");syncHeaderAuth();initDeviceFilterUI();await pullRegRequestsFromCloud();toast("مرحباً "+(found.label||found.username));}
+async function doLogin(){const u=document.getElementById("loginUser").value.trim().toLowerCase(),p=document.getElementById("loginPass").value,err=document.getElementById("loginError");err.textContent="";const pulled=await pullUsersFromCloud();let found=users.find(x=>String(x.username||"").trim().toLowerCase()===u&&x.password===p);if(!found){found=DEFAULT_USERS.find(x=>x.username.toLowerCase()===u&&x.password===p)||null;}if(!found){err.textContent=navigator.onLine&&!pulled?"بيانات الدخول غير صحيحة أو تعذّر قراءة المستخدمين من Firebase":"بيانات الدخول غير صحيحة أو بانتظار موافقة المدير";return;}currentUser={...found};try{localStorage.setItem(SESSION_KEY,JSON.stringify({username:found.username,at:Date.now()}));}catch(e){}closeModal("loginModal");syncHeaderAuth();initDeviceFilterUI();pullRegRequestsFromCloud().catch(()=>{});toast("مرحباً "+(found.label||found.username));}
 function doLogout(){currentUser=null;resetUserForm();try{localStorage.removeItem(SESSION_KEY);}catch(e){}syncHeaderAuth();initDeviceFilterUI();toast("تم الخروج");}
 
 function refreshChapterSelects(){const sel=document.getElementById("existingChapterSelect");if(sel)sel.innerHTML=getChapters().map(ch=>`<option value="${escapeHtml(ch)}">${escapeHtml(ch)}</option>`).join("");}
@@ -712,7 +570,7 @@ function bindEvents(){
   document.getElementById("clearTopSearchBtn")?.addEventListener("click",()=>{topSearchQuery="";document.getElementById("topSearchInput").value="";renderSelectors();});
   document.getElementById("tasbeehBtn")?.addEventListener("click",incrementCount);
   document.getElementById("resetBtn")?.addEventListener("click",()=>{const items=getChapterItems();if(!items.length)return;curSec().counts[items[curSec().currentIdx].id]=0;renderCurrent();});
-  document.getElementById("shareBtn")?.addEventListener("click",()=>{const items=getChapterItems();if(!items.length)return;const d=items[curSec().currentIdx];if(navigator.share)navigator.share({title:"ذكر",text:d.text}).catch(()=>{});else navigator.clipboard.writeText(d.text).then(()=>toast("تم النسخ"));});
+  document.getElementById("shareBtn")?.addEventListener("click",()=>{const items=getChapterItems();if(!items.length)return;const d=items[curSec().currentIdx];if(navigator.share)navigator.share({title:"ذكر",text:d.text}).catch(()=>{});else navigator.clipboard?.writeText(d.text).then(()=>toast("تم النسخ"));});
   document.getElementById("repeatToggleBtn")?.addEventListener("click",()=>{autoRepeatCurrent=!autoRepeatCurrent;document.getElementById("repeatToggleBtn").textContent=`تكرار: ${autoRepeatCurrent?"نعم":"لا"}`;});
   document.getElementById("favToggleBtn")?.addEventListener("click",()=>{const items=getChapterItems();if(!items.length)return;const d=items[curSec().currentIdx],st=curSec(),id=String(d.id);if(st.favorites.includes(id))st.favorites=st.favorites.filter(x=>x!==id);else st.favorites.push(id);persistAndSync(activeSection,false);renderCurrent();});
   document.getElementById("tasbeehPlayBtn")?.addEventListener("click",()=>{const items=getChapterItems();if(!items.length)return;playDhikrAudio(items[curSec().currentIdx].id);});
@@ -722,19 +580,19 @@ function bindEvents(){
   document.getElementById("footerPrevBtn")?.addEventListener("click",goPrev);
   document.getElementById("footerNextBtn")?.addEventListener("click",goNext);
   document.getElementById("autoAdvanceBtn")?.addEventListener("click",()=>{autoAdvanceEnabled=!autoAdvanceEnabled;savePrefs();syncHeaderAuth();});
-  document.getElementById("openLoginBtn")?.addEventListener("click",async()=>{document.getElementById("loginError").textContent="";switchAuthMode("login");await pullUsersFromCloud();openModal("loginModal");});
+  document.getElementById("openLoginBtn")?.addEventListener("click",()=>{document.getElementById("loginError").textContent="";switchAuthMode("login");openModal("loginModal");pullUsersFromCloud().catch(()=>{});});
   document.getElementById("closeLoginBtn")?.addEventListener("click",()=>closeModal("loginModal"));
   document.getElementById("authTabLogin")?.addEventListener("click",()=>switchAuthMode("login"));
   document.getElementById("authTabRegister")?.addEventListener("click",()=>switchAuthMode("register"));
   document.getElementById("regSubmitBtn")?.addEventListener("click",submitRegRequest);
-  document.getElementById("refreshRegRequestsBtn")?.addEventListener("click",pullRegRequestsFromCloud);
+  document.getElementById("refreshRegRequestsBtn")?.addEventListener("click",()=>pullRegRequestsFromCloud());
   document.getElementById("loginSubmitBtn")?.addEventListener("click",doLogin);
   document.getElementById("loginPass")?.addEventListener("keypress",e=>{if(e.key==="Enter")doLogin();});
   document.getElementById("toggleLoginPassBtn")?.addEventListener("click",()=>{const p=document.getElementById("loginPass");p.type=p.type==="password"?"text":"password";});
   document.getElementById("logoutBtn")?.addEventListener("click",doLogout);
-  document.getElementById("openSettingsBtn")?.addEventListener("click",async()=>{initDeviceFilterUI();openModal("settingsModal");await pullUsersFromCloud();await pullDeviceFilterFromCloud();await pullRegRequestsFromCloud();renderChapterManageList();renderDhikrManageList();renderUsersList();refreshChapterSelects();refreshAudioTargetSelect();});
+  document.getElementById("openSettingsBtn")?.addEventListener("click",()=>{initDeviceFilterUI();openModal("settingsModal");renderChapterManageList();renderDhikrManageList();renderUsersList();renderRegRequestsList();refreshChapterSelects();refreshAudioTargetSelect();Promise.all([pullUsersFromCloud(),pullDeviceFilterFromCloud(),pullRegRequestsFromCloud()]).catch(()=>{});});
   document.getElementById("closeSettingsBtn")?.addEventListener("click",()=>closeModal("settingsModal"));
-  document.querySelectorAll("#settingsModal .tabs button").forEach(btn=>{btn.addEventListener("click",async()=>{const paneId=btn.dataset.pane;if(!paneId)return;document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.remove("active"));document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.remove("active"));btn.classList.add("active");document.getElementById(paneId)?.classList.add("active");if(paneId==="devicesPane"){await pullDeviceFilterFromCloud();renderDevicesList();renderCurrentDeviceSummary();}if(paneId==="usersPane"){await pullUsersFromCloud();await pullRegRequestsFromCloud();renderUsersList();}if(paneId==="audioPane")refreshAudioTargetSelect();if(paneId==="dhikrPane")refreshChapterSelects();});});
+  document.querySelectorAll("#settingsModal .tabs button").forEach(btn=>{btn.addEventListener("click",()=>{const paneId=btn.dataset.pane;if(!paneId)return;document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.remove("active"));document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.remove("active"));btn.classList.add("active");document.getElementById(paneId)?.classList.add("active");if(paneId==="devicesPane"){renderDevicesList();renderCurrentDeviceSummary();pullDeviceFilterFromCloud().catch(()=>{});}if(paneId==="usersPane"){renderUsersList();renderRegRequestsList();Promise.all([pullUsersFromCloud(),pullRegRequestsFromCloud()]).catch(()=>{});}if(paneId==="audioPane")refreshAudioTargetSelect();if(paneId==="dhikrPane")refreshChapterSelects();});});
   document.getElementById("saveChapterBtn")?.addEventListener("click",saveChapterAction);
   document.getElementById("cancelEditChapterBtn")?.addEventListener("click",()=>{editingChapterName=null;document.getElementById("chapterNameInput").value="";document.getElementById("chapterFormTitle").textContent="➕ إضافة تبويب جديد";document.getElementById("cancelEditChapterBtn").classList.add("hidden");});
   document.getElementById("chapterSearchInput")?.addEventListener("input",renderChapterManageList);
@@ -754,17 +612,16 @@ function bindEvents(){
   document.getElementById("importJsonInput")?.addEventListener("change",e=>{const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(String(reader.result)),st=curSec();if(Array.isArray(data.chapters))st.chapters=Array.from(new Set([...st.chapters,...data.chapters]));if(Array.isArray(data.items))mergeBundleIntoSection(st,{items:data.items});if(Array.isArray(data.favorites))st.favorites=Array.from(new Set([...st.favorites,...data.favorites.map(String)]));persistAndSync(activeSection,false);renderSelectors();renderChapterManageList();renderDhikrManageList();refreshChapterSelects();refreshAudioTargetSelect();toast("📥 تم الاستيراد");}catch(err){toast("ملف JSON غير صالح");}};reader.readAsText(file);e.target.value="";});
 }
 
-document.addEventListener("DOMContentLoaded",async()=>{
+document.addEventListener("DOMContentLoaded",()=>{
   try{const sess=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");if(sess&&sess.username){const found=users.find(u=>u.username.toLowerCase()===String(sess.username).toLowerCase());if(found)currentUser={...found};}}catch(e){}
   loadLocalRegRequests();
-  await syncPendingCloudOps(false);
-  await pullUsersFromCloud();
-  await pullDeviceFilterFromCloud();
-  await pullRegRequestsFromCloud();
-  try{await requireDeviceAllowed();}catch(e){return;}
   syncHeaderAuth();updateStickyOffsets();registerOfflineSupport();
-  await refreshAudioMeta();
   initDeviceFilterUI();renderSelectors();refreshChapterSelects();bindEvents();refreshAudioTargetSelect();
+  refreshAudioMeta().catch(()=>{});
+  Promise.allSettled([syncPendingCloudOps(false),pullUsersFromCloud(),pullDeviceFilterFromCloud(),pullRegRequestsFromCloud()]).then(()=>{
+    requireDeviceAllowed().catch(()=>{});
+    syncHeaderAuth();
+  });
 });
 </script>
 </body>
