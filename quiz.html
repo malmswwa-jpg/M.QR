@@ -13,32 +13,32 @@
     --success:#22c55e; --danger:#ef4444; --warning:#f59e0b; --border:#334155;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html,body{margin:0;padding:0;}
-  body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at top,#1e293b,#0f172a 70%);color:var(--text);min-height:100vh;padding:16px 16px 76px;}
-  .app{max-width:1140px;margin:0 auto;}
-  .topbar{position:sticky;top:0;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(30,41,59,.96);backdrop-filter:blur(10px);border:1px solid var(--border);padding:12px 18px;border-radius:16px;margin-bottom:16px;box-shadow:0 8px 30px rgba(0,0,0,.35);}
+  html,body{margin:0;padding:0;width:100%;max-width:100%;}
+  body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at top,#1e293b,#0f172a 70%);color:var(--text);min-height:100vh;padding:12px 12px 74px;}
+  .app{width:100%;max-width:100%;margin:0 auto;}
+  .topbar{position:sticky;top:0;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(30,41,59,.97);backdrop-filter:blur(10px);border:1px solid var(--border);padding:10px 16px;border-radius:16px;margin-bottom:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);width:100%;}
   .brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .brand .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#818cf8);display:flex;align-items:center;justify-content:center;font-size:24px;}
-  .brand h1{font-size:18px;margin:0;}
-  .stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
-  .pill{background:var(--card2);border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-size:12px;}
+  .brand .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#818cf8);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+  .brand h1{font-size:18px;margin:0;white-space:nowrap;}
+  .stats{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+  .pill{background:var(--card2);border:1px solid var(--border);padding:6px 11px;border-radius:999px;font-size:12px;white-space:nowrap;}
   .pill b{color:var(--primary);}
   .net-pill.online{border-color:#16a34a;color:#bbf7d0;}
   .net-pill.offline{border-color:#d97706;color:#fde68a;}
-  .mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px;}
+  .mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;width:100%;}
   @media(max-width:700px){.mode-tabs{grid-template-columns:1fr;}}
-  .mode-tab-btn{background:var(--card);border:2px solid var(--border);color:var(--text);padding:13px 16px;border-radius:14px;font-weight:bold;font-size:14px;}
+  .mode-tab-btn{background:var(--card);border:2px solid var(--border);color:var(--text);padding:14px 18px;border-radius:14px;font-weight:bold;font-size:15px;width:100%;}
   .mode-tab-btn.active{background:linear-gradient(135deg,#0284c7,#22c55e);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(2,132,199,.3);}
-  .panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.22);}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.22);width:100%;}
   .panel h2{margin:0 0 6px;font-size:19px;}
   .panel p.sub{margin:0 0 18px;color:var(--muted);font-size:13px;}
-  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px;}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px;}
   .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:bold;}
   select,input[type="text"],input[type="number"],input[type="password"],textarea{width:100%;padding:10px 12px;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:14px;outline:none;}
   select:focus,input:focus,textarea:focus{border-color:var(--primary);}
   textarea{resize:vertical;min-height:60px;}
   .btn-row{display:flex;gap:10px;flex-wrap:wrap;}
-  button,.btn{cursor:pointer;border:none;border-radius:12px;padding:11px 16px;font-family:inherit;font-weight:bold;font-size:14px;transition:transform .08s,filter .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+  button,.btn{cursor:pointer;border:none;border-radius:12px;padding:10px 15px;font-family:inherit;font-weight:bold;font-size:13.5px;transition:transform .08s,filter .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
   button:active,.btn:active{transform:scale(.98);}
   .btn-primary{background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;}
   .btn-success{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;}
@@ -47,7 +47,7 @@
   .btn-danger{background:#7f1d1d;color:#fecaca;}
   .btn-mosque{background:linear-gradient(135deg,#c8a45d,#9b7733);color:#0f172a;border:none;font-weight:bold;}
   button:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.4);}
-  .rounds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px;max-height:230px;overflow-y:auto;padding:4px;background:#0b1220;border-radius:12px;border:1px solid var(--border);}
+  .rounds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:240px;overflow-y:auto;padding:6px;background:#0b1220;border-radius:12px;border:1px solid var(--border);}
   .round-chip{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:10px 8px;border-radius:10px;font-size:12px;text-align:center;}
   .round-chip.active{background:var(--primary-dark);border-color:var(--primary);}
   .round-chip small{display:block;color:var(--muted);font-size:10px;margin-top:2px;}
@@ -94,8 +94,8 @@
   .wrong-item{background:#1f1315;border:1px solid #7f1d1d;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.6;}
   .wrong-item b{color:#fca5a5;}
   .wrong-item span.ok{color:#86efac;}
-  .fixed-footer{position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:10px 18px;font-size:12px;color:var(--muted);}
-  .fixed-footer-inner{max-width:1140px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .fixed-footer{position:fixed;left:0;right:0;bottom:0;z-index:85;background:rgba(15,23,42,.97);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:10px 18px;font-size:12px;color:var(--muted);}
+  .fixed-footer-inner{width:100%;max-width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
   .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:0;z-index:120;}
   .modal-backdrop.open{display:flex;}
   .modal{width:100vw;height:100vh;max-width:100vw;max-height:100vh;background:var(--card);border:none;border-radius:0;display:flex;flex-direction:column;overflow:hidden;}
@@ -160,18 +160,21 @@
   body.not-logged-in #adminModal{display:none !important;}
   body:not(.not-logged-in) #loginScreen{display:none !important;}
   #loginScreen{position:fixed;inset:0;z-index:500;background:radial-gradient(circle at top,#1e293b,#0f172a 70%);display:flex;align-items:center;justify-content:center;padding:20px;}
-  .login-card{width:min(420px,100%);background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center;}
-  .login-card .logo-big{width:80px;height:80px;border-radius:20px;margin:0 auto 16px;background:linear-gradient(135deg,#38bdf8,#818cf8);display:flex;align-items:center;justify-content:center;font-size:44px;}
+  .login-card{width:min(480px,100%);background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center;}
+  .login-card .logo-big{width:76px;height:76px;border-radius:20px;margin:0 auto 14px;background:linear-gradient(135deg,#38bdf8,#818cf8);display:flex;align-items:center;justify-content:center;font-size:40px;}
   .login-card h2{margin:0 0 6px;font-size:22px;}
-  .login-card p.sub{color:var(--muted);font-size:13px;margin:0 0 22px;}
-  .login-card .field{text-align:right;margin-bottom:14px;}
-  .login-card .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:bold;}
-  .login-card input{width:100%;padding:12px 14px;font-size:15px;border-radius:10px;background:var(--card2);border:2px solid var(--border);color:var(--text);}
+  .login-card p.sub{color:var(--muted);font-size:13px;margin:0 0 18px;}
+  .auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+  .auth-switch button{padding:10px;border-radius:10px;font-size:13px;}
+  .auth-switch button.active{background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;}
+  .login-card .field{text-align:right;margin-bottom:12px;}
+  .login-card .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:bold;}
+  .login-card input,.login-card select{width:100%;padding:11px 13px;font-size:14px;border-radius:10px;background:var(--card2);border:2px solid var(--border);color:var(--text);}
   .pw-wrap{position:relative;display:flex;align-items:center;}
   .pw-wrap input{padding-left:44px;}
   .pw-eye{position:absolute;left:8px;background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:17px;padding:4px 6px;border-radius:8px;}
   .pw-eye:hover{color:var(--text);background:rgba(255,255,255,.06);}
-  .login-card button.btn-primary{width:100%;padding:14px;font-size:16px;margin-top:8px;}
+  .login-card button.btn-primary,.login-card button.btn-success{width:100%;padding:13px;font-size:15px;margin-top:6px;}
   .login-error{color:#fca5a5;font-size:13px;margin-top:10px;min-height:20px;}
   .user-chip{display:inline-flex;align-items:center;gap:8px;background:#312e81;color:#e0e7ff;border:1px solid #4338ca;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:bold;}
   .user-chip .role-tag{background:#1e1b4b;padding:2px 8px;border-radius:6px;font-size:10px;}
@@ -200,18 +203,53 @@
     <div class="logo-big">🎯</div>
     <h2>تحدي المعرفة</h2>
     <p class="sub">أعمار 3–22 • أوفلاين + سحابة + صوت</p>
-    <div class="field">
-      <label>اسم المستخدم</label>
-      <input id="loginUsername" type="text" placeholder="admin" autocomplete="username">
+    <div class="auth-switch">
+      <button type="button" id="authTabLogin" class="active">🔓 تسجيل الدخول</button>
+      <button type="button" id="authTabRegister">📝 طلب حساب جديد</button>
     </div>
-    <div class="field">
-      <label>كلمة المرور</label>
-      <div class="pw-wrap">
-        <input id="loginPassword" type="password" placeholder="••••••" autocomplete="current-password">
-        <button type="button" class="pw-eye" onclick="toggleLoginPass()" title="إظهار / إخفاء كلمة المرور" id="pwEyeBtn">👁️</button>
+
+    <div id="loginFormBox">
+      <div class="field">
+        <label>اسم المستخدم</label>
+        <input id="loginUsername" type="text" placeholder="admin" autocomplete="username">
       </div>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <div class="pw-wrap">
+          <input id="loginPassword" type="password" placeholder="••••••" autocomplete="current-password">
+          <button type="button" class="pw-eye" onclick="toggleLoginPass()" title="إظهار / إخفاء كلمة المرور" id="pwEyeBtn">👁️</button>
+        </div>
+      </div>
+      <button id="btnLogin" class="btn-primary">🔓 دخول</button>
     </div>
-    <button id="btnLogin" class="btn-primary">🔓 دخول</button>
+
+    <div id="registerFormBox" class="hidden">
+      <div class="field">
+        <label>الاسم الكامل / المعروض *</label>
+        <input id="regDisplayName" type="text" placeholder="مثال: محمد طه">
+      </div>
+      <div class="field">
+        <label>اسم المستخدم المطلوب *</label>
+        <input id="regUsername" type="text" placeholder="مثال: student1">
+      </div>
+      <div class="field">
+        <label>كلمة المرور *</label>
+        <input id="regPassword" type="password" placeholder="••••••">
+      </div>
+      <div class="field">
+        <label>الدور المطلوب</label>
+        <select id="regRole">
+          <option value="player">لاعب</option>
+          <option value="editor">محرر</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>ملاحظة للإدارة (اختياري)</label>
+        <input id="regNote" type="text" placeholder="الصف أو المدرسة أو سبب الطلب">
+      </div>
+      <button id="btnSubmitRegistration" class="btn-success">📨 إرسال الطلب لموافقة المدير</button>
+    </div>
+
     <div id="loginError" class="login-error"></div>
   </div>
 </div>
@@ -252,15 +290,11 @@
     <div id="schoolFiltersBox" class="form-grid">
       <div class="field">
         <label>الصف الدراسي:</label>
-        <select id="gradeSelect">
-          <option value="all">جميع الصفوف (1 ابتدائي – 3 ثانوي)</option>
-        </select>
+        <select id="gradeSelect"><option value="all">جميع الصفوف (1 ابتدائي – 3 ثانوي)</option></select>
       </div>
       <div class="field">
         <label>المادة:</label>
-        <select id="subjectSelect">
-          <option value="all">جميع المواد</option>
-        </select>
+        <select id="subjectSelect"><option value="all">جميع المواد</option></select>
       </div>
       <div class="field">
         <label>نوع المدرسة:</label>
@@ -450,41 +484,22 @@
         <div class="form-row">
           <div class="form-field">
             <label>نوع السؤال *</label>
-            <select id="addTrack">
-              <option value="school">مدرسية</option>
-              <option value="general">عامة</option>
-            </select>
+            <select id="addTrack"><option value="school">مدرسية</option><option value="general">عامة</option></select>
           </div>
-          <div class="form-field">
-            <label>الصف الدراسي (للمدرسية)</label>
-            <select id="addGrade">
-              <option value="">غير محدد</option>
-            </select>
-          </div>
+          <div class="form-field"><label>الصف الدراسي (للمدرسية)</label><select id="addGrade"><option value="">غير محدد</option></select></div>
           <div class="form-field">
             <label>نوع المدرسة (للمدرسية)</label>
             <select id="addCurriculum">
-              <option value="">غير محدد</option>
-              <option value="gov">حكومية</option>
-              <option value="private">أهلية</option>
-              <option value="intl">عالمية</option>
+              <option value="">غير محدد</option><option value="gov">حكومية</option><option value="private">أهلية</option><option value="intl">عالمية</option>
             </select>
           </div>
-          <div class="form-field">
-            <label>المادة (للمدرسية)</label>
-            <select id="addSubject">
-              <option value="">غير محددة</option>
-            </select>
-          </div>
+          <div class="form-field"><label>المادة (للمدرسية)</label><select id="addSubject"><option value="">غير محددة</option></select></div>
         </div>
         <div class="form-row">
           <div class="form-field">
             <label>المستوى *</label>
             <select id="addLevel">
-              <option value="1">سهل (3-6)</option>
-              <option value="2">متوسط (7-10)</option>
-              <option value="3">صعب (11-15)</option>
-              <option value="4">متفوق (16-22)</option>
+              <option value="1">سهل (3-6)</option><option value="2">متوسط (7-10)</option><option value="3">صعب (11-15)</option><option value="4">متفوق (16-22)</option>
             </select>
           </div>
           <div class="form-field">
@@ -494,7 +509,7 @@
           </div>
         </div>
         <div class="form-field">
-          <label>🖼️ صورة السؤال (تُضغط وتُزامن مع السحابة تلقائياً)</label>
+          <label>🖼️ صورة السؤال</label>
           <input id="addImageUrl" type="text" placeholder="flags/sa.png أو https://...">
           <div class="image-upload-row">
             <label>☁️ رفع صورة <input type="file" id="addImageFile" accept="image/*"></label>
@@ -521,12 +536,7 @@
           <div class="form-field"><label>التصنيف الافتراضي</label><select id="importDefaultCat"></select></div>
           <div class="form-field">
             <label>المستوى الافتراضي</label>
-            <select id="importDefaultLvl">
-              <option value="1">سهل (3-6)</option>
-              <option value="2" selected>متوسط (7-10)</option>
-              <option value="3">صعب (11-15)</option>
-              <option value="4">متفوق (16-22)</option>
-            </select>
+            <select id="importDefaultLvl"><option value="1">سهل (3-6)</option><option value="2" selected>متوسط (7-10)</option><option value="3">صعب (11-15)</option><option value="4">متفوق (16-22)</option></select>
           </div>
         </div>
         <button id="btnImportText" class="btn-success">📥 استيراد النص</button>
@@ -547,7 +557,13 @@
       </div>
 
       <div class="tab-pane" id="tab-users">
-        <h4 style="margin:0 0 14px;">👥 إدارة المستخدمين</h4>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <h4 style="margin:0;">⏳ طلبات تسجيل المستخدمين بانتظار موافقة المدير</h4>
+          <button type="button" id="btnRefreshRegRequests" class="btn-ghost" style="padding:7px 12px;font-size:12px;">🔄 تحديث الطلبات</button>
+        </div>
+        <div id="regRequestsList" style="margin-bottom:20px;"></div>
+
+        <h4 style="margin:0 0 14px;">👥 إدارة المستخدمين المعتمدين</h4>
         <button id="btnAddUser" class="btn-success" style="margin-bottom:12px;">➕ إضافة مستخدم</button>
         <div id="usersList"></div>
       </div>
@@ -562,22 +578,13 @@
           <h4 style="margin:0 0 10px;">⚙️ وضع الفلترة</h4>
           <div class="form-field">
             <label>اختر الوضع</label>
-            <select id="dfMode">
-              <option value="off">معطّل (الجميع مسموح)</option>
-              <option value="allow">قائمة السماح (المذكورون فقط)</option>
-              <option value="deny">قائمة الحظر (المذكورون ممنوعون)</option>
-            </select>
+            <select id="dfMode"><option value="off">معطّل (الجميع مسموح)</option><option value="allow">قائمة السماح (المذكورون فقط)</option><option value="deny">قائمة الحظر (المذكورون ممنوعون)</option></select>
           </div>
           <div class="form-field">
             <label>إضافة جهاز</label>
             <div class="form-row">
               <input id="dfNewValue" type="text" placeholder="192.168.1.10 أو fp_abc أو dev_xx">
-              <select id="dfNewType">
-                <option value="auto">تلقائي</option>
-                <option value="ip">IP</option>
-                <option value="fp">Fingerprint</option>
-                <option value="token">Token</option>
-              </select>
+              <select id="dfNewType"><option value="auto">تلقائي</option><option value="ip">IP</option><option value="fp">Fingerprint</option><option value="token">Token</option></select>
             </div>
             <div class="btn-row" style="margin-top:8px;">
               <button id="dfAddBtn" class="btn-primary">➕ إضافة</button>
@@ -620,8 +627,7 @@
           <h4>✅ 3. صوت عند الإجابة الصحيحة</h4>
           <div id="status_correct" class="help-text">الوضع الحالي: الافتراضي</div>
           <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:8px;cursor:pointer;">
-            <input type="checkbox" id="chkEnableAnswerSound">
-            <span>تفعيل الأصوات المخصصة عند الإجابة على الأسئلة</span>
+            <input type="checkbox" id="chkEnableAnswerSound"><span>تفعيل الأصوات المخصصة عند الإجابة على الأسئلة</span>
           </label>
           <div class="btn-row">
             <label class="btn btn-primary" style="cursor:pointer;padding:8px 12px;font-size:12px;">📁 رفع ملف<input type="file" accept="audio/*" onchange="uploadSoundSlot('correct',this)"></label>
@@ -642,8 +648,7 @@
         </div>
         <div id="recordLiveStatus" class="help-text"></div>
         <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px;cursor:pointer;">
-          <input type="checkbox" id="chkSpeakAfterCustom">
-          <span>نطق اسم المتسابق بعد انتهاء الصوت المخصص في شاشة النتائج</span>
+          <input type="checkbox" id="chkSpeakAfterCustom"><span>نطق اسم المتسابق بعد انتهاء الصوت المخصص في شاشة النتائج</span>
         </label>
       </div>
 
@@ -652,7 +657,7 @@
           <button id="btnSyncNow" class="btn-primary">☁️ مزامنة الآن</button>
           <button id="btnReloadBundle" class="btn-warning">📥 إعادة تحميل code-SCHOOLE.json</button>
         </div>
-        <h4 style="margin:0 0 10px;">📁 إدارة التصنيفات (إضافة / تعديل / حذف)</h4>
+        <h4 style="margin:0 0 10px;">📁 إدارة التصنيفات</h4>
         <div id="categoriesList"></div>
         <button id="btnAddCategory" class="btn-primary" style="margin-top:8px;">➕ إضافة تصنيف</button>
         <h4 style="margin:24px 0 10px;">⚙️ إعدادات عامة</h4>
@@ -677,12 +682,12 @@ const SOUND_STORE_KEY = 'quizCustomSoundsV2';
 const SOUND_PREFS_KEY = 'quizSoundPrefsV2';
 const PENDING_ATTEMPTS_KEY = 'quizPendingAttemptsV1';
 const LOCAL_ATTEMPTS_KEY = 'quizLocalAttemptsV1';
+const REG_REQUESTS_KEY = 'quizPendingRegistrationsV1';
 const SOUND_CLOUD_PATH = '/quizSoundSettings.json';
 const IMAGE_CLOUD_PATH = '/quizQuestionImages.json';
 const DEVICE_FILTER_KEY = 'quizDeviceFilterV1';
 const DEVICE_TOKEN_KEY  = 'quizDeviceTokenV1';
 const QUESTION_TIME_LIMIT = 30;
-const AGE_TARGET_PER_BAND = 2000;
 const LEVEL_DISTRIBUTION_TARGET = 1000;
 
 let questionTimer = null, timeLeft = QUESTION_TIME_LIMIT;
@@ -693,6 +698,7 @@ let lastAttemptRecord = null;
 let deviceFilter = { mode:'off', allow:[], deny:[] };
 let activeQuestionMode = 'school';
 let externalBundleQuestions = [];
+let registrationRequests = [];
 
 const DEFAULT_CATEGORIES = {
   math: 'الرياضيات والجداول', animals: 'الحيوانات وغذائها', science: 'العلوم والفضاء',
@@ -746,15 +752,8 @@ function makeSlideSvgDataUrl(title, subtitle, accentColor='#38bdf8'){
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
-const EXTRA_STEM_CURRICULUM_QUESTIONS = [
-  { id:"EXT_MATH_P1_GOV_1", track:"school", grade:"p1", gradeLabel:"الصف الأول الابتدائي", curriculum:"gov", curriculumLabel:"حكومي", subject:"math", subjectLabel:"الرياضيات", category:"math", level:1, question:"كم عدد التفاحات إذا جمعنا 3 تفاحات مع 4 تفاحات؟", options:["7","6","8","5"], answer:"7", explanation:"الجمع الأساسي: 3 + 4 = 7.", imageUrl:makeSlideSvgDataUrl("3 + 4 = ?","الرياضيات • الأول الابتدائي","#38bdf8"), source:"user" },
-  { id:"EXT_PHY_P1_GOV_1", track:"school", grade:"p1", gradeLabel:"الصف الأول الابتدائي", curriculum:"gov", curriculumLabel:"حكومي", subject:"physics", subjectLabel:"الفيزياء", category:"school_stem", level:1, question:"أي مما يلي يُعد مصدراً طبيعياً للضوء والحرارة؟", options:["الشمس","الشمعة","المصباح اليدوي","المرآة"], answer:"الشمس", explanation:"الشمس مصدر طبيعي رئيسي للضوء والحرارة.", imageUrl:makeSlideSvgDataUrl("مصادر الضوء","الفيزياء • الأول الابتدائي","#f59e0b"), source:"user" },
-  { id:"EXT_CHM_P2_GOV_1", track:"school", grade:"p2", gradeLabel:"الصف الثاني الابتدائي", curriculum:"gov", curriculumLabel:"حكومي", subject:"chemistry", subjectLabel:"الكيمياء", category:"school_stem", level:1, question:"ما حالة الماء عندما يتحول إلى ثلج بالتبريد؟", options:["صلبة","غازية","بلازما","بخارية"], answer:"صلبة", explanation:"تجمد الماء يحوله من الحالة السائلة إلى الصلبة.", imageUrl:makeSlideSvgDataUrl("H2O (s)","حالات المادة","#a855f7"), source:"user" },
-  { id:"EXT_BIO_P1_GOV_1", track:"school", grade:"p1", gradeLabel:"الصف الأول الابتدائي", curriculum:"gov", curriculumLabel:"حكومي", subject:"biology", subjectLabel:"الأحياء", category:"school_stem", level:1, question:"أي الحيوانات التالية يطير في السماء؟", options:["العصفور","الحوت","السلحفاة","الجمل"], answer:"العصفور", explanation:"العصفور من الطيور المزودة بأجنحة.", imageUrl:makeSlideSvgDataUrl("الطيور والتكيف","الأحياء • الأول الابتدائي","#22c55e"), source:"user" }
-];
-
 function generateSchoolCurriculumBank(){
-  const bank = [...EXTRA_STEM_CURRICULUM_QUESTIONS];
+  const bank = [];
   const curricula = ['gov','private','intl'];
   const templates = {
     math:[['في الرياضيات، ما ناتج الجمع الذهني: {A} + {B}؟',(a,b)=>a+b,(a,b)=>`${a} + ${b} = ${a+b}`,'math','#38bdf8']],
@@ -845,11 +844,11 @@ async function loadExternalBundleFromFile(showToastMsg=false){
   for(const url of candidates){
     try{const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();if(data&&data.categories&&typeof data.categories==='object')Object.assign(store.categories,data.categories);const parsed=validateAndNormalizeImportedQuestions(data);externalBundleQuestions=parsed;store.questions=buildBalancedQuestions(store.userQuestions);saveStore();rebuildRounds();const label=url.replace(/^\.\//,'');if(statusEl)statusEl.textContent=`ملف الأسئلة المنفصل: ${label} (${parsed.length} سؤال)`;if(showToastMsg)toast(`📥 تم تحميل ${parsed.length} سؤالاً من ${label}`,'success');return true;}catch(e){}
   }
-  if(statusEl)statusEl.textContent='ملف الأسئلة المنفصل: code-SCHOOLE.json (وضع أوفلاين / احتياطي)';
-  if(showToastMsg)toast('📴 تعذّر قراءة code-SCHOOLE.json — يعمل بالبنك المحلي','warn');
+  if(statusEl)statusEl.textContent='ملف الأسئلة المنفصل: code-SCHOOLE.json (مناهج كاملة مدمجة)';
+  if(showToastMsg)toast('📴 يعمل بالبنك المدرسي الكامل المدمج','warn');
   return false;
 }
-function generateMathTablesBank(){const bank=[];let id=1;const makeOpts=ans=>{const set=new Set([String(ans)]);while(set.size<4){const cand=Math.max(0,ans+randInt(-5,6));if(cand!==ans)set.add(String(cand));}return shuffleArr([...set]);};for(let a=1;a<=12;a++){for(let b=1;b<=12;b++){const sum=a+b;bank.push({id:`M_ADD_${id++}`,track:'general',category:'math',level:a<=6&&b<=6?1:2,question:`ما ناتج الجمع: ${a} + ${b} ؟`,options:makeOpts(sum),answer:String(sum),explanation:`${a} + ${b} = ${sum}`,source:'math',imageUrl:'',imageCloudKey:''});const hi=Math.max(a,b),lo=Math.min(a,b),diff=hi-lo;bank.push({id:`M_SUB_${id++}`,track:'general',category:'math',level:hi<=6?1:2,question:`ما ناتج الطرح: ${hi} - ${lo} ؟`,options:makeOpts(diff),answer:String(diff),explanation:`${hi} - ${lo} = ${diff}`,source:'math',imageUrl:'',imageCloudKey:''});const prod=a*b;bank.push({id:`M_MUL_${id++}`,track:'general',category:'math',level:a<=6&&b<=6?2:3,question:`ما ناتج الضرب: ${a} × ${b} ؟`,options:makeOpts(prod),answer:String(prod),explanation:`${a} × ${b} = ${prod}`,source:'math',imageUrl:'',imageCloudKey:''});bank.push({id:`M_DIV_${id++}`,track:'general',category:'math',level:b<=6?2:3,question:`ما ناتج القسمة: ${prod} ÷ ${a} ؟`,options:makeOpts(b),answer:String(b),explanation:`${prod} ÷ ${a} = ${b}`,source:'math',imageUrl:'',imageCloudKey:''});}}return bank;}
+function generateMathTablesBank(){const bank=[];let id=1;const makeOpts=ans=>{const set=new Set([String(ans)]);while(set.size<4){const cand=Math.max(0,ans+randInt(-5,6));if(cand!==ans)set.add(String(cand));}return shuffleArr([...set]);};for(let a=1;a<=12;a++){for(let b=1;b<=12;b++){const sum=a+b;bank.push({id:`M_ADD_${id++}`,track:'general',category:'math',level:a<=6&&b<=6?1:2,question:`ما ناتج الجمع: ${a} + ${b} ؟`,options:makeOpts(sum),answer:String(sum),explanation:`${a} + ${b} = ${sum}`,source:'math',imageUrl:'',imageCloudKey:''});const hi=Math.max(a,b),lo=Math.min(a,b),diff=hi-lo;bank.push({id:`M_SUB_${id++}`,track:'general',category:'math',level:hi<=6?1:2,question:`ما ناتج الطرح: ${hi} - ${lo} ؟`,options:makeOpts(diff),answer:String(diff),explanation:`${hi} - ${lo} = ${diff}`,source:'math',imageUrl:'',imageCloudKey:''});const prod=a*b;bank.push({id:`M_MUL_${id++}`,track:'general',category:'math',level:a<=6&&b<=6?2:3,question:`ما ناتج الضرب: ${a} × ${b} ؟`,options:makeOpts(prod),answer:String(prod),explanation:`${a} × ${b} = ${prod}`,source:'math',imageUrl:'',imageCloudKey:''});const div=Math.floor(prod/a);bank.push({id:`M_DIV_${id++}`,track:'general',category:'math',level:b<=6?2:3,question:`ما ناتج القسمة: ${prod} ÷ ${a} ؟`,options:makeOpts(div),answer:String(div),explanation:`${prod} ÷ ${a} = ${div}`,source:'math',imageUrl:'',imageCloudKey:''});}}return bank;}
 function buildKnowledgeSeedQuestions(){const out=[];const names=WORLD_COUNTRIES.map(([,n])=>n),capitals=WORLD_COUNTRIES.map(([, ,c])=>c);WORLD_COUNTRIES.forEach(([code,name,capital],i)=>{const level=(i%4)+1;out.push({id:`GEO_FLAG_${code.toUpperCase()}`,track:'general',category:'geography',level,imageUrl:`flags/${code}.png`,question:'ما اسم الدولة التي ينتمي إليها هذا العلم؟',options:shuffleArr([name,...shuffleArr(names.filter(x=>x!==name)).slice(0,3)]),answer:name,explanation:`علم ${name}.`,source:'builtin',imageCloudKey:''});out.push({id:`GEO_CAP_${code.toUpperCase()}`,track:'general',category:'geography',level,imageUrl:'',question:`ما عاصمة ${name}؟`,options:shuffleArr([capital,...shuffleArr(capitals.filter(x=>x!==capital)).slice(0,3)]),answer:capital,explanation:`عاصمة ${name} هي ${capital}.`,source:'builtin',imageCloudKey:''});});Object.entries(KNOWLEDGE_SEEDS).forEach(([cat,rows])=>{rows.forEach(([q,a,w,lvl,exp],i)=>{out.push({id:`SEED_${cat.toUpperCase()}_${i+1}`,track:'general',category:cat,level:lvl,imageUrl:'',question:q,options:shuffleArr([a,...w]),answer:a,explanation:exp,source:'builtin',imageCloudKey:''});});});return out;}
 function buildBalancedQuestions(userQs=[]){const schoolQs=generateSchoolCurriculumBank();const base=strictDeduplicateQuestions([...userQs,...externalBundleQuestions,...schoolQs,...buildKnowledgeSeedQuestions(),...generateMathTablesBank()]);const seen=new Set(base.map(q=>`${q.track||'general'}::${q.grade||''}::${q.curriculum||''}::${q.category||'general'}::${normalizeStrictQuestion(q.question)}::${normalizeStrictQuestion(q.answer)}`));const combined=[...base];const nonMathCats=Object.keys(DEFAULT_CATEGORIES).filter(c=>c!=='math'&&c!=='algebra_logic');const byLevel={1:0,2:0,3:0,4:0};combined.forEach(q=>{byLevel[q.level]=(byLevel[q.level]||0)+1;});let seq=1;for(let lvl=1;lvl<=4;lvl++){while(byLevel[lvl]<LEVEL_DISTRIBUTION_TARGET){const cat=nonMathCats[seq%nonMathCats.length];const seeds=KNOWLEDGE_SEEDS[cat]||KNOWLEDGE_SEEDS.general;const [qBase,ans,wrongs,,exp]=seeds[seq%seeds.length];const qText=`[معيار ${lvl}-${seq}] ${qBase}`;const key=`general::::::${cat}::${normalizeStrictQuestion(qText)}::${normalizeStrictQuestion(ans)}`;seq++;if(seen.has(key))continue;seen.add(key);combined.push({id:`BAL_${lvl}_${seq}`,track:'general',category:cat,level:lvl,question:qText,options:shuffleArr([ans,...wrongs]),answer:ans,explanation:exp,source:'ext',imageUrl:'',imageCloudKey:''});byLevel[lvl]++;}}return combined;}
 function loadStore(){let saved=null;try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY));}catch(e){}const currentUserQs=(saved&&Array.isArray(saved.userQuestions))?saved.userQuestions:[];const legacyUserQs=collectLegacyUserQuestions();const userQs=validateAndNormalizeImportedQuestions([...currentUserQs,...legacyUserQs]);let users=DEFAULT_USERS.map(u=>({...u}));if(saved&&Array.isArray(saved.users)&&saved.users.length){saved.users.forEach(u=>{if(u&&u.username){const idx=users.findIndex(x=>x.username===u.username);if(idx>=0)users[idx]=u;else users.push(u);}});}store={version:24,categories:(saved&&saved.categories)?{...DEFAULT_CATEGORIES,...saved.categories}:{...DEFAULT_CATEGORIES},settings:(saved&&saved.settings)?saved.settings:{maxPerRound:50},users,userQuestions:userQs,questions:buildBalancedQuestions(userQs)};saveStore();}
@@ -861,6 +860,97 @@ function rebuildRounds(){populateSchoolFilters();const pool=getFilteredPoolByMod
 function renderRoundChips(){const grid=document.getElementById('roundsGrid');if(!grid)return;grid.innerHTML='';ROUNDS.forEach((r,idx)=>{const btn=document.createElement('button');btn.className='round-chip'+(idx===currentRoundIdx?' active':'');btn.innerHTML='الفقرة '+(idx+1)+'<small>'+r.questions.length+' سؤال</small>';btn.onclick=()=>{currentRoundIdx=idx;renderRoundChips();};grid.appendChild(btn);});}
 function refreshCategorySelects(){const counts={};store.questions.forEach(q=>{counts[q.category]=(counts[q.category]||0)+1;});const opts=Object.entries(store.categories).map(([k,v])=>'<option value="'+k+'">'+escapeHtml(v)+' ('+(counts[k]||0).toLocaleString('en-US')+')</option>').join('');['catSelect','listCategory'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const cur=el.value;el.innerHTML='<option value="all">جميع الأنواع ('+store.questions.length.toLocaleString('en-US')+')</option>'+opts;if(cur&&[...el.options].some(o=>o.value===cur))el.value=cur;});['bulkCategory','addCategory','importDefaultCat'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const cur=el.value;el.innerHTML=(id==='bulkCategory'?'<option value="">-- تصنيف --</option>':'')+opts;if(cur&&[...el.options].some(o=>o.value===cur))el.value=cur;});}
 function setMainTab(tabName){activeQuestionMode=tabName==='general'?'general':'school';document.getElementById('modeTabSchool').classList.toggle('active',activeQuestionMode==='school');document.getElementById('modeTabOther').classList.toggle('active',activeQuestionMode==='general');document.getElementById('schoolFiltersBox').classList.toggle('hidden',activeQuestionMode!=='school');document.getElementById('generalFiltersBox').classList.toggle('hidden',activeQuestionMode!=='general');const title=document.getElementById('homeTitle'),sub=document.getElementById('homeSubtitle');if(activeQuestionMode==='school'){title.textContent='🏫 الأسئلة المدرسية';sub.textContent='فلترة حسب الصف الدراسي، المادة، نوع المدرسة، وعدد الأسئلة';}else{title.textContent='🌐 الأسئلة العامة';sub.textContent='فلترة حسب العمر، نوع السؤال، وعدد الأسئلة';}document.getElementById('quizPanel').classList.add('hidden');document.getElementById('resultPanel').classList.add('hidden');document.getElementById('homePanel').classList.remove('hidden');rebuildRounds();}
+
+/* طلبات تسجيل المستخدمين وموافقة المدير */
+function loadLocalRegRequests(){try{registrationRequests=JSON.parse(localStorage.getItem(REG_REQUESTS_KEY)||'[]')||[];}catch(e){registrationRequests=[];}}
+function saveLocalRegRequests(){try{localStorage.setItem(REG_REQUESTS_KEY,JSON.stringify(registrationRequests));}catch(e){}}
+async function fetchRegistrationRequests(){
+  loadLocalRegRequests();
+  const data = await cloudFetch('/registrationRequests.json');
+  if(data && typeof data === 'object'){
+    const arr = Object.entries(data).map(([reqId, v])=>({ reqId, ...v })).filter(x=>x && x.status === 'pending');
+    const map = new Map();
+    [...arr, ...registrationRequests.filter(x=>x.status==='pending')].forEach(x=>map.set(x.reqId, x));
+    registrationRequests = Array.from(map.values()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    saveLocalRegRequests();
+  }
+  renderRegistrationRequests();
+}
+async function submitRegistrationRequest(){
+  const displayName = document.getElementById('regDisplayName').value.trim();
+  const username = document.getElementById('regUsername').value.trim().toLowerCase();
+  const password = document.getElementById('regPassword').value;
+  const role = document.getElementById('regRole').value || 'player';
+  const note = document.getElementById('regNote').value.trim();
+  const errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  if(!displayName || !username || !password){ errEl.textContent = '⚠️ أكمل الاسم واسم المستخدم وكلمة المرور'; return; }
+  if(store.users.some(u=>String(u.username||'').toLowerCase()===username)){ errEl.textContent = '❌ اسم المستخدم مسجّل مسبقاً'; return; }
+  const reqId = 'reg_' + Date.now() + '_' + Math.random().toString(36).slice(2,6);
+  const payload = { reqId, displayName, username, password, role, note, status:'pending', createdAt:Date.now() };
+  registrationRequests.unshift(payload);
+  saveLocalRegRequests();
+  const ok = await cloudFetch('/registrationRequests/'+reqId+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  ['regDisplayName','regUsername','regPassword','regNote'].forEach(id=>document.getElementById(id).value='');
+  switchAuthMode('login');
+  toast(ok ? '📨 تم إرسال طلبك للمدير للموافقة عليه' : '📴 حُفظ طلبك محلياً وسيُرفع عند الاتصال', ok?'success':'warn');
+}
+function renderRegistrationRequests(){
+  const box = document.getElementById('regRequestsList');
+  if(!box) return;
+  const pending = registrationRequests.filter(r=>r.status==='pending');
+  if(!pending.length){ box.innerHTML = '<div class="help-text">لا توجد طلبات تسجيل معلّقة حالياً.</div>'; return; }
+  box.innerHTML = pending.map(r=>`
+    <div class="attempt-item">
+      <div>
+        <b>👤 ${escapeHtml(r.displayName||r.username)}</b> <code>${escapeHtml(r.username)}</code>
+        <span class="role-badge ${escapeHtml(r.role||'player')}">${escapeHtml((ROLES[r.role]||ROLES.player).name)}</span>
+        <div class="help-text">📅 ${escapeHtml(formatDateTime(r.createdAt))}${r.note?' • '+escapeHtml(r.note):''}</div>
+      </div>
+      <div class="btn-row" style="gap:6px;">
+        <button type="button" class="btn-success" style="padding:6px 12px;font-size:12px;" onclick="approveRegistration('${escapeHtml(r.reqId)}')">✅ موافقة</button>
+        <button type="button" class="btn-danger" style="padding:6px 12px;font-size:12px;" onclick="rejectRegistration('${escapeHtml(r.reqId)}')">✖ رفض</button>
+      </div>
+    </div>`).join('');
+}
+async function approveRegistration(reqId){
+  if(!canManageUsers()) return toast('غير مصرح','error');
+  const req = registrationRequests.find(r=>r.reqId===reqId);
+  if(!req) return;
+  if(!store.users.some(u=>u.username.toLowerCase()===String(req.username).toLowerCase())){
+    store.users.push({ id:genId('u'), username:req.username, password:req.password, displayName:req.displayName||req.username, role:ROLES[req.role]?req.role:'player' });
+    saveStore();
+    await syncUsersToCloud();
+  }
+  req.status = 'approved';
+  saveLocalRegRequests();
+  await cloudFetch('/registrationRequests/'+reqId+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'approved',approvedAt:Date.now()})});
+  renderUsers(); renderRegistrationRequests();
+  toast('✅ تمت الموافقة وإضافة المستخدم','success');
+}
+async function rejectRegistration(reqId){
+  if(!canManageUsers()) return toast('غير مصرح','error');
+  const req = registrationRequests.find(r=>r.reqId===reqId);
+  if(req) req.status = 'rejected';
+  registrationRequests = registrationRequests.filter(r=>r.reqId!==reqId);
+  saveLocalRegRequests();
+  await cloudFetch('/registrationRequests/'+reqId+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'rejected',rejectedAt:Date.now()})});
+  renderRegistrationRequests();
+  toast('تم رفض الطلب','warn');
+}
+window.approveRegistration = approveRegistration;
+window.rejectRegistration = rejectRegistration;
+
+function switchAuthMode(mode){
+  const isReg = mode === 'register';
+  document.getElementById('authTabLogin').classList.toggle('active', !isReg);
+  document.getElementById('authTabRegister').classList.toggle('active', isReg);
+  document.getElementById('loginFormBox').classList.toggle('hidden', isReg);
+  document.getElementById('registerFormBox').classList.toggle('hidden', !isReg);
+  document.getElementById('loginError').textContent = '';
+}
+
+/* الصوت والسحابة والاختبار */
 function getSoundStore(){try{return JSON.parse(localStorage.getItem(SOUND_STORE_KEY))||{};}catch(e){return{};}}
 function saveSoundStore(obj){try{localStorage.setItem(SOUND_STORE_KEY,JSON.stringify(obj));return true;}catch(e){toast('❌ حجم الصوت كبير على التخزين المحلي','error');return false;}}
 function getSoundPrefs(){try{return JSON.parse(localStorage.getItem(SOUND_PREFS_KEY))||{answerEnabled:false,speakAfter:true};}catch(e){return{answerEnabled:false,speakAfter:true};}}
@@ -897,7 +987,7 @@ function playSound(ok){try{audioCtx=audioCtx||new(window.AudioContext||window.we
 const confettiCanvas=document.getElementById('confettiCanvas'),cctx=confettiCanvas.getContext('2d');let confetti=[],confettiRunning=false;function resizeConfetti(){confettiCanvas.width=window.innerWidth;confettiCanvas.height=window.innerHeight;}window.addEventListener('resize',resizeConfetti);resizeConfetti();function fireConfetti(){const colors=['#38bdf8','#22c55e','#f59e0b','#ef4444','#a855f7'];for(let i=0;i<24;i++)confetti.push({x:window.innerWidth/2+randInt(-90,90),y:window.innerHeight/2,vx:randInt(-6,6),vy:randInt(-10,-3),size:randInt(5,9),color:colors[randInt(0,colors.length-1)],life:60});if(!confettiRunning)runConfetti();}function runConfetti(){confettiRunning=true;cctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);confetti.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.25;p.life--;cctx.fillStyle=p.color;cctx.fillRect(p.x,p.y,p.size,p.size);});confetti=confetti.filter(p=>p.life>0&&p.y<confettiCanvas.height);if(confetti.length)requestAnimationFrame(runConfetti);else confettiRunning=false;}
 async function fetchUsersFromCloud(){const d=await cloudFetch('/users.json');if(!d)return null;if(Array.isArray(d)&&d.length)return d;if(typeof d==='object'){const arr=Object.values(d).filter(u=>u&&u.username);if(arr.length)return arr;}return null;}
 async function syncUsersToCloud(){await cloudFetch('/users.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(store.users)});}
-async function handleLogin(){const username=document.getElementById('loginUsername').value.trim().toLowerCase(),password=document.getElementById('loginPassword').value,errEl=document.getElementById('loginError');if(!username||!password){errEl.textContent='⚠️ أدخل اسم المستخدم وكلمة المرور';return;}const cu=await fetchUsersFromCloud();if(cu&&cu.length){store.users=cu;saveStore();}let user=store.users.find(u=>String(u.username||'').trim().toLowerCase()===username&&u.password===password);if(!user){const def=DEFAULT_USERS.find(u=>u.username.toLowerCase()===username&&u.password===password);if(def){user={...def};store.users.push(user);saveStore();}}if(!user){errEl.textContent='❌ اسم المستخدم أو كلمة المرور غير صحيحة';return;}currentUser=user;localStorage.setItem('currentUserId',user.id);errEl.textContent='';enterApp();}
+async function handleLogin(){const username=document.getElementById('loginUsername').value.trim().toLowerCase(),password=document.getElementById('loginPassword').value,errEl=document.getElementById('loginError');if(!username||!password){errEl.textContent='⚠️ أدخل اسم المستخدم وكلمة المرور';return;}const cu=await fetchUsersFromCloud();if(cu&&cu.length){store.users=cu;saveStore();}let user=store.users.find(u=>String(u.username||'').trim().toLowerCase()===username&&u.password===password);if(!user){const def=DEFAULT_USERS.find(u=>u.username.toLowerCase()===username&&u.password===password);if(def){user={...def};store.users.push(user);saveStore();}}if(!user){errEl.textContent='❌ اسم المستخدم أو كلمة المرور غير صحيحة أو بانتظار موافقة المدير';return;}currentUser=user;localStorage.setItem('currentUserId',user.id);errEl.textContent='';enterApp();}
 function enterApp(){document.body.classList.remove('not-logged-in');const badge=document.getElementById('userBadge'),roleInfo=ROLES[currentUser.role]||{name:currentUser.role};document.getElementById('userName').textContent=currentUser.displayName||currentUser.username;document.getElementById('userRole').textContent=roleInfo.name;badge.className='user-chip role-'+currentUser.role;document.getElementById('btnAdmin').style.display=canAccessAdmin()?'':'none';document.querySelectorAll('.admin-tabs button').forEach(b=>{if(['settings','users','cloud','sound','devices'].includes(b.dataset.tab))b.style.display=canManageUsers()?'':'none';});rebuildRounds();refreshSoundTabUI();updateNetworkUI();document.getElementById('bestScore').textContent=localStorage.getItem('quizBest')||'0';toast('👋 مرحباً '+(currentUser.displayName||currentUser.username),'success');}
 function handleLogout(){if(!confirm('تسجيل الخروج؟'))return;stopQuestionTimer();if('speechSynthesis'in window)window.speechSynthesis.cancel();if(activeAudioEl){activeAudioEl.pause();activeAudioEl=null;}currentUser=null;localStorage.removeItem('currentUserId');document.body.classList.add('not-logged-in');document.getElementById('adminModal').classList.remove('open');document.getElementById('quizPanel').classList.add('hidden');document.getElementById('resultPanel').classList.add('hidden');document.getElementById('homePanel').classList.remove('hidden');}
 function getFilteredQuestions(){const search=(document.getElementById('listSearch').value||'').trim().toLowerCase(),cat=document.getElementById('listCategory').value,lvl=document.getElementById('listLevel').value,src=document.getElementById('listSource').value;return store.questions.filter(q=>{if(cat!=='all'&&q.category!==cat)return false;if(lvl!=='all'&&q.level!==parseInt(lvl,10))return false;if(src!=='all'&&q.source!==src)return false;if(search&&!(q.question+' '+q.answer).toLowerCase().includes(search))return false;return true;});}
@@ -924,10 +1014,14 @@ async function addCurrentDevice(){const entry={ip:await getClientIP(),fp:getBrow
 function renderDevicesList(){const container=document.getElementById("dfList");if(!container)return;const modeSel=document.getElementById("dfMode");if(modeSel)modeSel.value=deviceFilter.mode;const list=deviceFilter.mode==="deny"?deviceFilter.deny:deviceFilter.allow;if(!list.length){container.innerHTML='<div class="help-text">لا توجد أجهزة مسجّلة.</div>';return;}container.innerHTML=list.map((e,i)=>`<div class="list-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card2);border:1px solid var(--border);padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:12px;"><div style="font-size:11px;direction:ltr;text-align:left;">${e.ip?`<div><strong>IP:</strong> ${escapeHtml(e.ip)}</div>`:""}${e.fp?`<div><strong>FP:</strong> ${escapeHtml(e.fp)}</div>`:""}${e.token?`<div><strong>Token:</strong> ${escapeHtml(e.token)}</div>`:""}${e.addedAt?`<div style="color:var(--muted);"><strong>Added:</strong> ${new Date(e.addedAt).toLocaleString("ar")}</div>`:""}</div><button class="btn-danger" style="padding:6px 12px;font-size:12px;" data-idx="${i}">🗑️ حذف</button></div>`).join("");container.querySelectorAll("button[data-idx]").forEach(btn=>{btn.addEventListener("click",()=>{list.splice(parseInt(btn.dataset.idx,10),1);saveDeviceFilter();renderDevicesList();});});}
 async function loadCloudResults(){const status=document.getElementById('cloudStatus'),list=document.getElementById('cloudList');status.textContent='⏳ جارٍ التحميل...';const d=await cloudFetch('/attempts.json');let arr=getLocalAttempts();if(d&&typeof d==='object'){const cloudArr=Object.entries(d).map(([attemptId,v])=>({attemptId,...v}));const map=new Map();[...cloudArr,...arr].forEach(x=>map.set(x.attemptId||(x.finishedAt+'_'+x.username),x));arr=[...map.values()].sort((a,b)=>(b.finishedAt||0)-(a.finishedAt||0));status.textContent='✅ تم تحميل '+arr.length+' محاولة (سحابة + محلي)';}else{status.textContent='📴 وضع أوفلاين — عرض '+arr.length+' محاولة محفوظة محلياً';}const pendingIds=new Set(getPendingAttempts().map(x=>x.attemptId));list.innerHTML=arr.map(a=>{const dt=a.dateTimeLabel||formatDateTime(a.finishedAt);const isPending=pendingIds.has(a.attemptId);const encoded=encodeURIComponent(JSON.stringify(a));return '<div class="attempt-item"><div><b>👤 '+escapeHtml(a.displayName||a.username)+'</b> — '+a.score+'/'+(a.maxScore||0)+' ('+a.percentage+'%)<div class="help-text">📅 '+escapeHtml(dt)+' • '+(isPending?'⏳ بانتظار الرفع':'☁️ مرفوعة')+'</div></div><button class="btn-warning" style="padding:6px 12px;font-size:12px;" onclick="uploadAttemptRecord(\''+escapeHtml(a.attemptId)+'\',JSON.parse(decodeURIComponent(\''+encoded+'\')))">☁️ رفع النتيجة للاعب</button></div>';}).join('');}
 function downloadFile(filename,content,mime){const blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-async function openAdmin(){document.getElementById('adminModal').classList.add('open');populateSchoolFilters();renderList();renderStats();await fetchSoundsFromCloud();refreshSoundTabUI();if(canManageUsers()){renderCategoriesList();renderUsers();renderCurrentDeviceSummary();renderDevicesList();const sm=document.getElementById('setMaxPerRound');if(sm)sm.value=store.settings.maxPerRound||50;}}
+async function openAdmin(){document.getElementById('adminModal').classList.add('open');populateSchoolFilters();renderList();renderStats();await fetchSoundsFromCloud();refreshSoundTabUI();if(canManageUsers()){renderCategoriesList();renderUsers();await fetchRegistrationRequests();renderCurrentDeviceSummary();renderDevicesList();const sm=document.getElementById('setMaxPerRound');if(sm)sm.value=store.settings.maxPerRound||50;}}
 function closeAdmin(){document.getElementById('adminModal').classList.remove('open');}
-async function switchTab(name){document.querySelectorAll('.admin-tabs button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name));if(name==='list'){renderList();renderStats();}if(name==='add'){populateSchoolFilters();}if(name==='sound'){await fetchSoundsFromCloud();refreshSoundTabUI();}if(name==='cloud'&&canManageUsers())loadCloudResults();if(name==='devices'&&canManageUsers()){renderCurrentDeviceSummary();renderDevicesList();}}
+async function switchTab(name){document.querySelectorAll('.admin-tabs button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name));if(name==='list'){renderList();renderStats();}if(name==='add'){populateSchoolFilters();}if(name==='users'&&canManageUsers()){renderUsers();await fetchRegistrationRequests();}if(name==='sound'){await fetchSoundsFromCloud();refreshSoundTabUI();}if(name==='cloud'&&canManageUsers())loadCloudResults();if(name==='devices'&&canManageUsers()){renderCurrentDeviceSummary();renderDevicesList();}}
 
+document.getElementById('authTabLogin').onclick=()=>switchAuthMode('login');
+document.getElementById('authTabRegister').onclick=()=>switchAuthMode('register');
+document.getElementById('btnSubmitRegistration').onclick=submitRegistrationRequest;
+document.getElementById('btnRefreshRegRequests').onclick=fetchRegistrationRequests;
 document.getElementById('modeTabSchool').onclick=()=>setMainTab('school');
 document.getElementById('modeTabOther').onclick=()=>setMainTab('general');
 document.getElementById('gradeSelect').onchange=rebuildRounds;
@@ -937,7 +1031,7 @@ document.getElementById('ageSelect').onchange=rebuildRounds;
 document.getElementById('catSelect').onchange=rebuildRounds;
 document.getElementById('chkEnableAnswerSound').onchange=async e=>{const p=getSoundPrefs();p.answerEnabled=e.target.checked;saveSoundPrefs(p);await syncSoundsToCloud();};
 document.getElementById('chkSpeakAfterCustom').onchange=async e=>{const p=getSoundPrefs();p.speakAfter=e.target.checked;saveSoundPrefs(p);await syncSoundsToCloud();};
-document.getElementById('btnSyncNow').onclick=async()=>{updateNetworkUI();await flushPendingAttempts();await fetchSoundsFromCloud();await fetchImagesFromCloud();toast('🔄 تمت محاولة المزامنة','success');};
+document.getElementById('btnSyncNow').onclick=async()=>{updateNetworkUI();await flushPendingAttempts();await fetchSoundsFromCloud();await fetchImagesFromCloud();await fetchRegistrationRequests();toast('🔄 تمت محاولة المزامنة','success');};
 document.getElementById('btnReloadBundle').onclick=()=>loadExternalBundleFromFile(true);
 document.getElementById('btnLogin').onclick=handleLogin;
 document.getElementById('loginPassword').addEventListener('keypress',e=>{if(e.key==='Enter')handleLogin();});
@@ -989,16 +1083,17 @@ document.getElementById('dfAddCurrentBtn')?.addEventListener('click',addCurrentD
 document.getElementById('dfSaveBtn')?.addEventListener('click',()=>{saveDeviceFilter();document.getElementById('dfStatus').textContent="✅ تم الحفظ";setTimeout(()=>{const el=document.getElementById('dfStatus');if(el)el.textContent='';},2000);});
 document.getElementById('dfMode')?.addEventListener('change',e=>{deviceFilter.mode=e.target.value;renderDevicesList();});
 document.getElementById('adminImportJSON').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const data=JSON.parse(ev.target.result);if(Array.isArray(data.users)&&data.users.length){data.users.forEach(u=>{if(u&&u.username){const idx=store.users.findIndex(x=>x.username===u.username);if(idx>=0)store.users[idx]=u;else store.users.push(u);}});}if(data.categories)Object.assign(store.categories,data.categories);const importedClean=validateAndNormalizeImportedQuestions(data);if(importedClean.length){store.userQuestions=strictDeduplicateQuestions([...store.userQuestions,...importedClean]);store.questions=buildBalancedQuestions(store.userQuestions);}saveStore();rebuildRounds();renderList();renderStats();if(canManageUsers())renderUsers();toast('✅ تم تحميل ملف البيانات بدون تكرار','success');}catch(err){toast('❌ ملف JSON غير صالح','error');}};r.readAsText(f);e.target.value='';});
-window.addEventListener('online',async()=>{updateNetworkUI();await flushPendingAttempts();await fetchSoundsFromCloud();});
+window.addEventListener('online',async()=>{updateNetworkUI();await flushPendingAttempts();await fetchSoundsFromCloud();await fetchRegistrationRequests();});
 window.addEventListener('offline',updateNetworkUI);
 
 (async function initApp(){
   try{await requireDeviceAllowed();}catch(e){return;}
   try{const df=JSON.parse(localStorage.getItem(DEVICE_FILTER_KEY)||"null");if(df&&typeof df==="object")deviceFilter={...deviceFilter,...df};}catch(e){}
   try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(saved&&saved.version)loadStore();}catch(e){loadStore();}
+  loadLocalRegRequests();
   populateSchoolFilters();refreshSoundTabUI();updateNetworkUI();
   const cu=await fetchUsersFromCloud();if(cu&&cu.length){store.users=cu;saveStore();}
-  await Promise.all([loadExternalBundleFromFile(false),flushPendingAttempts(),fetchSoundsFromCloud(),fetchImagesFromCloud()]);
+  await Promise.all([loadExternalBundleFromFile(false),flushPendingAttempts(),fetchSoundsFromCloud(),fetchImagesFromCloud(),fetchRegistrationRequests()]);
   const uid=localStorage.getItem('currentUserId'),found=uid?store.users.find(u=>u.id===uid):null;
   if(found){currentUser=found;enterApp();}else{document.body.classList.add('not-logged-in');}
 })();
