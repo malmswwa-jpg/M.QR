@@ -69,7 +69,7 @@
   .question-card{background:linear-gradient(180deg,#172338,#111a2b);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px;text-align:center;}
   .question-text{font-size:21px;line-height:1.6;font-weight:bold;margin:0;}
   .question-image{margin:14px 0 10px;text-align:center;}
-  .question-image img{max-width:100%;max-height:240px;border-radius:12px;border:2px solid var(--border);background:#fff;padding:4px;}
+  .question-image img{max-width:100%;max-height:240px;border-radius:12px;border:2px solid var(--border);background:#0b1220;padding:4px;}
   .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   @media(max-width:600px){.options-grid{grid-template-columns:1fr;}}
   .option-btn{background:var(--card2);border:2px solid var(--border);color:var(--text);padding:16px 14px;border-radius:14px;font-size:16px;font-weight:bold;text-align:right;display:flex;align-items:center;gap:12px;}
@@ -89,7 +89,7 @@
   .slide-stage{background:linear-gradient(180deg,#122036,#0b1322);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:16px;}
   .slide-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
   .slide-visual{display:flex;justify-content:center;align-items:center;background:#0b1220;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:16px;min-height:220px;}
-  .slide-visual img{max-width:100%;max-height:280px;border-radius:10px;}
+  .slide-visual img{max-width:100%;max-height:280px;border-radius:10px;object-fit:contain;}
   .slide-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-top:12px;}
   .slide-thumb{flex:0 0 auto;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;font-size:12px;}
   .slide-thumb.active{background:var(--primary-dark);border-color:var(--primary);color:#fff;}
@@ -282,13 +282,13 @@
 
     <div class="form-grid">
       <div class="field">
-        <label>الفئة العمرية:</label>
+        <label>الفئة العمرية / المستوى:</label>
         <select id="ageSelect">
           <option value="all">الكل (3 – 22 سنة)</option>
-          <option value="1">سهل (3 – 6 سنوات)</option>
-          <option value="2">متوسط (7 – 10 سنوات)</option>
-          <option value="3">صعب (11 – 15 سنة)</option>
-          <option value="4">متفوق (16 – 22 سنة)</option>
+          <option value="1">سهل (3 – 6 سنوات • 1–3 ابتدائي)</option>
+          <option value="2">متوسط (7 – 10 سنوات • 4–6 ابتدائي)</option>
+          <option value="3">صعب (11 – 15 سنة • المتوسط)</option>
+          <option value="4">متفوق (16 – 22 سنة • الثانوي)</option>
         </select>
       </div>
       <div class="field">
@@ -688,7 +688,7 @@ let mediaRecorder = null, recordingSlot = null, recordedChunks = [], recordTimer
 let cloudImagesCache = {}, currentImageCloudKey = '';
 let lastAttemptRecord = null;
 let deviceFilter = { mode:'off', allow:[], deny:[] };
-let activeQuestionMode = 'school'; // 'school' | 'general'
+let activeQuestionMode = 'school';
 let slideDeck = [], currentSlideIdx = 0, slideAutoTimer = null;
 
 /* ============================================================
@@ -727,24 +727,11 @@ const SCHOOL_GRADES = [
   { key:'h2', label:'الصف الثاني الثانوي', level:4 },
   { key:'h3', label:'الصف الثالث الثانوي', level:4 }
 ];
-const CURRICULUM_LABELS = {
-  gov: 'حكومي',
-  private: 'أهلي',
-  intl: 'عالمي (IB / IGCSE / SAT)'
-};
+const CURRICULUM_LABELS = { gov: 'حكومي', private: 'أهلي', intl: 'عالمي (IB / IGCSE / SAT)' };
 const SCHOOL_SUBJECTS = {
-  math: 'الرياضيات',
-  science: 'العلوم',
-  physics: 'الفيزياء',
-  chemistry: 'الكيمياء',
-  biology: 'الأحياء',
-  arabic: 'اللغة العربية',
-  english: 'اللغة الإنجليزية',
-  islamic: 'التربية الإسلامية',
-  social: 'الدراسات الاجتماعية',
-  history: 'التاريخ',
-  geography: 'الجغرافيا',
-  cs: 'الحاسب والبرمجة'
+  math: 'الرياضيات', science: 'العلوم', physics: 'الفيزياء', chemistry: 'الكيمياء',
+  biology: 'الأحياء', arabic: 'اللغة العربية', english: 'اللغة الإنجليزية', islamic: 'التربية الإسلامية',
+  social: 'الدراسات الاجتماعية', history: 'التاريخ', geography: 'الجغرافيا', cs: 'الحاسب والبرمجة'
 };
 const ROLES = {
   admin: { name: 'مدير', canEdit: true, canManageUsers: true },
@@ -818,8 +805,51 @@ function makeSlideSvgDataUrl(title, subtitle, accentColor='#38bdf8'){
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
+/* الأسئلة الإضافية الـ 36 المدمجة (الرياضيات، الفيزياء، الكيمياء، الأحياء) */
+const EXTRA_STEM_CURRICULUM_QUESTIONS = [
+  { id:"EXT_MATH_P1_GOV_1", track:"school", grade:"p1", gradeLabel:"الصف الأول الابتدائي", curriculum:"gov", curriculumLabel:"حكومي", subject:"math", subjectLabel:"الرياضيات", category:"math", level:1, question:"كم عدد التفاحات إذا جمعنا 3 تفاحات مع 4 تفاحات؟", options:["7","6","8","5"], answer:"7", explanation:"الجمع الأساسي: 3 + 4 = 7.", imageUrl:makeSlideSvgDataUrl("3 + 4 = ?","الرياضيات • الأول الابتدائي","#38bdf8"), source:"user" },
+  { id:"EXT_MATH_P2_PRI_2", track:"school", grade:"p2", gradeLabel:"الصف الثاني الابتدائي", curriculum:"private", curriculumLabel:"أهلي", subject:"math", subjectLabel:"الرياضيات", category:"math", level:1, question:"ما العدد التالي في النمط: 5، 10، 15، 20، ___؟", options:["25","30","22","24"], answer:"25", explanation:"العد بالخمسات يضيف 5 في كل خطوة.", imageUrl:makeSlideSvgDataUrl("5 - 10 - 15 - 20 - ?","الأنماط العددية","#38bdf8"), source:"user" },
+  { id:"EXT_MATH_P3_INT_3", track:"school", grade:"p3", gradeLabel:"الصف الثالث الابتدائي", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"math", subjectLabel:"الرياضيات", category:"math", level:1, question:"ما ناتج ضرب 6 × 7؟", options:["42","36","48","49"], answer:"42", explanation:"6 × 7 = 42.", imageUrl:makeSlideSvgDataUrl("6 × 7 = ?","جدول الضرب","#38bdf8"), source:"user" },
+  { id:"EXT_MATH_P5_GOV_4", track:"school", grade:"p5", gradeLabel:"الصف الخامس الابتدائي", curriculum:"gov", curriculumLabel:"حكومي", subject:"math", subjectLabel:"الرياضيات", category:"math", level:2, question:"ما الكسر المكافئ لـ 1/2؟", options:["3/6","2/5","3/5","1/4"], answer:"3/6", explanation:"بضرب البسط والمقام في 3 نحصل على 3/6.", imageUrl:makeSlideSvgDataUrl("1/2 = ?","الكسور المتكافئة","#38bdf8"), source:"user" },
+  { id:"EXT_MATH_M1_PRI_5", track:"school", grade:"m1", gradeLabel:"الصف الأول المتوسط", curriculum:"private", curriculumLabel:"أهلي", subject:"math", subjectLabel:"الرياضيات", category:"math", level:3, question:"حل المعادلة: 2س + 6 = 18، ما قيمة س؟", options:["6","12","9","3"], answer:"6", explanation:"2س = 12 إذن س = 6.", imageUrl:makeSlideSvgDataUrl("2x + 6 = 18","المعادلات الخطية","#38bdf8"), source:"user" },
+  { id:"EXT_MATH_M3_INT_6", track:"school", grade:"m3", gradeLabel:"الصف الثالث المتوسط", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"math", subjectLabel:"الرياضيات", category:"math", level:3, question:"في مثلث قائم الزاوية طولا ضلعي القائمة 3 و4، ما طول الوتر؟", options:["5","7","6","12"], answer:"5", explanation:"حسب نظرية فيثاغورس: جذر(9 + 16) = 5.", imageUrl:makeSlideSvgDataUrl("a² + b² = c²","نظرية فيثاغورس","#38bdf8"), source:"user" },
+  { id:"EXT_MATH_H1_GOV_7", track:"school", grade:"h1", gradeLabel:"الصف الأول الثانوي", curriculum:"gov", curriculumLabel:"حكومي", subject:"math", subjectLabel:"الرياضيات", category:"math", level:4, question:"ما مجموع قياسات الزوايا الداخلية للمضلع الخماسي؟", options:["540°","360°","720°","180°"], answer:"540°", explanation:"(5 - 2) × 180 = 540°.", imageUrl:makeSlideSvgDataUrl("(n-2) × 180","زوايا المضلع","#38bdf8"), source:"user" },
+  { id:"EXT_MATH_H2_PRI_8", track:"school", grade:"h2", gradeLabel:"الصف الثاني الثانوي", curriculum:"private", curriculumLabel:"أهلي", subject:"math", subjectLabel:"الرياضيات", category:"math", level:4, question:"ما قيمة log10(1000)؟", options:["3","2","4","10"], answer:"3", explanation:"10^3 = 1000 إذن اللوغاريتم يساوي 3.", imageUrl:makeSlideSvgDataUrl("log10(1000)","اللوغاريتمات","#38bdf8"), source:"user" },
+  { id:"EXT_MATH_H3_INT_9", track:"school", grade:"h3", gradeLabel:"الصف الثالث الثانوي", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"math", subjectLabel:"الرياضيات", category:"math", level:4, question:"ما مشتقة الدالة f(x) = x^3 بالنسبة إلى x؟", options:["3x^2","x^2","3x","x^4"], answer:"3x^2", explanation:"قاعدة القوة في التفاضل: d/dx(x^n) = n·x^(n-1).", imageUrl:makeSlideSvgDataUrl("d/dx(x³)","التفاضل والاشتقاق","#38bdf8"), source:"user" },
+
+  { id:"EXT_PHY_P1_GOV_1", track:"school", grade:"p1", gradeLabel:"الصف الأول الابتدائي", curriculum:"gov", curriculumLabel:"حكومي", subject:"physics", subjectLabel:"الفيزياء", category:"school_stem", level:1, question:"أي مما يلي يُعد مصدراً طبيعياً للضوء والحرارة؟", options:["الشمس","الشمعة","المصباح اليدوي","المرآة"], answer:"الشمس", explanation:"الشمس مصدر طبيعي رئيسي للضوء والحرارة.", imageUrl:makeSlideSvgDataUrl("مصادر الضوء","الفيزياء • الأول الابتدائي","#f59e0b"), source:"user" },
+  { id:"EXT_PHY_P3_PRI_2", track:"school", grade:"p3", gradeLabel:"الصف الثالث الابتدائي", curriculum:"private", curriculumLabel:"أهلي", subject:"physics", subjectLabel:"الفيزياء", category:"school_stem", level:1, question:"ماذا يحدث عند تقريب قطبي مغناطيس متشابهين؟", options:["يتنافران","يتجاذبان","ينصهران","لا يتأثران"], answer:"يتنافران", explanation:"الأقطاب المتشابهة تتنافر والمختلفة تتجاذب.", imageUrl:makeSlideSvgDataUrl("N <-> N","المغناطيسية","#f59e0b"), source:"user" },
+  { id:"EXT_PHY_P6_INT_3", track:"school", grade:"p6", gradeLabel:"الصف السادس الابتدائي", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"physics", subjectLabel:"الفيزياء", category:"school_stem", level:2, question:"ما وحدة قياس القوة في النظام الدولي (SI)؟", options:["النيوتن","الجول","الباسكال","الواط"], answer:"النيوتن", explanation:"تُقاس القوة بالنيوتن (N).", imageUrl:makeSlideSvgDataUrl("F = m × a","وحدة القوة","#f59e0b"), source:"user" },
+  { id:"EXT_PHY_M2_GOV_4", track:"school", grade:"m2", gradeLabel:"الصف الثاني المتوسط", curriculum:"gov", curriculumLabel:"حكومي", subject:"physics", subjectLabel:"الفيزياء", category:"school_stem", level:3, question:"أي وسط لا ينتقل فيه الصوت؟", options:["الفراغ","الماء","الحديد","الهواء"], answer:"الفراغ", explanation:"الموجات الصوتية ميكانيكية وتحتاج إلى وسط مادي.", imageUrl:makeSlideSvgDataUrl("الموجات الصوتية","انتقال الصوت","#f59e0b"), source:"user" },
+  { id:"EXT_PHY_M3_PRI_5", track:"school", grade:"m3", gradeLabel:"الصف الثالث المتوسط", curriculum:"private", curriculumLabel:"أهلي", subject:"physics", subjectLabel:"الفيزياء", category:"school_stem", level:3, question:"وفق قانون أوم، إذا كان الجهد 12 فولت والمقاومة 4 أوم فما التيار؟", options:["3 أمبير","48 أمبير","16 أمبير","0.33 أمبير"], answer:"3 أمبير", explanation:"I = V / R = 12 / 4 = 3 A.", imageUrl:makeSlideSvgDataUrl("I = V / R","قانون أوم","#f59e0b"), source:"user" },
+  { id:"EXT_PHY_H1_INT_6", track:"school", grade:"h1", gradeLabel:"الصف الأول الثانوي", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"physics", subjectLabel:"الفيزياء", category:"school_stem", level:4, question:"ما الطاقة الحركية لجسم كتلته 2 كجم وسرعته 3 م/ث؟", options:["9 جول","6 جول","18 جول","12 جول"], answer:"9 جول", explanation:"KE = 0.5 × m × v^2 = 0.5 × 2 × 9 = 9 J.", imageUrl:makeSlideSvgDataUrl("KE = ½ mv²","الطاقة الحركية","#f59e0b"), source:"user" },
+  { id:"EXT_PHY_H2_GOV_7", track:"school", grade:"h2", gradeLabel:"الصف الثاني الثانوي", curriculum:"gov", curriculumLabel:"حكومي", subject:"physics", subjectLabel:"الفيزياء", category:"school_stem", level:4, question:"ما ظاهرة انحناء الضوء عند مروره من وسط شفاف إلى آخر مختلف الكثافة؟", options:["الانكسار","التشتت","الاستقطاب","الحيود"], answer:"الانكسار", explanation:"يتغير اتجاه الضوء بسبب تغير سرعته بين الوسطين.", imageUrl:makeSlideSvgDataUrl("انكسار الضوء","البصريات","#f59e0b"), source:"user" },
+  { id:"EXT_PHY_H3_PRI_8", track:"school", grade:"h3", gradeLabel:"الصف الثالث الثانوي", curriculum:"private", curriculumLabel:"أهلي", subject:"physics", subjectLabel:"الفيزياء", category:"school_stem", level:4, question:"ما الظاهرة التي تثبت الطبيعة الجسيمية للضوء؟", options:["التأثير الكهروضوئي","التداخل","الحيود","الاستقطاب"], answer:"التأثير الكهروضوئي", explanation:"انبعاث الإلكترونات يعتمد على تردد الفوتونات لا شدتها فقط.", imageUrl:makeSlideSvgDataUrl("E = h·f","الفيزياء الحديثة","#f59e0b"), source:"user" },
+  { id:"EXT_PHY_H3_INT_9", track:"school", grade:"h3", gradeLabel:"الصف الثالث الثانوي", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"physics", subjectLabel:"الفيزياء", category:"school_stem", level:4, question:"في الدوائر المتناوبة، ما الذي يصف إعاقة الملف للتيار المتردد؟", options:["المفاعلة الحثية","السعة الحرارية","المعامل الذري","الجهد العكسي"], answer:"المفاعلة الحثية", explanation:"XL = 2πfL وتزداد بزيادة التردد.", imageUrl:makeSlideSvgDataUrl("XL = 2πfL","التيار المتردد","#f59e0b"), source:"user" },
+
+  { id:"EXT_CHM_P2_GOV_1", track:"school", grade:"p2", gradeLabel:"الصف الثاني الابتدائي", curriculum:"gov", curriculumLabel:"حكومي", subject:"chemistry", subjectLabel:"الكيمياء", category:"school_stem", level:1, question:"ما حالة الماء عندما يتحول إلى ثلج بالتبريد؟", options:["صلبة","غازية","بلازما","بخارية"], answer:"صلبة", explanation:"تجمد الماء يحوله من الحالة السائلة إلى الصلبة.", imageUrl:makeSlideSvgDataUrl("H2O (s)","حالات المادة","#a855f7"), source:"user" },
+  { id:"EXT_CHM_P4_PRI_2", track:"school", grade:"p4", gradeLabel:"الصف الرابع الابتدائي", curriculum:"private", curriculumLabel:"أهلي", subject:"chemistry", subjectLabel:"الكيمياء", category:"school_stem", level:2, question:"أي مما يلي يُعد تغيراً كيميائياً؟", options:["صدأ الحديد","ذوبان الملح","تقطيع الورق","انصهار الشمع"], answer:"صدأ الحديد", explanation:"ينتج عن صدأ الحديد مادة جديدة تختلف في خواصها.", imageUrl:makeSlideSvgDataUrl("تغير كيميائي","التفاعلات","#a855f7"), source:"user" },
+  { id:"EXT_CHM_M1_INT_3", track:"school", grade:"m1", gradeLabel:"الصف الأول المتوسط", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"chemistry", subjectLabel:"الكيمياء", category:"school_stem", level:3, question:"ما الرمز الكيميائي للذهب؟", options:["Au","Ag","Fe","Cu"], answer:"Au", explanation:"الرمز الكيميائي للذهب هو Au من اللاتينية Aurum.", imageUrl:makeSlideSvgDataUrl("Au","الجدول الدوري","#a855f7"), source:"user" },
+  { id:"EXT_CHM_M2_GOV_4", track:"school", grade:"m2", gradeLabel:"الصف الثاني المتوسط", curriculum:"gov", curriculumLabel:"حكومي", subject:"chemistry", subjectLabel:"الكيمياء", category:"school_stem", level:3, question:"ما الجسيم الذي يحمل شحنة سالبة داخل الذرة؟", options:["الإلكترون","البروتون","النيوترون","النواة"], answer:"الإلكترون", explanation:"الإلكترون سالب الشحنة، والبروتون موجب، والنيوترون متعادل.", imageUrl:makeSlideSvgDataUrl("تركيب الذرة","الكيمياء","#a855f7"), source:"user" },
+  { id:"EXT_CHM_M3_PRI_5", track:"school", grade:"m3", gradeLabel:"الصف الثالث المتوسط", curriculum:"private", curriculumLabel:"أهلي", subject:"chemistry", subjectLabel:"الكيمياء", category:"school_stem", level:3, question:"ما قيمة الرقم الهيدروجيني (pH) للماء النقي عند 25°C؟", options:["7","1","14","0"], answer:"7", explanation:"الماء النقي متعادل وقيمة pH له تساوي 7.", imageUrl:makeSlideSvgDataUrl("pH = 7","الأحماض والقواعد","#a855f7"), source:"user" },
+  { id:"EXT_CHM_H1_INT_6", track:"school", grade:"h1", gradeLabel:"الصف الأول الثانوي", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"chemistry", subjectLabel:"الكيمياء", category:"school_stem", level:4, question:"كم عدد مولات الماء في 36 جم من H2O؟ (الكتلة المولية = 18)", options:["2 مول","1 مول","3 مول","0.5 مول"], answer:"2 مول", explanation:"عدد المولات = الكتلة / الكتلة المولية = 36 / 18 = 2.", imageUrl:makeSlideSvgDataUrl("n = m / M","الحسابات الكيميائية","#a855f7"), source:"user" },
+  { id:"EXT_CHM_H2_GOV_7", track:"school", grade:"h2", gradeLabel:"الصف الثاني الثانوي", curriculum:"gov", curriculumLabel:"حكومي", subject:"chemistry", subjectLabel:"الكيمياء", category:"school_stem", level:4, question:"أي مجموعة في الجدول الدوري تضم الغازات النبيلة؟", options:["المجموعة 18","المجموعة 1","المجموعة 17","المجموعة 2"], answer:"المجموعة 18", explanation:"الغازات النبيلة تقع في أقصى يمين الجدول الدوري (المجموعة 18).", imageUrl:makeSlideSvgDataUrl("Group 18","الغازات النبيلة","#a855f7"), source:"user" },
+  { id:"EXT_CHM_H3_PRI_8", track:"school", grade:"h3", gradeLabel:"الصف الثالث الثانوي", curriculum:"private", curriculumLabel:"أهلي", subject:"chemistry", subjectLabel:"الكيمياء", category:"school_stem", level:4, question:"ما الصيغة العامة للألكانات؟", options:["CnH2n+2","CnH2n","CnH2n-2","CnHn"], answer:"CnH2n+2", explanation:"الألكانات هيدروكربونات مشبعة ذات روابط أحادية.", imageUrl:makeSlideSvgDataUrl("CnH2n+2","الكيمياء العضوية","#a855f7"), source:"user" },
+  { id:"EXT_CHM_H3_INT_9", track:"school", grade:"h3", gradeLabel:"الصف الثالث الثانوي", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"chemistry", subjectLabel:"الكيمياء", category:"school_stem", level:4, question:"في الخلايا الجلفانية، أين تحدث عملية الأكسدة؟", options:["عند المصعد (الأنود)","عند المهبط (الكاثود)","في الجسر الملحي","في المحلول فقط"], answer:"عند المصعد (الأنود)", explanation:"تحدث الأكسدة (فقد الإلكترونات) عند الأنود.", imageUrl:makeSlideSvgDataUrl("Anode = Oxidation","الكيمياء الكهربائية","#a855f7"), source:"user" },
+
+  { id:"EXT_BIO_P1_GOV_1", track:"school", grade:"p1", gradeLabel:"الصف الأول الابتدائي", curriculum:"gov", curriculumLabel:"حكومي", subject:"biology", subjectLabel:"الأحياء", category:"school_stem", level:1, question:"أي الحيوانات التالية يطير في السماء؟", options:["العصفور","الحوت","السلحفاة","الجمل"], answer:"العصفور", explanation:"العصفور من الطيور المزودة بأجنحة.", imageUrl:makeSlideSvgDataUrl("الطيور والتكيف","الأحياء • الأول الابتدائي","#22c55e"), source:"user" },
+  { id:"EXT_BIO_P4_PRI_2", track:"school", grade:"p4", gradeLabel:"الصف الرابع الابتدائي", curriculum:"private", curriculumLabel:"أهلي", subject:"biology", subjectLabel:"الأحياء", category:"school_stem", level:2, question:"أي عضو في جسم الإنسان يضخ الدم إلى جميع أنحاء الجسم؟", options:["القلب","الرئة","المعدة","الكلية"], answer:"القلب", explanation:"القلب هو المضخة الرئيسية للجهاز الدوري.", imageUrl:makeSlideSvgDataUrl("الجهاز الدوري","الأحياء","#22c55e"), source:"user" },
+  { id:"EXT_BIO_P6_INT_3", track:"school", grade:"p6", gradeLabel:"الصف السادس الابتدائي", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"biology", subjectLabel:"الأحياء", category:"school_stem", level:2, question:"ما العضية المسؤولة عن إنتاج الطاقة في الخلية؟", options:["الميتوكوندريا","الجدار الخلوي","الفجوة","الريبوسوم"], answer:"الميتوكوندريا", explanation:"تُعرف الميتوكوندريا بمركز الطاقة في الخلية.", imageUrl:makeSlideSvgDataUrl("Mitochondria","تركيب الخلية","#22c55e"), source:"user" },
+  { id:"EXT_BIO_M1_GOV_4", track:"school", grade:"m1", gradeLabel:"الصف الأول المتوسط", curriculum:"gov", curriculumLabel:"حكومي", subject:"biology", subjectLabel:"الأحياء", category:"school_stem", level:3, question:"ما الغاز الذي يمتصه النبات أثناء البناء الضوئي؟", options:["ثاني أكسيد الكربون","النيتروجين","الهيدروجين","الأوزون"], answer:"ثاني أكسيد الكربون", explanation:"يستخدم النبات CO2 والماء والضوء لإنتاج الجلوكوز والأكسجين.", imageUrl:makeSlideSvgDataUrl("CO2 -> O2","البناء الضوئي","#22c55e"), source:"user" },
+  { id:"EXT_BIO_M3_PRI_5", track:"school", grade:"m3", gradeLabel:"الصف الثالث المتوسط", curriculum:"private", curriculumLabel:"أهلي", subject:"biology", subjectLabel:"الأحياء", category:"school_stem", level:3, question:"ما اسم الخلايا المسؤولة عن نقل السيالات العصبية؟", options:["العصبونات","الصفائح الدموية","الخلايا الدهنية","الخلايا الطلائية"], answer:"العصبونات", explanation:"العصبونات هي الوحدة التركيبية والوظيفية للجهاز العصبي.", imageUrl:makeSlideSvgDataUrl("الجهاز العصبي","الأحياء","#22c55e"), source:"user" },
+  { id:"EXT_BIO_H1_INT_6", track:"school", grade:"h1", gradeLabel:"الصف الأول الثانوي", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"biology", subjectLabel:"الأحياء", category:"school_stem", level:4, question:"أي قاعدة نيتروجينية توجد في RNA ولا توجد في DNA؟", options:["اليوراسيل (U)","الثايمين (T)","الجوانين (G)","السيتوسين (C)"], answer:"اليوراسيل (U)", explanation:"يحل اليوراسيل محل الثايمين في الحمض النووي الريبي RNA.", imageUrl:makeSlideSvgDataUrl("DNA vs RNA","الوراثة الجزيئية","#22c55e"), source:"user" },
+  { id:"EXT_BIO_H2_GOV_7", track:"school", grade:"h2", gradeLabel:"الصف الثاني الثانوي", curriculum:"gov", curriculumLabel:"حكومي", subject:"biology", subjectLabel:"الأحياء", category:"school_stem", level:4, question:"ما اسم العملية التي ينتج عنها أربعة أمشاج أحادية المجموعة الكروموسومية؟", options:["الانقسام المنصف","الانقسام المتساوي","البلعمة","التخمر"], answer:"الانقسام المنصف", explanation:"ينتج الانقسام المنصف (الاختزالي) 4 خلايا جنسية (1n).", imageUrl:makeSlideSvgDataUrl("Meiosis (1n)","انقسام الخلايا","#22c55e"), source:"user" },
+  { id:"EXT_BIO_H3_PRI_8", track:"school", grade:"h3", gradeLabel:"الصف الثالث الثانوي", curriculum:"private", curriculumLabel:"أهلي", subject:"biology", subjectLabel:"الأحياء", category:"school_stem", level:4, question:"أي هرمون يفرزه البنكرياس لخفض مستوى الجلوكوز في الدم؟", options:["الأنسولين","الأدرينالين","الثايروكسين","الكورتيزول"], answer:"الأنسولين", explanation:"يساعد الأنسولين على إدخال الجلوكوز إلى الخلايا.", imageUrl:makeSlideSvgDataUrl("الاتزان الهرموني","علم وظائف الأعضاء","#22c55e"), source:"user" },
+  { id:"EXT_BIO_H3_INT_9", track:"school", grade:"h3", gradeLabel:"الصف الثالث الثانوي", curriculum:"intl", curriculumLabel:"عالمي (IB / IGCSE / SAT)", subject:"biology", subjectLabel:"الأحياء", category:"school_stem", level:4, question:"ما المرحلة الأولى من التنفس الخلوي التي تحدث في السيتوبلازم؟", options:["التحلل السكري","دورة كربس","سلسلة نقل الإلكترون","التخمر الكحولي"], answer:"التحلل السكري", explanation:"يتحلل الجلوكوز جزئياً في السيتوبلازم إلى بيروفات.", imageUrl:makeSlideSvgDataUrl("Glycolysis","التنفس الخلوي","#22c55e"), source:"user" }
+];
+
 function generateSchoolCurriculumBank(){
-  const bank = [];
+  const bank = [...EXTRA_STEM_CURRICULUM_QUESTIONS];
   const curricula = ['gov','private','intl'];
   const templates = {
     math: [
@@ -1102,7 +1132,7 @@ function buildBalancedQuestions(userQs=[]){
 }
 
 /* ============================================================
-   [9] تحميل/حفظ البيانات
+   [9] تحميل/حفظ البيانات والفلترة المتقدمة
    ============================================================ */
 function loadStore(){
   let saved=null;
@@ -1141,23 +1171,27 @@ function populateSchoolFilters(){
 function getFilteredPoolByMode(){
   const catFilter = document.getElementById('catSelect')?.value || 'all';
   const ageFilter = document.getElementById('ageSelect')?.value || 'all';
-  let pool = store.questions.filter(q=>{
+  const gradeVal = document.getElementById('gradeSelect')?.value || 'all';
+  const currVal = document.getElementById('curriculumSelect')?.value || 'all';
+  const subjVal = document.getElementById('subjectSelect')?.value || 'all';
+
+  return store.questions.filter(q=>{
     if(activeQuestionMode === 'school'){
       if(q.track !== 'school') return false;
-      const gradeVal = document.getElementById('gradeSelect')?.value || 'all';
-      const currVal = document.getElementById('curriculumSelect')?.value || 'all';
-      const subjVal = document.getElementById('subjectSelect')?.value || 'all';
-      if(gradeVal !== 'all' && q.grade !== gradeVal) return false;
       if(currVal !== 'all' && q.curriculum !== currVal) return false;
       if(subjVal !== 'all' && q.subject !== subjVal) return false;
+      if(gradeVal !== 'all'){
+        if(q.grade !== gradeVal && !(ageFilter !== 'all' && q.level === parseInt(ageFilter,10))) return false;
+      } else if(ageFilter !== 'all' && q.level !== parseInt(ageFilter,10)){
+        return false;
+      }
     } else {
       if(q.track === 'school') return false;
+      if(ageFilter !== 'all' && q.level !== parseInt(ageFilter,10)) return false;
     }
-    if(ageFilter !== 'all' && q.level !== parseInt(ageFilter,10)) return false;
     if(catFilter !== 'all' && q.category !== catFilter) return false;
     return true;
   });
-  return pool;
 }
 
 function rebuildRounds(){
@@ -1239,7 +1273,9 @@ function buildSlideDeck(){
     const g = document.getElementById('gradeSelect')?.value || 'all';
     const c = document.getElementById('curriculumSelect')?.value || 'all';
     const s = document.getElementById('subjectSelect')?.value || 'all';
-    if(g !== 'all') items = items.filter(q=>q.grade===g);
+    const lvl = document.getElementById('ageSelect')?.value || 'all';
+    if(g !== 'all') items = items.filter(q=>q.grade===g || (lvl !== 'all' && q.level === parseInt(lvl,10)));
+    else if(lvl !== 'all') items = items.filter(q=>q.level === parseInt(lvl,10));
     if(c !== 'all') items = items.filter(q=>q.curriculum===c);
     if(s !== 'all') items = items.filter(q=>q.subject===s);
   }
@@ -1260,9 +1296,11 @@ function renderSlide(){
   }
   const s = slideDeck[currentSlideIdx];
   document.getElementById('slideBadge').textContent = `شريحة ${currentSlideIdx+1} / ${slideDeck.length}`;
-  document.getElementById('slideCurriculumBadge').textContent = s.curriculumLabel || 'عام';
+  document.getElementById('slideCurriculumBadge').textContent = s.gradeLabel ? `${s.gradeLabel} • ${s.curriculumLabel||'عام'}` : (s.curriculumLabel || 'عام');
   document.getElementById('slideSubjectBadge').textContent = s.subjectLabel || store.categories[s.category] || 'عام';
-  document.getElementById('slideVisual').innerHTML = `<img src="${escapeHtml(s.imageUrl)}" alt="صورة الشريحة">`;
+  const fbMatch = String(s.imageUrl||'').match(/flags\/([a-z]{2})\.png/i);
+  const fbSrc = fbMatch ? `https://flagcdn.com/w320/${fbMatch[1].toLowerCase()}.png` : '';
+  document.getElementById('slideVisual').innerHTML = `<img src="${escapeHtml(s.imageUrl)}" alt="صورة الشريحة" onerror="${fbSrc?`if(!this.dataset.fb){this.dataset.fb=1;this.src='${fbSrc}';}else{this.style.display='none';}`:`this.style.display='none';`}">`;
   document.getElementById('slideQuestionText').textContent = s.question;
   const fb = document.getElementById('slideFeedbackBox');
   fb.className = 'feedback-box'; fb.textContent = '';
@@ -1274,6 +1312,7 @@ function renderSlide(){
     const btn = document.createElement('button');
     btn.className = 'option-btn';
     btn.innerHTML = `<span class="num">${letters[i]}</span><span>${escapeHtml(opt)}</span>`;
+    btn.dataset.value = opt;
     btn.onclick = ()=>{
       [...grid.querySelectorAll('.option-btn')].forEach(b=>{ if(b.dataset.value===s.answer) b.classList.add('correct'); });
       const ok = opt === s.answer;
@@ -1281,7 +1320,6 @@ function renderSlide(){
       fb.className = 'feedback-box show ' + (ok ? 'ok' : 'bad');
       fb.innerHTML = (ok ? '✅ إجابة صحيحة! ' : `❌ الإجابة الصحيحة: <b>${escapeHtml(s.answer)}</b>. `) + escapeHtml(s.explanation || '');
     };
-    btn.dataset.value = opt;
     grid.appendChild(btn);
   });
 
@@ -1703,7 +1741,12 @@ document.getElementById('modeTabSchool').onclick=()=>setMainTab('school');
 document.getElementById('modeTabOther').onclick=()=>setMainTab('general');
 document.getElementById('modeTabSlides').onclick=()=>setMainTab('slides');
 document.getElementById('btnOpenSlidesFromHome').onclick=()=>setMainTab('slides');
-document.getElementById('gradeSelect').onchange=rebuildRounds;
+document.getElementById('gradeSelect').onchange=()=>{
+  const gKey = document.getElementById('gradeSelect').value;
+  const gObj = SCHOOL_GRADES.find(x=>x.key===gKey);
+  if(gObj) document.getElementById('ageSelect').value = String(gObj.level);
+  rebuildRounds();
+};
 document.getElementById('curriculumSelect').onchange=rebuildRounds;
 document.getElementById('subjectSelect').onchange=rebuildRounds;
 document.getElementById('ageSelect').onchange=rebuildRounds;
