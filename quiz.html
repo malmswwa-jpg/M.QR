@@ -366,7 +366,7 @@
 <footer class="fixed-footer">
   <div class="fixed-footer-inner">
     <span>🎯 تحدي المعرفة — رأس وذيل مثبتان • أوفلاين + سحابة</span>
-    <span id="footerBundleStatus">ملف الأسئلة المنفصل: questions-bank-bundle.json</span>
+    <span id="footerBundleStatus">ملف الأسئلة المنفصل: code-SCHOOLE.json</span>
   </div>
 </footer>
 
@@ -650,7 +650,7 @@
       <div class="tab-pane" id="tab-settings">
         <div class="btn-row" style="margin-bottom:16px;">
           <button id="btnSyncNow" class="btn-primary">☁️ مزامنة الآن</button>
-          <button id="btnReloadBundle" class="btn-warning">📥 إعادة تحميل ملف الأسئلة المنفصل</button>
+          <button id="btnReloadBundle" class="btn-warning">📥 إعادة تحميل code-SCHOOLE.json</button>
         </div>
         <h4 style="margin:0 0 10px;">📁 إدارة التصنيفات (إضافة / تعديل / حذف)</h4>
         <div id="categoriesList"></div>
@@ -674,7 +674,8 @@
 const STORAGE_KEY = 'quizSystemV24';
 const LEGACY_STORAGE_KEYS = ['quizSystemV23','quizSystemV22','quizSystemV21','quizSystemV20','quizSystemV19','quizSystemV18','quizSystemV6'];
 const FIREBASE_URL = 'https://different-questions-default-rtdb.firebaseio.com/';
-const EXTERNAL_QUESTIONS_BUNDLE_URL = './questions-bank-bundle.json';
+const EXTERNAL_QUESTIONS_BUNDLE_URL = './code-SCHOOLE.json';
+const FALLBACK_QUESTIONS_BUNDLE_URL = './questions-bank-bundle.json';
 const SOUND_STORE_KEY = 'quizCustomSoundsV2';
 const SOUND_PREFS_KEY = 'quizSoundPrefsV2';
 const PENDING_ATTEMPTS_KEY = 'quizPendingAttemptsV1';
@@ -1087,26 +1088,29 @@ function collectLegacyUserQuestions(){
    ============================================================ */
 async function loadExternalBundleFromFile(showToastMsg=false){
   const statusEl = document.getElementById('footerBundleStatus');
-  try{
-    const res = await fetch(EXTERNAL_QUESTIONS_BUNDLE_URL, { cache:'no-store' });
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    const data = await res.json();
-    if(data && data.categories && typeof data.categories === 'object'){
-      Object.assign(store.categories, data.categories);
-    }
-    const parsed = validateAndNormalizeImportedQuestions(data);
-    externalBundleQuestions = parsed;
-    store.questions = buildBalancedQuestions(store.userQuestions);
-    saveStore();
-    rebuildRounds();
-    if(statusEl) statusEl.textContent = `ملف الأسئلة المنفصل: متصل (${parsed.length} سؤال)`;
-    if(showToastMsg) toast(`📥 تم تحميل ${parsed.length} سؤالاً من الملف المنفصل`,'success');
-    return true;
-  }catch(e){
-    if(statusEl) statusEl.textContent = 'ملف الأسئلة المنفصل: وضع أوفلاين / احتياطي';
-    if(showToastMsg) toast('📴 تعذّر قراءة questions-bank-bundle.json — يعمل بالبنك المحلي','warn');
-    return false;
+  const candidates = [EXTERNAL_QUESTIONS_BUNDLE_URL, FALLBACK_QUESTIONS_BUNDLE_URL];
+  for(const url of candidates){
+    try{
+      const res = await fetch(url, { cache:'no-store' });
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const data = await res.json();
+      if(data && data.categories && typeof data.categories === 'object'){
+        Object.assign(store.categories, data.categories);
+      }
+      const parsed = validateAndNormalizeImportedQuestions(data);
+      externalBundleQuestions = parsed;
+      store.questions = buildBalancedQuestions(store.userQuestions);
+      saveStore();
+      rebuildRounds();
+      const label = url.replace(/^\.\//,'');
+      if(statusEl) statusEl.textContent = `ملف الأسئلة المنفصل: ${label} (${parsed.length} سؤال)`;
+      if(showToastMsg) toast(`📥 تم تحميل ${parsed.length} سؤالاً من ${label}`,'success');
+      return true;
+    }catch(e){}
   }
+  if(statusEl) statusEl.textContent = 'ملف الأسئلة المنفصل: code-SCHOOLE.json (وضع أوفلاين / احتياطي)';
+  if(showToastMsg) toast('📴 تعذّر قراءة code-SCHOOLE.json — يعمل بالبنك المحلي','warn');
+  return false;
 }
 
 function generateMathTablesBank(){
