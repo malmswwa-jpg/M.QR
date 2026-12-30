@@ -25,6 +25,7 @@
   .pill b{color:var(--primary);}
   .net-pill.online{border-color:#16a34a;color:#bbf7d0;}
   .net-pill.offline{border-color:#d97706;color:#fde68a;}
+  .count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#ef4444;color:#fff;font-size:11px;font-weight:bold;line-height:1;}
   .mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;width:100%;}
   @media(max-width:700px){.mode-tabs{grid-template-columns:1fr;}}
   .mode-tab-btn{background:var(--card);border:2px solid var(--border);color:var(--text);padding:14px 18px;border-radius:14px;font-weight:bold;font-size:15px;width:100%;}
@@ -102,7 +103,7 @@
   .modal-head{flex:0 0 auto;background:var(--card);padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;}
   .modal-head h3{margin:0;font-size:17px;}
   .admin-tabs{flex:0 0 auto;display:flex;align-items:stretch;border-bottom:2px solid var(--border);background:#0b1220;padding:0 8px;overflow-x:auto;overflow-y:hidden;min-height:46px;}
-  .admin-tabs button{flex:0 0 auto;background:transparent;color:var(--muted);border:none;padding:12px 16px;font-weight:bold;font-size:13px;border-bottom:3px solid transparent;white-space:nowrap;}
+  .admin-tabs button{flex:0 0 auto;background:transparent;color:var(--muted);border:none;padding:12px 16px;font-weight:bold;font-size:13px;border-bottom:3px solid transparent;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;}
   .admin-tabs button.active{color:var(--primary);border-bottom-color:var(--primary);}
   .admin-body{flex:1 1 auto;min-height:0;padding:16px;overflow-y:auto;}
   .tab-pane{display:none;}
@@ -274,7 +275,7 @@
         <span id="userRole" class="role-tag">---</span>
       </span>
       <button id="btnLogout" class="btn-ghost" style="padding:8px 14px;font-size:13px;">🚪 خروج</button>
-      <button id="btnAdmin" class="btn-warning" style="padding:8px 14px;font-size:13px;">⚙️ إدارة الأسئلة</button>
+      <button id="btnAdmin" class="btn-warning" style="padding:8px 14px;font-size:13px;">⚙️ إدارة الأسئلة <span id="adminRegBadge" class="count-badge hidden">0</span></button>
     </div>
   </div>
 
@@ -415,7 +416,7 @@
       <button data-tab="add">➕ إضافة / تعديل</button>
       <button data-tab="bulk">📥 استيراد / تصدير</button>
       <button data-tab="cloud">☁️ نتائج اللاعبين</button>
-      <button data-tab="users">👥 المستخدمون</button>
+      <button id="usersTabBtn" data-tab="users">👥 المستخدمون <span id="usersTabRegBadge" class="count-badge hidden">0</span></button>
       <button data-tab="devices">📱 الأجهزة</button>
       <button data-tab="sound">🔊 الصوت</button>
       <button data-tab="settings">🔧 إعدادات</button>
@@ -558,7 +559,7 @@
 
       <div class="tab-pane" id="tab-users">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-          <h4 style="margin:0;">⏳ طلبات تسجيل المستخدمين بانتظار موافقة المدير</h4>
+          <h4 style="margin:0;">⏳ طلبات تسجيل المستخدمين بانتظار موافقة المدير (<b id="regPendingCount">0</b>)</h4>
           <button type="button" id="btnRefreshRegRequests" class="btn-ghost" style="padding:7px 12px;font-size:12px;">🔄 تحديث الطلبات</button>
         </div>
         <div id="regRequestsList" style="margin-bottom:20px;"></div>
@@ -861,9 +862,30 @@ function renderRoundChips(){const grid=document.getElementById('roundsGrid');if(
 function refreshCategorySelects(){const counts={};store.questions.forEach(q=>{counts[q.category]=(counts[q.category]||0)+1;});const opts=Object.entries(store.categories).map(([k,v])=>'<option value="'+k+'">'+escapeHtml(v)+' ('+(counts[k]||0).toLocaleString('en-US')+')</option>').join('');['catSelect','listCategory'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const cur=el.value;el.innerHTML='<option value="all">جميع الأنواع ('+store.questions.length.toLocaleString('en-US')+')</option>'+opts;if(cur&&[...el.options].some(o=>o.value===cur))el.value=cur;});['bulkCategory','addCategory','importDefaultCat'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const cur=el.value;el.innerHTML=(id==='bulkCategory'?'<option value="">-- تصنيف --</option>':'')+opts;if(cur&&[...el.options].some(o=>o.value===cur))el.value=cur;});}
 function setMainTab(tabName){activeQuestionMode=tabName==='general'?'general':'school';document.getElementById('modeTabSchool').classList.toggle('active',activeQuestionMode==='school');document.getElementById('modeTabOther').classList.toggle('active',activeQuestionMode==='general');document.getElementById('schoolFiltersBox').classList.toggle('hidden',activeQuestionMode!=='school');document.getElementById('generalFiltersBox').classList.toggle('hidden',activeQuestionMode!=='general');const title=document.getElementById('homeTitle'),sub=document.getElementById('homeSubtitle');if(activeQuestionMode==='school'){title.textContent='🏫 الأسئلة المدرسية';sub.textContent='فلترة حسب الصف الدراسي، المادة، نوع المدرسة، وعدد الأسئلة';}else{title.textContent='🌐 الأسئلة العامة';sub.textContent='فلترة حسب العمر، نوع السؤال، وعدد الأسئلة';}document.getElementById('quizPanel').classList.add('hidden');document.getElementById('resultPanel').classList.add('hidden');document.getElementById('homePanel').classList.remove('hidden');rebuildRounds();}
 
-/* طلبات تسجيل المستخدمين وموافقة المدير */
-function loadLocalRegRequests(){try{registrationRequests=JSON.parse(localStorage.getItem(REG_REQUESTS_KEY)||'[]')||[];}catch(e){registrationRequests=[];}}
-function saveLocalRegRequests(){try{localStorage.setItem(REG_REQUESTS_KEY,JSON.stringify(registrationRequests));}catch(e){}}
+/* طلبات تسجيل المستخدمين وموافقة المدير + العدادات */
+function getPendingRegCount(){
+  return registrationRequests.filter(r=>r && r.status==='pending').length;
+}
+function updatePendingRegBadges(){
+  const count = getPendingRegCount();
+  const showAdminBadge = !!(canManageUsers() && count > 0);
+  const adminBadge = document.getElementById('adminRegBadge');
+  if(adminBadge){
+    adminBadge.textContent = String(count);
+    adminBadge.classList.toggle('hidden', !showAdminBadge);
+  }
+  const usersTabBadge = document.getElementById('usersTabRegBadge');
+  if(usersTabBadge){
+    usersTabBadge.textContent = String(count);
+    usersTabBadge.classList.toggle('hidden', !(canManageUsers() && count > 0));
+  }
+  const regCountEl = document.getElementById('regPendingCount');
+  if(regCountEl){
+    regCountEl.textContent = String(count);
+  }
+}
+function loadLocalRegRequests(){try{registrationRequests=(JSON.parse(localStorage.getItem(REG_REQUESTS_KEY)||'[]')||[]).filter(r=>r&&r.status==='pending');}catch(e){registrationRequests=[];}updatePendingRegBadges();}
+function saveLocalRegRequests(){try{localStorage.setItem(REG_REQUESTS_KEY,JSON.stringify(registrationRequests));}catch(e){}updatePendingRegBadges();}
 async function fetchRegistrationRequests(){
   loadLocalRegRequests();
   const data = await cloudFetch('/registrationRequests.json');
@@ -896,6 +918,7 @@ async function submitRegistrationRequest(){
   toast(ok ? '📨 تم إرسال طلبك للمدير للموافقة عليه' : '📴 حُفظ طلبك محلياً وسيُرفع عند الاتصال', ok?'success':'warn');
 }
 function renderRegistrationRequests(){
+  updatePendingRegBadges();
   const box = document.getElementById('regRequestsList');
   if(!box) return;
   const pending = registrationRequests.filter(r=>r.status==='pending');
@@ -922,7 +945,7 @@ async function approveRegistration(reqId){
     saveStore();
     await syncUsersToCloud();
   }
-  req.status = 'approved';
+  registrationRequests = registrationRequests.filter(r=>r.reqId!==reqId);
   saveLocalRegRequests();
   await cloudFetch('/registrationRequests/'+reqId+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'approved',approvedAt:Date.now()})});
   renderUsers(); renderRegistrationRequests();
@@ -930,8 +953,6 @@ async function approveRegistration(reqId){
 }
 async function rejectRegistration(reqId){
   if(!canManageUsers()) return toast('غير مصرح','error');
-  const req = registrationRequests.find(r=>r.reqId===reqId);
-  if(req) req.status = 'rejected';
   registrationRequests = registrationRequests.filter(r=>r.reqId!==reqId);
   saveLocalRegRequests();
   await cloudFetch('/registrationRequests/'+reqId+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'rejected',rejectedAt:Date.now()})});
@@ -950,7 +971,6 @@ function switchAuthMode(mode){
   document.getElementById('loginError').textContent = '';
 }
 
-/* الصوت والسحابة والاختبار */
 function getSoundStore(){try{return JSON.parse(localStorage.getItem(SOUND_STORE_KEY))||{};}catch(e){return{};}}
 function saveSoundStore(obj){try{localStorage.setItem(SOUND_STORE_KEY,JSON.stringify(obj));return true;}catch(e){toast('❌ حجم الصوت كبير على التخزين المحلي','error');return false;}}
 function getSoundPrefs(){try{return JSON.parse(localStorage.getItem(SOUND_PREFS_KEY))||{answerEnabled:false,speakAfter:true};}catch(e){return{answerEnabled:false,speakAfter:true};}}
@@ -988,8 +1008,8 @@ const confettiCanvas=document.getElementById('confettiCanvas'),cctx=confettiCanv
 async function fetchUsersFromCloud(){const d=await cloudFetch('/users.json');if(!d)return null;if(Array.isArray(d)&&d.length)return d;if(typeof d==='object'){const arr=Object.values(d).filter(u=>u&&u.username);if(arr.length)return arr;}return null;}
 async function syncUsersToCloud(){await cloudFetch('/users.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(store.users)});}
 async function handleLogin(){const username=document.getElementById('loginUsername').value.trim().toLowerCase(),password=document.getElementById('loginPassword').value,errEl=document.getElementById('loginError');if(!username||!password){errEl.textContent='⚠️ أدخل اسم المستخدم وكلمة المرور';return;}const cu=await fetchUsersFromCloud();if(cu&&cu.length){store.users=cu;saveStore();}let user=store.users.find(u=>String(u.username||'').trim().toLowerCase()===username&&u.password===password);if(!user){const def=DEFAULT_USERS.find(u=>u.username.toLowerCase()===username&&u.password===password);if(def){user={...def};store.users.push(user);saveStore();}}if(!user){errEl.textContent='❌ اسم المستخدم أو كلمة المرور غير صحيحة أو بانتظار موافقة المدير';return;}currentUser=user;localStorage.setItem('currentUserId',user.id);errEl.textContent='';enterApp();}
-function enterApp(){document.body.classList.remove('not-logged-in');const badge=document.getElementById('userBadge'),roleInfo=ROLES[currentUser.role]||{name:currentUser.role};document.getElementById('userName').textContent=currentUser.displayName||currentUser.username;document.getElementById('userRole').textContent=roleInfo.name;badge.className='user-chip role-'+currentUser.role;document.getElementById('btnAdmin').style.display=canAccessAdmin()?'':'none';document.querySelectorAll('.admin-tabs button').forEach(b=>{if(['settings','users','cloud','sound','devices'].includes(b.dataset.tab))b.style.display=canManageUsers()?'':'none';});rebuildRounds();refreshSoundTabUI();updateNetworkUI();document.getElementById('bestScore').textContent=localStorage.getItem('quizBest')||'0';toast('👋 مرحباً '+(currentUser.displayName||currentUser.username),'success');}
-function handleLogout(){if(!confirm('تسجيل الخروج؟'))return;stopQuestionTimer();if('speechSynthesis'in window)window.speechSynthesis.cancel();if(activeAudioEl){activeAudioEl.pause();activeAudioEl=null;}currentUser=null;localStorage.removeItem('currentUserId');document.body.classList.add('not-logged-in');document.getElementById('adminModal').classList.remove('open');document.getElementById('quizPanel').classList.add('hidden');document.getElementById('resultPanel').classList.add('hidden');document.getElementById('homePanel').classList.remove('hidden');}
+function enterApp(){document.body.classList.remove('not-logged-in');const badge=document.getElementById('userBadge'),roleInfo=ROLES[currentUser.role]||{name:currentUser.role};document.getElementById('userName').textContent=currentUser.displayName||currentUser.username;document.getElementById('userRole').textContent=roleInfo.name;badge.className='user-chip role-'+currentUser.role;document.getElementById('btnAdmin').style.display=canAccessAdmin()?'':'none';document.querySelectorAll('.admin-tabs button').forEach(b=>{if(['settings','users','cloud','sound','devices'].includes(b.dataset.tab))b.style.display=canManageUsers()?'':'none';});updatePendingRegBadges();rebuildRounds();refreshSoundTabUI();updateNetworkUI();document.getElementById('bestScore').textContent=localStorage.getItem('quizBest')||'0';toast('👋 مرحباً '+(currentUser.displayName||currentUser.username),'success');}
+function handleLogout(){if(!confirm('تسجيل الخروج؟'))return;stopQuestionTimer();if('speechSynthesis'in window)window.speechSynthesis.cancel();if(activeAudioEl){activeAudioEl.pause();activeAudioEl=null;}currentUser=null;localStorage.removeItem('currentUserId');updatePendingRegBadges();document.body.classList.add('not-logged-in');document.getElementById('adminModal').classList.remove('open');document.getElementById('quizPanel').classList.add('hidden');document.getElementById('resultPanel').classList.add('hidden');document.getElementById('homePanel').classList.remove('hidden');}
 function getFilteredQuestions(){const search=(document.getElementById('listSearch').value||'').trim().toLowerCase(),cat=document.getElementById('listCategory').value,lvl=document.getElementById('listLevel').value,src=document.getElementById('listSource').value;return store.questions.filter(q=>{if(cat!=='all'&&q.category!==cat)return false;if(lvl!=='all'&&q.level!==parseInt(lvl,10))return false;if(src!=='all'&&q.source!==src)return false;if(search&&!(q.question+' '+q.answer).toLowerCase().includes(search))return false;return true;});}
 function updateBulkBar(){const bar=document.getElementById('bulkBar');if(!bar)return;if(selectedIds.size>0){bar.classList.add('show');document.getElementById('selectedCount').textContent=selectedIds.size+' محدد';}else{bar.classList.remove('show');}}
 function renderList(){const filtered=getFilteredQuestions(),total=filtered.length,maxPage=Math.max(0,Math.ceil(total/LIST_PAGE_SIZE)-1);if(listPage>maxPage)listPage=maxPage;if(listPage<0)listPage=0;const slice=filtered.slice(listPage*LIST_PAGE_SIZE,(listPage+1)*LIST_PAGE_SIZE);document.getElementById('listStats').textContent='عرض '+slice.length+' من '+total.toLocaleString('en-US')+' سؤال';document.getElementById('pageInfo').textContent='صفحة '+(listPage+1)+' / '+(maxPage+1);document.getElementById('pagePrev').disabled=listPage===0;document.getElementById('pageNext').disabled=listPage>=maxPage;const lvlNames={1:'سهل',2:'متوسط',3:'صعب',4:'متفوق'},srcNames={builtin:'أساسي',school:'مدرسي',math:'رياضيات',ext:'موازنة معرفية',user:'مستخدم'};const list=document.getElementById('qList');list.innerHTML=slice.map(q=>'<div class="q-row"><input type="checkbox" class="q-check" data-id="'+q.id+'" '+(selectedIds.has(q.id)?'checked':'')+'><div><div class="q-title">'+escapeHtml(q.question)+(q.imageCloudKey?' <span style="color:#22c55e;font-size:11px;">☁️🖼️</span>':(q.imageUrl?' <span style="color:#38bdf8;font-size:11px;">🖼️</span>':''))+'</div><div class="q-meta"><span class="chip lvl-'+q.level+'">'+lvlNames[q.level]+'</span><span class="chip">'+escapeHtml(q.subjectLabel||store.categories[q.category]||q.category)+'</span><span class="chip src-'+q.source+'">'+(srcNames[q.source]||q.source)+'</span><span style="color:#86efac;">✅ '+escapeHtml(q.answer)+'</span></div></div><div class="q-actions"><button class="btn-primary" onclick="openEdit(\''+q.id+'\')">✏️</button><button class="btn-danger" onclick="deleteQ(\''+q.id+'\')">🗑️</button></div></div>').join('');list.querySelectorAll('.q-check').forEach(cb=>{cb.onchange=()=>{if(cb.checked)selectedIds.add(cb.dataset.id);else selectedIds.delete(cb.dataset.id);updateBulkBar();};});updateBulkBar();}
