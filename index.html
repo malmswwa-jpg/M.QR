@@ -15,30 +15,33 @@
     --sticky-h1:0px; --sticky-h2:0px;
   }
   *{box-sizing:border-box;}
-  body{margin:0; font-family:"Amiri","Traditional Arabic",Tahoma,Arial,sans-serif;
+  html,body{margin:0;padding:0;width:100%;max-width:100%;}
+  body{font-family:"Amiri","Traditional Arabic",Tahoma,Arial,sans-serif;
     background:radial-gradient(circle at top,#18302c,var(--bg) 70%);
-    color:var(--text); min-height:100vh; padding:18px 18px 86px;}
-  .app{max-width:1100px; margin:0 auto;}
+    color:var(--text); min-height:100vh; padding:12px 12px 82px;}
+  .app{width:100%;max-width:100%;margin:0 auto;}
   .hidden{display:none !important;}
   .header{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
-    border:1px solid var(--border); border-radius:20px; padding:14px 20px; margin-bottom:14px;
+    border:1px solid var(--border); border-radius:18px; padding:12px 18px; margin-bottom:12px;
     box-shadow:0 14px 36px rgba(0,0,0,.35); position:sticky; top:0; z-index:40;
-    background:rgba(19,34,32,.97); backdrop-filter:blur(8px);}
-  .header h1{margin:0; font-size:23px; color:var(--accent);}
+    background:rgba(19,34,32,.97); backdrop-filter:blur(8px); width:100%;}
+  .header-brand{display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .header h1{margin:0; font-size:23px; color:var(--accent); white-space:nowrap;}
   .header small{color:var(--muted); font-family:Tahoma,sans-serif; font-size:12px; display:block;}
   .header-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-family:Tahoma,sans-serif; font-size:12px;}
-  .role-pill{background:rgba(200,164,93,.15); color:var(--accent); border:1px solid var(--border); padding:5px 11px; border-radius:999px; font-weight:bold;}
-  .section-tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px; font-family:Tahoma,sans-serif;}
+  .role-pill{background:rgba(200,164,93,.15); color:var(--accent); border:1px solid var(--border); padding:5px 11px; border-radius:999px; font-weight:bold; white-space:nowrap;}
+  .count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#ef4444;color:#fff;font-size:11px;font-weight:bold;line-height:1;}
+  .section-tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:12px; font-family:Tahoma,sans-serif; width:100%;}
   @media(max-width:640px){ .section-tabs{grid-template-columns:1fr;} }
-  .section-tab-btn{min-height:44px; border-radius:14px; font-weight:bold; font-size:13.5px; background:var(--surface); border:1px solid var(--border);}
+  .section-tab-btn{min-height:46px; border-radius:14px; font-weight:bold; font-size:14px; background:var(--surface); border:1px solid var(--border); width:100%;}
   .section-tab-btn.active{background:linear-gradient(135deg,var(--accent2),#176b58); color:#fff; border-color:transparent; box-shadow:0 8px 20px rgba(45,166,138,.28);}
   .search-bar{display:flex; gap:8px; align-items:center; border:1px solid var(--border); border-radius:16px;
-    padding:10px 14px; margin-bottom:14px; font-family:Tahoma,sans-serif; font-size:13px;
-    position:sticky; top:var(--sticky-h1); z-index:35; background:rgba(19,34,32,.97); backdrop-filter:blur(8px);}
+    padding:10px 14px; margin-bottom:12px; font-family:Tahoma,sans-serif; font-size:13px;
+    position:sticky; top:var(--sticky-h1); z-index:35; background:rgba(19,34,32,.97); backdrop-filter:blur(8px); width:100%;}
   .search-bar input{flex:1; min-width:180px;}
   .controls-bar{display:flex; gap:12px; flex-wrap:wrap; align-items:center; background:var(--surface);
-    border:1px solid var(--border); border-radius:16px; padding:12px 16px; margin-bottom:16px;
-    font-family:Tahoma,sans-serif; font-size:13px;}
+    border:1px solid var(--border); border-radius:16px; padding:12px 16px; margin-bottom:14px;
+    font-family:Tahoma,sans-serif; font-size:13px; width:100%;}
   .app > .controls-bar{position:sticky; top:var(--sticky-h2); z-index:30;
     background:rgba(19,34,32,.97); backdrop-filter:blur(8px); box-shadow:0 10px 24px rgba(0,0,0,.35);}
   .controls-bar label{display:flex; align-items:center; gap:8px; flex:1 1 260px; min-width:240px;}
@@ -46,7 +49,7 @@
     font-family:Tahoma,sans-serif; border-radius:12px; border:1px solid var(--border);
     background:var(--surface2); color:var(--text); padding:9px 13px; font-size:13px;}
   select{cursor:pointer;}
-  .controls-bar select{width:100%; max-width:440px;}
+  .controls-bar select{width:100%; max-width:520px;}
   input,textarea{cursor:text;}
   button{font-family:Tahoma,sans-serif; border-radius:12px; border:1px solid var(--border);
     background:var(--surface2); color:var(--text);
@@ -63,11 +66,11 @@
   .legend{display:flex; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-right:auto;}
   .legend span i{font-style:normal; font-weight:bold; padding:0 3px;}
   .card{background:linear-gradient(180deg,rgba(23,41,38,.96),rgba(14,26,24,.98));
-    border:1px solid var(--border); border-radius:24px; padding:24px;
-    box-shadow:0 20px 50px rgba(0,0,0,.4); margin-bottom:16px;}
+    border:1px solid var(--border); border-radius:22px; padding:24px;
+    box-shadow:0 20px 50px rgba(0,0,0,.4); margin-bottom:16px; width:100%;}
   .meta-row{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; font-family:Tahoma,sans-serif; font-size:12px; color:var(--muted);}
   .chapter-badge{background:rgba(200,164,93,.14); color:var(--accent); border:1px solid var(--border); padding:4px 12px; border-radius:999px; font-weight:bold;}
-  .dhikr-row{display:grid; grid-template-columns:210px minmax(0,1fr); gap:18px; align-items:center; margin-bottom:16px;}
+  .dhikr-row{display:grid; grid-template-columns:220px minmax(0,1fr); gap:18px; align-items:center; margin-bottom:16px;}
   @media(max-width:700px){ .dhikr-row{grid-template-columns:1fr;} }
   .tasbeeh-side{display:flex; flex-direction:column; align-items:center; gap:8px;
     background:rgba(9,17,16,.65); border:1px solid var(--border); border-radius:20px; padding:14px 10px;}
@@ -93,10 +96,10 @@
   .comment-box{background:rgba(15,29,27,.75); border-right:4px solid var(--accent2); padding:11px 16px; border-radius:12px; font-family:Tahoma,sans-serif; font-size:13px; color:#cbe8e1; margin-bottom:18px; line-height:1.7; white-space:pre-line;}
   .nav-row{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-family:Tahoma,sans-serif;}
   .page-footer{position:fixed; left:0; right:0; bottom:0; z-index:45; background:rgba(19,34,32,.97); backdrop-filter:blur(8px); border-top:1px solid var(--border); padding:10px 18px; font-family:Tahoma,sans-serif; font-size:12px; color:var(--muted);}
-  .page-footer-inner{max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;}
-  .modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; align-items:center; justify-content:center; padding:16px; z-index:120; font-family:Tahoma,sans-serif;}
+  .page-footer-inner{width:100%;max-width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.76); display:none; align-items:center; justify-content:center; padding:0; z-index:120; font-family:Tahoma,sans-serif;}
   .modal-backdrop.open{display:flex;}
-  .modal{width:min(920px,96vw); height:90vh; max-height:90vh; display:flex; flex-direction:column; overflow:hidden; background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:0; box-shadow:0 24px 60px rgba(0,0,0,.55);}
+  .modal{width:100vw; height:100vh; max-width:100vw; max-height:100vh; display:flex; flex-direction:column; overflow:hidden; background:var(--surface); border:none; border-radius:0; padding:0; box-shadow:0 24px 60px rgba(0,0,0,.55);}
   .modal-head{flex:0 0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--surface); padding:14px 20px; border-bottom:1px solid var(--border);}
   .modal-head h3{margin:0; font-size:17px; color:var(--accent);}
   .tabs{flex:0 0 auto; display:flex; gap:6px; flex-wrap:wrap; background:var(--surface); padding:8px 20px 10px; border-bottom:1px solid var(--border);}
@@ -114,6 +117,8 @@
   audio{width:100%; margin-top:10px; display:none;}
   .err{color:#fca5a5; font-size:12px; min-height:18px; margin-bottom:8px;}
   .info-note{color:var(--accent); font-size:12px; margin-top:6px; min-height:18px;}
+  .auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+  .auth-switch button.active{background:linear-gradient(135deg,var(--accent2),#176b58);color:#fff;border-color:transparent;}
   .rec-prompt-card{background:rgba(9,17,16,.85); border:2px solid var(--accent); border-radius:16px; padding:16px; margin-bottom:14px;}
   .rec-prompt-card.recording{border-color:#ef4444; box-shadow:0 0 0 3px rgba(239,68,68,.22);}
   .rec-prompt-top{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; font-size:12px; color:var(--muted);}
@@ -145,16 +150,18 @@
 
 <div class="app">
   <div class="header" id="mainHeader">
-    <div>
-      <h1>📿 الموسوعة التفاعلية</h1>
-      <small id="countSummary">حصن المسلم • الأصول الثلاثة • أحكام التجويد</small>
+    <div class="header-brand">
+      <div>
+        <h1>📿 الموسوعة التفاعلية</h1>
+        <small id="countSummary">حصن المسلم • الأصول الثلاثة • أحكام التجويد</small>
+      </div>
+      <a href="./quiz.html" style="padding:8px 14px;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;border-radius:12px;text-decoration:none;font-weight:bold;font-family:Tahoma,sans-serif;font-size:13px;display:inline-flex;align-items:center;gap:6px;">🎯 تحدي المعرفة</a>
     </div>
     <div class="header-actions">
       <span id="roleBadge" class="role-pill">زائر</span>
       <span id="offlineBadge" class="role-pill">متصل</span>
       <button id="autoAdvanceBtn" class="toggle-pill active">انتقال تلقائي: نعم</button>
-      <a href="./quiz.html" style="padding:8px 14px;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;border-radius:12px;text-decoration:none;font-weight:bold;font-family:Tahoma,sans-serif;font-size:13px;display:inline-flex;align-items:center;gap:6px;">🎯 تحدي المعرفة</a>
-      <button id="openSettingsBtn" class="gold hidden">⚙️ الإعدادات والتعديل</button>
+      <button id="openSettingsBtn" class="gold hidden">⚙️ الإعدادات والتعديل <span id="settingsRegBadge" class="count-badge hidden">0</span></button>
       <button id="openLoginBtn" class="primary">دخول</button>
       <button id="logoutBtn" class="mini danger hidden">خروج</button>
     </div>
@@ -234,28 +241,60 @@
 </footer>
 
 <div id="loginModal" class="modal-backdrop">
-  <div class="modal" style="max-width:420px; height:auto; max-height:88vh;">
+  <div class="modal" style="max-width:520px; height:auto; max-height:92vh; border-radius:20px; border:1px solid var(--border);">
     <div class="modal-head">
-      <h3>🔐 تسجيل الدخول</h3>
+      <h3>🔐 تسجيل الدخول وطلب حساب</h3>
       <button id="closeLoginBtn" class="mini">✖</button>
     </div>
     <div class="modal-body">
-      <div class="field">
-        <label>اسم المستخدم</label>
-        <input id="loginUser" type="text" placeholder="admin أو editor" autocomplete="username">
+      <div class="auth-switch">
+        <button type="button" id="authTabLogin" class="active">تسجيل الدخول</button>
+        <button type="button" id="authTabRegister">طلب حساب جديد</button>
       </div>
-      <div class="field">
-        <label>كلمة المرور</label>
-        <div class="pw-wrap">
-          <input id="loginPass" type="password" placeholder="••••" autocomplete="current-password">
-          <button type="button" id="toggleLoginPassBtn" class="pw-eye">👁️</button>
+      <div id="loginFormBox">
+        <div class="field">
+          <label>اسم المستخدم</label>
+          <input id="loginUser" type="text" placeholder="admin أو editor" autocomplete="username">
         </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <div class="pw-wrap">
+            <input id="loginPass" type="password" placeholder="••••" autocomplete="current-password">
+            <button type="button" id="toggleLoginPassBtn" class="pw-eye">👁️</button>
+          </div>
+        </div>
+        <button id="loginSubmitBtn" class="primary" style="width:100%;">دخول</button>
+      </div>
+      <div id="registerFormBox" class="hidden">
+        <div class="field">
+          <label>الاسم المعروض *</label>
+          <input id="regLabel" type="text" placeholder="مثال: محمد طه">
+        </div>
+        <div class="field">
+          <label>اسم المستخدم *</label>
+          <input id="regUsername" type="text" placeholder="مثال: editor2">
+        </div>
+        <div class="field">
+          <label>كلمة المرور *</label>
+          <input id="regPassword" type="password" placeholder="••••">
+        </div>
+        <div class="field">
+          <label>الصلاحية المطلوبة</label>
+          <select id="regRole">
+            <option value="editor">محرر</option>
+            <option value="user">مستخدم</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ملاحظة للمدير (اختياري)</label>
+          <input id="regNote" type="text" placeholder="الجهة أو سبب الطلب">
+        </div>
+        <button id="regSubmitBtn" class="gold" style="width:100%;">📨 إرسال البيانات لموافقة المدير</button>
       </div>
       <div id="loginError" class="err"></div>
-      <button id="loginSubmitBtn" class="primary" style="width:100%;">دخول</button>
     </div>
     <div class="modal-footer">
-      <span>صلاحيات الدخول المحلية والسحابية</span>
+      <span>تُراجع الطلبات وتُعتمد من المدير (admin)</span>
       <button type="button" class="mini" onclick="document.getElementById('closeLoginBtn').click()">إغلاق</button>
     </div>
   </div>
@@ -271,7 +310,7 @@
       <button class="active" data-pane="tabsPane">📁 التبويبات</button>
       <button data-pane="dhikrPane">📖 المحتوى</button>
       <button data-pane="audioPane">🎙️ الأصوات</button>
-      <button id="usersTabBtn" data-pane="usersPane">👥 المستخدمون</button>
+      <button id="usersTabBtn" data-pane="usersPane">👥 المستخدمون <span id="usersTabRegBadge" class="count-badge hidden">0</span></button>
     </div>
     <div class="modal-body">
       <div id="tabsPane" class="pane active">
@@ -351,7 +390,21 @@
 
       <div id="usersPane" class="pane">
         <div class="edit-box">
-          <h4 id="userFormTitle" style="margin:0 0 10px;color:var(--accent);">➕ إضافة مستخدم</h4>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <h4 style="margin:0;color:var(--accent);">⏳ طلبات التسجيل المعلقة (<span id="regPendingCount">0</span>)</h4>
+            <button type="button" id="refreshRegRequestsBtn" class="mini">🔄 تحديث الطلبات</button>
+          </div>
+          <div id="regRequestsList"></div>
+        </div>
+
+        <div class="edit-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <h4 id="userFormTitle" style="margin:0;color:var(--accent);">➕ إضافة مستخدم</h4>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" id="syncUsersCloudBtn" class="mini gold">☁️ مزامنة المستخدمين</button>
+              <button type="button" id="pullUsersCloudBtn" class="mini">🔄 سحب من السحابة</button>
+            </div>
+          </div>
           <div class="grid2">
             <div class="field"><label>اسم المستخدم</label><input id="uName" type="text"></div>
             <div class="field"><label>كلمة المرور</label><input id="uPass" type="password"></div>
@@ -382,18 +435,68 @@
 
 <script>
 const CLOUD_DB_URL = "https://different-questions-default-rtdb.firebaseio.com";
-const HISN_BUNDLE = {"section":"hisn","chapters":["1. الْمُقَدِّمَةُ","2. فَضْلُ الذِّكْرِ","3. أَذْكَارُ الِاسْتِيقَاظِ مِنَ النَّوْمِ"],"items":[{"id":"hisn_1","chapter":"1. الْمُقَدِّمَةُ","text":"إِنَّ الحَمْدَ للَّهِ، نَحْمَدُهُ، وَنَسْتَعِينُهُ، وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا، وَسَيِّئَاتِ أَعْمَالِنَا، مَنْ يَهْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ، وَمَنْ يُضْلِلْ فَلَا هَادِيَ لَهُ.","count":1,"daleel":"مقدمة المؤلف","comment":""}],"favorites":[]};
-const USO_BUNDLE = {"section":"uso","chapters":["1. مَسَائِلُ يَجِبُ تَعَلُّمُهَا وَالْعَمَلُ بِهَا.","4. الْأُصُولُ الثَّلَاثَةُ"],"items":[{"id":"uso_1","chapter":"1. مَسَائِلُ يَجِبُ تَعَلُّمُهَا وَالْعَمَلُ بِهَا.","text":"اعْلَمْ - رَحِمَكَ اللَّهُ - أَنَّهُ يَجِبُ عَلَيْنَا تَعَلُّمُ أَرْبَعِ مَسَائِلَ: العِلْمُ، وَالعَمَلُ، وَالدَّعْوَةُ، وَالصَّبْرُ عَلَى الأَذَى.","count":1,"daleel":"","comment":""}],"favorites":[]};
-const TAJ_BUNDLE = {"section":"taj","chapters":["1. ما هو التجويد وما حكمه؟","2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ"],"items":[{"id":"taj_1","chapter":"1. ما هو التجويد وما حكمه؟","text":"التجويد لغةً: التحسين، واصطلاحاً: إخراج كل حرف من مخرجه مع إعطائه حقه من الصفات اللازمة له.","count":1,"daleel":"","comment":""}],"favorites":[]};
-const DEFAULT_USERS = [{id:"u1",username:"admin",password:"admin",role:"admin",label:"المدير",updatedAt:0},{id:"u2",username:"editor",password:"editor",role:"editor",label:"محرر",updatedAt:0}];
-const ROLE_PERMS = {admin:{canSettings:true,canManageUsers:true,label:"المدير"},editor:{canSettings:true,canManageUsers:false,label:"محرر"},user:{canSettings:false,canManageUsers:false,label:"مستخدم"}};
-const SECTION_BUNDLES = {hisn:HISN_BUNDLE,uso:USO_BUNDLE,taj:TAJ_BUNDLE};
-const SECTIONS = {hisn:{key:"hisn",title:"حصن المسلم",icon:"📿",chapters:[...HISN_BUNDLE.chapters]},uso:{key:"uso",title:"الأصول الثلاثة",icon:"📘",chapters:[...USO_BUNDLE.chapters]},taj:{key:"taj",title:"أحكام التجويد",icon:"🎙️",chapters:[...TAJ_BUNDLE.chapters]}};
-const USERS_KEY="hisnUsersV16",SESSION_KEY="hisnSessionV16",PREFS_KEY="hisnPrefsV16",PENDING_SYNC_KEY="hisnPendingSyncV16",DB_NAME="EncyclopediaAudioDB_V16",AUDIO_STORE="audioFiles",FAV_CHAPTER_VALUE="__FAVORITES__",DEVICE_FILTER_KEY="hisnDeviceFilterV16",DEVICE_TOKEN_KEY="hisnDeviceTokenV16";
 
-let activeSection="hisn",sectionState={},users=[...DEFAULT_USERS],currentUser=null,autoRepeatCurrent=false,autoAdvanceEnabled=true,topSearchQuery="";
-let mediaRecorder=null,chunks=[],audioMeta={},readerAudioEl=null,readerObjectUrl=null,editingChapterName=null,editingDhikrId=null,editingUserId=null,activeObjectUrl=null,dbInstance=null;
-let deviceFilter={mode:"off",allow:[],deny:[],updatedAt:0},pendingCloudOps=[];
+const HISN_BUNDLE = {
+  section: "hisn",
+  chapters: ["1. الْمُقَدِّمَةُ", "2. فَضْلُ الذِّكْرِ", "3. أَذْكَارُ الِاسْتِيقَاظِ مِنَ النَّوْمِ", "4. أَذْكَارُ الصَّبَاحِ وَالْمَسَاءِ", "5. الدُّخُولُ وَالْخُرُوجُ"],
+  items: [
+    { id:"hisn_1", chapter:"1. الْمُقَدِّمَةُ", text:"إِنَّ الحَمْدَ للَّهِ، نَحْمَدُهُ، وَنَسْتَعِينُهُ، وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا، وَسَيِّئَاتِ أَعْمَالِنَا، مَنْ يَهْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ، وَمَنْ يُضْلِلْ فَلَا هَادِيَ لَهُ.", count:1, daleel:"مقدمة المؤلف", comment:"" },
+    { id:"hisn_2", chapter:"2. فَضْلُ الذِّكْرِ", text:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ.", count:1, daleel:"سورة الرعد: 28", comment:"الذكر يورث الطمأنينة والسكينة." },
+    { id:"hisn_3", chapter:"3. أَذْكَارُ الِاسْتِيقَاظِ مِنَ النَّوْمِ", text:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.", count:1, daleel:"صحيح البخاري", comment:"" },
+    { id:"hisn_4", chapter:"4. أَذْكَارُ الصَّبَاحِ وَالْمَسَاءِ", text:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.", count:1, daleel:"صحيح مسلم", comment:"" },
+    { id:"hisn_5", chapter:"5. الدُّخُولُ وَالْخُرُوجُ", text:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.", count:1, daleel:"سنن أبي داود والترمذي", comment:"يُقال عند الخروج من المنزل." }
+  ],
+  favorites: []
+};
+
+const USO_BUNDLE = {
+  section: "uso",
+  chapters: ["1. مَسَائِلُ يَجِبُ تَعَلُّمُهَا وَالْعَمَلُ بِهَا.", "2. مَعْرِفَةُ الرَّبِّ وَدِينِ الْإِسْلَامِ وَالنَّبِيِّ", "3. مَرَاتِبُ الدِّينِ الثَّلَاثُ", "4. الْأُصُولُ الثَّلَاثَةُ"],
+  items: [
+    { id:"uso_1", chapter:"1. مَسَائِلُ يَجِبُ تَعَلُّمُهَا وَالْعَمَلُ بِهَا.", text:"اعْلَمْ - رَحِمَكَ اللَّهُ - أَنَّهُ يَجِبُ عَلَيْنَا تَعَلُّمُ أَرْبَعِ مَسَائِلَ: العِلْمُ، وَالعَمَلُ، وَالدَّعْوَةُ، وَالصَّبْرُ عَلَى الأَذَى.", count:1, daleel:"سورة العصر", comment:"" },
+    { id:"uso_2", chapter:"2. مَعْرِفَةُ الرَّبِّ وَدِينِ الْإِسْلَامِ وَالنَّبِيِّ", text:"إِذَا قِيلَ لَكَ: مَنْ رَبُّكَ؟ فَقُلْ: رَبِّيَ اللَّهُ الَّذِي رَبَّانِي وَرَبَّى جَمِيعَ الْعَالَمِينَ بِنِعَمِهِ.", count:1, daleel:"الأصول الثلاثة", comment:"" },
+    { id:"uso_3", chapter:"3. مَرَاتِبُ الدِّينِ الثَّلَاثُ", text:"مَرَاتِبُ الدِّينِ ثَلَاثٌ: الْإِسْلَامُ، وَالْإِيمَانُ، وَالْإِحْسَانُ.", count:1, daleel:"حديث جبريل عليه السلام", comment:"" },
+    { id:"uso_4", chapter:"4. الْأُصُولُ الثَّلَاثَةُ", text:"مَعْرِفَةُ الْعَبْدِ رَبَّهُ، وَدِينَهُ، وَنَبِيَّهُ مُحَمَّداً صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.", count:1, daleel:"متن الأصول الثلاثة", comment:"" }
+  ],
+  favorites: []
+};
+
+const TAJ_BUNDLE = {
+  section: "taj",
+  chapters: ["1. ما هو التجويد وما حكمه؟", "2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ", "3. أَحْكَامُ الْمِيمِ السَّاكِنَةِ", "4. الْقَلْقَلَةُ وَالْمُدُودُ"],
+  items: [
+    { id:"taj_1", chapter:"1. ما هو التجويد وما حكمه؟", text:"التجويد لغةً: التحسين، واصطلاحاً: إخراج كل حرف من مخرجه مع إعطائه حقه من الصفات اللازمة له.", count:1, daleel:"مقدمات التجويد", comment:"" },
+    { id:"taj_2", chapter:"2. أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ", text:"أحكامها أربعة: الإظهار الحلقي، والإدغام، والإقلاب، والإخفاء الحقيقي.", count:1, daleel:"تحفة الأطفال", comment:"" },
+    { id:"taj_3", chapter:"3. أَحْكَامُ الْمِيمِ السَّاكِنَةِ", text:"أحكامها ثلاثة: الإخفاء الشفوي، والإدغام الشفوي، والإظهار الشفوي.", count:1, daleel:"تحفة الأطفال", comment:"" },
+    { id:"taj_4", chapter:"4. الْقَلْقَلَةُ وَالْمُدُودُ", text:"حروف القلقلة خمسة يجمعها (قُطْبُ جَدٍّ)، وتكون صغرى في الوسط وكبرى عند الوقف.", count:1, daleel:"الجزرية", comment:"" }
+  ],
+  favorites: []
+};
+
+const DEFAULT_USERS = [
+  { id:"u1", username:"admin", password:"admin", role:"admin", label:"المدير", updatedAt:0 },
+  { id:"u2", username:"editor", password:"editor", role:"editor", label:"محرر", updatedAt:0 }
+];
+const ROLE_PERMS = {
+  admin:{ canSettings:true, canManageUsers:true, label:"المدير" },
+  editor:{ canSettings:true, canManageUsers:false, label:"محرر" },
+  user:{ canSettings:false, canManageUsers:false, label:"مستخدم" }
+};
+const SECTION_BUNDLES = { hisn: HISN_BUNDLE, uso: USO_BUNDLE, taj: TAJ_BUNDLE };
+const SECTIONS = {
+  hisn: { key:"hisn", title:"حصن المسلم", icon:"📿", chapters: [...HISN_BUNDLE.chapters] },
+  uso:  { key:"uso",  title:"الأصول الثلاثة", icon:"📘", chapters: [...USO_BUNDLE.chapters] },
+  taj:  { key:"taj",  title:"أحكام التجويد", icon:"🎙️", chapters: [...TAJ_BUNDLE.chapters] }
+};
+const USERS_KEY="hisnUsersV16", SESSION_KEY="hisnSessionV16", PREFS_KEY="hisnPrefsV16", PENDING_SYNC_KEY="hisnPendingSyncV16", REG_REQUESTS_KEY="hisnRegRequestsV16";
+const DB_NAME="EncyclopediaAudioDB_V16", AUDIO_STORE="audioFiles", FAV_CHAPTER_VALUE="__FAVORITES__";
+const DEVICE_FILTER_KEY="hisnDeviceFilterV16", DEVICE_TOKEN_KEY="hisnDeviceTokenV16";
+
+let activeSection="hisn", sectionState={}, users=[...DEFAULT_USERS], currentUser=null;
+let autoRepeatCurrent=false, autoAdvanceEnabled=true, topSearchQuery="";
+let mediaRecorder=null, chunks=[], audioMeta={}, readerAudioEl=null, readerObjectUrl=null;
+let editingChapterName=null, editingDhikrId=null, editingUserId=null, activeObjectUrl=null, dbInstance=null;
+let deviceFilter={ mode:"off", allow:[], deny:[], updatedAt:0 }, pendingCloudOps=[], regRequests=[];
 
 function toast(msg){const el=document.createElement("div");el.className="toast";el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),2200);}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
@@ -430,6 +533,113 @@ async function pullUsersFromCloud(){if(!isCloudConfigured()||!navigator.onLine)r
 async function syncDeviceFilterToCloud(){const payload={mode:deviceFilter.mode||"off",allow:Array.isArray(deviceFilter.allow)?deviceFilter.allow:[],deny:Array.isArray(deviceFilter.deny)?deviceFilter.deny:[],updatedAt:Date.now()};deviceFilter.updatedAt=payload.updatedAt;saveDeviceFilter();return writeCloudWithOfflineQueue("deviceFilter","PUT",payload);}
 async function pullDeviceFilterFromCloud(){if(!isCloudConfigured()||!navigator.onLine)return false;try{const res=await fetch(`${cloudBaseUrl()}/deviceFilter.json`,{cache:"no-store"});if(!res.ok)return false;const remote=await res.json();if(!remote||typeof remote!=="object")return false;if(pendingCloudOps.some(op=>op.path==="deviceFilter")&&Number(deviceFilter.updatedAt||0)>Number(remote.updatedAt||0))return false;deviceFilter={mode:["off","allow","deny"].includes(remote.mode)?remote.mode:"off",allow:Array.isArray(remote.allow)?remote.allow:[],deny:Array.isArray(remote.deny)?remote.deny:[],updatedAt:Number(remote.updatedAt||Date.now())};saveDeviceFilter();renderDevicesList();renderCurrentDeviceSummary();return true;}catch(e){return false;}}
 
+/* طلبات تسجيل المستخدمين وموافقة المدير */
+function updateRegBadges(){
+  const count = regRequests.filter(r=>r && r.status==='pending').length;
+  const show = !!(canManageUsers() && count > 0);
+  ['settingsRegBadge','usersTabRegBadge'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el){ el.textContent = String(count); el.classList.toggle('hidden', !show); }
+  });
+  const cnt = document.getElementById('regPendingCount');
+  if(cnt) cnt.textContent = String(count);
+}
+function loadLocalRegRequests(){try{regRequests=(JSON.parse(localStorage.getItem(REG_REQUESTS_KEY)||'[]')||[]).filter(r=>r&&r.status==='pending');}catch(e){regRequests=[];}updateRegBadges();}
+function saveLocalRegRequests(){try{localStorage.setItem(REG_REQUESTS_KEY,JSON.stringify(regRequests));}catch(e){}updateRegBadges();}
+async function pullRegRequestsFromCloud(){
+  loadLocalRegRequests();
+  if(!isCloudConfigured()||!navigator.onLine){renderRegRequestsList();return false;}
+  try{
+    const res = await fetch(`${cloudBaseUrl()}/registrationRequests.json`,{cache:"no-store"});
+    if(!res.ok) return false;
+    const remote = await res.json();
+    if(remote && typeof remote === 'object'){
+      const arr = Object.entries(remote).map(([reqId,v])=>({reqId,...v})).filter(r=>r&&r.status==='pending');
+      const map = new Map();
+      [...arr, ...regRequests].forEach(r=>map.set(r.reqId,r));
+      regRequests = Array.from(map.values()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+      saveLocalRegRequests();
+    }
+    renderRegRequestsList();
+    return true;
+  }catch(e){ renderRegRequestsList(); return false; }
+}
+async function submitRegRequest(){
+  const label = document.getElementById('regLabel').value.trim();
+  const username = document.getElementById('regUsername').value.trim().toLowerCase();
+  const password = document.getElementById('regPassword').value;
+  const role = document.getElementById('regRole').value || 'editor';
+  const note = document.getElementById('regNote').value.trim();
+  const err = document.getElementById('loginError');
+  err.textContent = '';
+  if(!label || !username || !password){ err.textContent = 'أكمل الاسم المعروض واسم المستخدم وكلمة المرور'; return; }
+  if(users.some(u=>String(u.username||'').toLowerCase()===username)){ err.textContent = 'اسم المستخدم مسجّل مسبقاً'; return; }
+  const reqId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2,6);
+  const payload = { reqId, label, username, password, role, note, status:'pending', createdAt:Date.now() };
+  regRequests.unshift(payload);
+  saveLocalRegRequests();
+  const ok = await writeCloudWithOfflineQueue(`registrationRequests/${reqId}`,'PUT',payload);
+  ['regLabel','regUsername','regPassword','regNote'].forEach(id=>document.getElementById(id).value='');
+  switchAuthMode('login');
+  toast(ok ? '📨 تم إرسال طلبك للمدير للموافقة' : '📴 حُفظ طلبك محلياً وسيُرفع عند الاتصال');
+}
+function renderRegRequestsList(){
+  updateRegBadges();
+  const box = document.getElementById('regRequestsList');
+  if(!box) return;
+  const pending = regRequests.filter(r=>r && r.status==='pending');
+  if(!pending.length){ box.innerHTML = '<div class="info-note">لا توجد طلبات تسجيل معلّقة حالياً.</div>'; return; }
+  box.innerHTML = pending.map(r=>`
+    <div class="list-item">
+      <div>
+        <strong>${escapeHtml(r.label||r.username)}</strong> <code>${escapeHtml(r.username)}</code>
+        <span style="color:var(--accent);">[${escapeHtml(ROLE_PERMS[r.role]?.label||r.role)}]</span>
+        ${r.note?`<div style="color:var(--muted);font-size:11px;">${escapeHtml(r.note)}</div>`:''}
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="mini primary" data-approve-reg="${escapeHtml(r.reqId)}">✅ موافقة</button>
+        <button type="button" class="mini danger" data-reject-reg="${escapeHtml(r.reqId)}">✖ رفض</button>
+      </div>
+    </div>`).join('');
+  box.querySelectorAll('button[data-approve-reg]').forEach(btn=>{
+    btn.addEventListener('click',async()=>{
+      if(!canManageUsers()) return;
+      const reqId = btn.dataset.approveReg;
+      const req = regRequests.find(x=>x.reqId===reqId);
+      if(!req) return;
+      if(!users.some(u=>u.username.toLowerCase()===String(req.username).toLowerCase())){
+        users.push({ id:'u'+Date.now(), username:req.username, password:req.password, role:ROLE_PERMS[req.role]?req.role:'editor', label:req.label||req.username, updatedAt:Date.now() });
+        saveUsers();
+        await syncUsersToCloud();
+      }
+      regRequests = regRequests.filter(x=>x.reqId!==reqId);
+      saveLocalRegRequests();
+      await writeCloudWithOfflineQueue(`registrationRequests/${reqId}`,'PATCH',{status:'approved',approvedAt:Date.now()});
+      renderUsersList(); renderRegRequestsList();
+      toast('✅ تمت الموافقة وإضافة المستخدم');
+    });
+  });
+  box.querySelectorAll('button[data-reject-reg]').forEach(btn=>{
+    btn.addEventListener('click',async()=>{
+      if(!canManageUsers()) return;
+      const reqId = btn.dataset.rejectReg;
+      regRequests = regRequests.filter(x=>x.reqId!==reqId);
+      saveLocalRegRequests();
+      await writeCloudWithOfflineQueue(`registrationRequests/${reqId}`,'PATCH',{status:'rejected',rejectedAt:Date.now()});
+      renderRegRequestsList();
+      toast('تم رفض الطلب');
+    });
+  });
+}
+function switchAuthMode(mode){
+  const isReg = mode === 'register';
+  document.getElementById('authTabLogin').classList.toggle('active',!isReg);
+  document.getElementById('authTabRegister').classList.toggle('active',isReg);
+  document.getElementById('loginFormBox').classList.toggle('hidden',isReg);
+  document.getElementById('registerFormBox').classList.toggle('hidden',!isReg);
+  document.getElementById('loginError').textContent='';
+}
+
 function openAudioDB(){return new Promise((resolve,reject)=>{if(dbInstance)return resolve(dbInstance);if(!("indexedDB"in window))return reject(new Error("IndexedDB غير مدعوم"));const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(AUDIO_STORE))db.createObjectStore(AUDIO_STORE,{keyPath:"id"});};req.onsuccess=()=>{dbInstance=req.result;resolve(dbInstance);};req.onerror=()=>reject(req.error);});}
 function audioKey(id){return `${activeSection}:${id}`;}
 async function saveAudioBlob(id,blob){const db=await openAudioDB(),key=audioKey(id);return new Promise((resolve,reject)=>{const tx=db.transaction(AUDIO_STORE,"readwrite");tx.objectStore(AUDIO_STORE).put({id:key,blob,updatedAt:Date.now()});tx.oncomplete=()=>{audioMeta[key]=true;resolve();};tx.onerror=()=>reject(tx.error);});}
@@ -442,7 +652,7 @@ async function playDhikrAudio(id){const statusEl=document.getElementById("reader
 
 function updateStickyOffsets(){const h1=document.getElementById("mainHeader")?.getBoundingClientRect().height||76;const h2=document.getElementById("mainSearchBar")?.getBoundingClientRect().height||54;document.documentElement.style.setProperty("--sticky-h1",`${Math.ceil(h1+10)}px`);document.documentElement.style.setProperty("--sticky-h2",`${Math.ceil(h1+h2+20)}px`);}
 window.addEventListener("resize",updateStickyOffsets);
-function registerOfflineSupport(){const badge=document.getElementById("offlineBadge");const syncNet=()=>{const q=pendingCloudOps.length?` (${pendingCloudOps.length})`:"";badge.textContent=navigator.onLine?`متصل${q}`:`أوفلاين${q}`;};window.addEventListener("online",async()=>{syncNet();await syncPendingCloudOps(true);await syncSectionToCloud(activeSection);await pullUsersFromCloud();await pullDeviceFilterFromCloud();syncNet();});window.addEventListener("offline",syncNet);syncNet();if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))navigator.serviceWorker.register("./service-worker.js").catch(()=>{});}
+function registerOfflineSupport(){const badge=document.getElementById("offlineBadge");const syncNet=()=>{const q=pendingCloudOps.length?` (${pendingCloudOps.length})`:"";badge.textContent=navigator.onLine?`متصل${q}`:`أوفلاين${q}`;};window.addEventListener("online",async()=>{syncNet();await syncPendingCloudOps(true);await syncSectionToCloud(activeSection);await pullUsersFromCloud();await pullDeviceFilterFromCloud();await pullRegRequestsFromCloud();syncNet();});window.addEventListener("offline",syncNet);syncNet();if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))navigator.serviceWorker.register("./service-worker.js").catch(()=>{});}
 
 function getChapters(){const st=curSec(),list=[...st.chapters];st.items.forEach(d=>{if(d.chapter&&!list.includes(d.chapter))list.push(d.chapter);});return list;}
 function isFavorite(id){return curSec().favorites.includes(String(id));}
@@ -466,7 +676,7 @@ async function addCurrentDevice(){const entry={ip:await getClientIP(),fp:getBrow
 function renderDevicesList(){const container=document.getElementById("dfList");if(!container)return;const modeSel=document.getElementById("dfMode");if(modeSel)modeSel.value=deviceFilter.mode;const list=deviceFilter.mode==="deny"?deviceFilter.deny:deviceFilter.allow;if(!list.length){container.innerHTML='<div class="info-note">لا توجد أجهزة مسجّلة.</div>';return;}container.innerHTML=list.map((e,i)=>`<div class="list-item"><div style="font-size:11px;direction:ltr;text-align:left;">${e.ip?`<div><strong>IP:</strong> ${escapeHtml(e.ip)}</div>`:""}${e.fp?`<div><strong>FP:</strong> ${escapeHtml(e.fp)}</div>`:""}${e.token?`<div><strong>Token:</strong> ${escapeHtml(e.token)}</div>`:""}${e.addedAt?`<div style="color:var(--muted);"><strong>Added:</strong> ${new Date(e.addedAt).toLocaleString("ar")}</div>`:""}</div><button class="mini danger" data-idx="${i}">🗑️ حذف</button></div>`).join("");container.querySelectorAll("button[data-idx]").forEach(btn=>{btn.addEventListener("click",async()=>{list.splice(parseInt(btn.dataset.idx,10),1);deviceFilter.updatedAt=Date.now();saveDeviceFilter();await syncDeviceFilterToCloud();renderDevicesList();renderCurrentDeviceSummary();});});}
 function initDeviceFilterUI(){ensureDeviceFilterUI();const btn=document.getElementById("devicesTabBtn");if(btn)btn.classList.toggle("hidden",!canManageUsers());}
 
-function syncHeaderAuth(){const logged=!!currentUser,st=curSec(),secMeta=SECTIONS[activeSection];document.getElementById("roleBadge").textContent=logged?(currentUser.label||ROLE_PERMS[currentUser.role]?.label||currentUser.role):"زائر";const summary=`${secMeta.icon} ${secMeta.title} • ${getChapters().length} تبويب • ${st.items.length} بطاقة`;document.getElementById("countSummary").textContent=summary;document.getElementById("footerSectionInfo").textContent=summary;const autoBtn=document.getElementById("autoAdvanceBtn");autoBtn.textContent=`انتقال تلقائي: ${autoAdvanceEnabled?"نعم":"لا"}`;autoBtn.classList.toggle("active",autoAdvanceEnabled);const settingsBtn=document.getElementById("openSettingsBtn");if(settingsBtn)settingsBtn.classList.toggle("hidden",!canSettings());const loginBtn=document.getElementById("openLoginBtn"),logoutBtn=document.getElementById("logoutBtn");if(loginBtn)loginBtn.classList.toggle("hidden",logged);if(logoutBtn)logoutBtn.classList.toggle("hidden",!logged);const usersTab=document.getElementById("usersTabBtn");if(usersTab)usersTab.classList.toggle("hidden",!canManageUsers());const devicesTab=document.getElementById("devicesTabBtn");if(devicesTab)devicesTab.classList.toggle("hidden",!canManageUsers());if(!canSettings())closeModal("settingsModal");else if(!canManageUsers()){const activePane=document.querySelector("#settingsModal .pane.active");if(activePane&&(activePane.id==="usersPane"||activePane.id==="devicesPane")){document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.toggle("active",b.dataset.pane==="tabsPane"));document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.toggle("active",p.id==="tabsPane"));}}}
+function syncHeaderAuth(){const logged=!!currentUser,st=curSec(),secMeta=SECTIONS[activeSection];document.getElementById("roleBadge").textContent=logged?(currentUser.label||ROLE_PERMS[currentUser.role]?.label||currentUser.role):"زائر";const summary=`${secMeta.icon} ${secMeta.title} • ${getChapters().length} تبويب • ${st.items.length} بطاقة`;document.getElementById("countSummary").textContent=summary;document.getElementById("footerSectionInfo").textContent=summary;const autoBtn=document.getElementById("autoAdvanceBtn");autoBtn.textContent=`انتقال تلقائي: ${autoAdvanceEnabled?"نعم":"لا"}`;autoBtn.classList.toggle("active",autoAdvanceEnabled);const settingsBtn=document.getElementById("openSettingsBtn");if(settingsBtn)settingsBtn.classList.toggle("hidden",!canSettings());const loginBtn=document.getElementById("openLoginBtn"),logoutBtn=document.getElementById("logoutBtn");if(loginBtn)loginBtn.classList.toggle("hidden",logged);if(logoutBtn)logoutBtn.classList.toggle("hidden",!logged);const usersTab=document.getElementById("usersTabBtn");if(usersTab)usersTab.classList.toggle("hidden",!canManageUsers());const devicesTab=document.getElementById("devicesTabBtn");if(devicesTab)devicesTab.classList.toggle("hidden",!canManageUsers());updateRegBadges();if(!canSettings())closeModal("settingsModal");else if(!canManageUsers()){const activePane=document.querySelector("#settingsModal .pane.active");if(activePane&&(activePane.id==="usersPane"||activePane.id==="devicesPane")){document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.toggle("active",b.dataset.pane==="tabsPane"));document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.toggle("active",p.id==="tabsPane"));}}}
 function renderChapters(){const combo=document.getElementById("chapterCombo");if(!combo)return;const chapters=getFilteredChapters();combo.innerHTML="";const favOpt=document.createElement("option");favOpt.value=FAV_CHAPTER_VALUE;favOpt.textContent="⭐ المفضلة";combo.appendChild(favOpt);chapters.forEach(ch=>{const opt=document.createElement("option");opt.value=ch;opt.textContent=ch;combo.appendChild(opt);});const st=curSec();if(!chapters.includes(st.activeChapter)&&st.activeChapter!==FAV_CHAPTER_VALUE)st.activeChapter=chapters[0]||FAV_CHAPTER_VALUE;combo.value=st.activeChapter;}
 function renderDhikrSelect(){const sel=document.getElementById("dhikrSelect");if(!sel)return;const items=getChapterItems();sel.innerHTML="";items.forEach((d,i)=>{const opt=document.createElement("option");opt.value=String(i);opt.textContent=`${i+1}. ${(d.text||"").slice(0,50)}${(d.text||"").length>50?"…":""}`;sel.appendChild(opt);});const st=curSec();if(st.currentIdx>=items.length)st.currentIdx=0;sel.value=String(st.currentIdx);}
 function renderCurrent(){const items=getChapterItems(),st=curSec();if(!items.length){document.getElementById("dhikrText").innerHTML='<div style="color:var(--muted);font-size:16px;">لا توجد عناصر في هذا التبويب</div>';document.getElementById("daleelBox").textContent="";document.getElementById("commentBox").classList.add("hidden");document.getElementById("chapterBadge").textContent=st.activeChapter===FAV_CHAPTER_VALUE?"⭐ المفضلة":st.activeChapter;document.getElementById("indexLabel").textContent="0 / 0";document.getElementById("readerAudioBox").classList.add("hidden");return;}if(st.currentIdx>=items.length)st.currentIdx=0;const d=items[st.currentIdx];document.getElementById("dhikrText").innerHTML=formatRichDhikr(d.text||"");document.getElementById("daleelBox").innerHTML=formatRichDhikr(d.daleel||"");const commentBox=document.getElementById("commentBox");if(d.comment&&d.comment.trim()){commentBox.innerHTML=formatRichDhikr(d.comment);commentBox.classList.remove("hidden");}else{commentBox.classList.add("hidden");}document.getElementById("chapterBadge").textContent=st.activeChapter===FAV_CHAPTER_VALUE?"⭐ المفضلة":(d.chapter||st.activeChapter);document.getElementById("indexLabel").textContent=`${st.currentIdx+1} / ${items.length}`;const target=Math.max(1,parseInt(d.count||1,10));document.getElementById("targetLabel").textContent=`من ${target}`;const currentCount=st.counts[d.id]||0;document.getElementById("countNum").textContent=currentCount;document.getElementById("progressBar").style.width=Math.min(100,Math.round((currentCount/target)*100))+"%";const favBtn=document.getElementById("favToggleBtn");if(isFavorite(d.id)){favBtn.textContent="⭐ مفضلة";favBtn.classList.add("fav-active");}else{favBtn.textContent="☆ مفضلة";favBtn.classList.remove("fav-active");}setPlayerAudioForDhikr(d.id,false).then(ok=>{const box=document.getElementById("readerAudioBox"),statusEl=document.getElementById("readerAudioStatus");if(ok){box.classList.remove("hidden");if(statusEl)statusEl.textContent="صوت متاح";}else{box.classList.add("hidden");}});}
@@ -478,7 +688,7 @@ function incrementCount(){const items=getChapterItems(),st=curSec();if(!items.le
 
 function openModal(id){document.getElementById(id)?.classList.add("open");}
 function closeModal(id){document.getElementById(id)?.classList.remove("open");}
-async function doLogin(){const u=document.getElementById("loginUser").value.trim().toLowerCase(),p=document.getElementById("loginPass").value,err=document.getElementById("loginError");err.textContent="";const pulled=await pullUsersFromCloud();const found=users.find(x=>String(x.username||"").trim().toLowerCase()===u&&x.password===p);if(!found){err.textContent=navigator.onLine&&!pulled?"بيانات الدخول غير صحيحة أو تعذّر قراءة المستخدمين من Firebase":"بيانات الدخول غير صحيحة";return;}currentUser={...found};try{localStorage.setItem(SESSION_KEY,JSON.stringify({username:found.username,at:Date.now()}));}catch(e){}closeModal("loginModal");syncHeaderAuth();initDeviceFilterUI();toast("مرحباً "+(found.label||found.username));}
+async function doLogin(){const u=document.getElementById("loginUser").value.trim().toLowerCase(),p=document.getElementById("loginPass").value,err=document.getElementById("loginError");err.textContent="";const pulled=await pullUsersFromCloud();const found=users.find(x=>String(x.username||"").trim().toLowerCase()===u&&x.password===p);if(!found){err.textContent=navigator.onLine&&!pulled?"بيانات الدخول غير صحيحة أو تعذّر قراءة المستخدمين من Firebase":"بيانات الدخول غير صحيحة أو بانتظار موافقة المدير";return;}currentUser={...found};try{localStorage.setItem(SESSION_KEY,JSON.stringify({username:found.username,at:Date.now()}));}catch(e){}closeModal("loginModal");syncHeaderAuth();initDeviceFilterUI();await pullRegRequestsFromCloud();toast("مرحباً "+(found.label||found.username));}
 function doLogout(){currentUser=null;resetUserForm();try{localStorage.removeItem(SESSION_KEY);}catch(e){}syncHeaderAuth();initDeviceFilterUI();toast("تم الخروج");}
 
 function refreshChapterSelects(){const sel=document.getElementById("existingChapterSelect");if(sel)sel.innerHTML=getChapters().map(ch=>`<option value="${escapeHtml(ch)}">${escapeHtml(ch)}</option>`).join("");}
@@ -512,15 +722,19 @@ function bindEvents(){
   document.getElementById("footerPrevBtn")?.addEventListener("click",goPrev);
   document.getElementById("footerNextBtn")?.addEventListener("click",goNext);
   document.getElementById("autoAdvanceBtn")?.addEventListener("click",()=>{autoAdvanceEnabled=!autoAdvanceEnabled;savePrefs();syncHeaderAuth();});
-  document.getElementById("openLoginBtn")?.addEventListener("click",async()=>{document.getElementById("loginError").textContent="";await pullUsersFromCloud();openModal("loginModal");});
+  document.getElementById("openLoginBtn")?.addEventListener("click",async()=>{document.getElementById("loginError").textContent="";switchAuthMode("login");await pullUsersFromCloud();openModal("loginModal");});
   document.getElementById("closeLoginBtn")?.addEventListener("click",()=>closeModal("loginModal"));
+  document.getElementById("authTabLogin")?.addEventListener("click",()=>switchAuthMode("login"));
+  document.getElementById("authTabRegister")?.addEventListener("click",()=>switchAuthMode("register"));
+  document.getElementById("regSubmitBtn")?.addEventListener("click",submitRegRequest);
+  document.getElementById("refreshRegRequestsBtn")?.addEventListener("click",pullRegRequestsFromCloud);
   document.getElementById("loginSubmitBtn")?.addEventListener("click",doLogin);
   document.getElementById("loginPass")?.addEventListener("keypress",e=>{if(e.key==="Enter")doLogin();});
   document.getElementById("toggleLoginPassBtn")?.addEventListener("click",()=>{const p=document.getElementById("loginPass");p.type=p.type==="password"?"text":"password";});
   document.getElementById("logoutBtn")?.addEventListener("click",doLogout);
-  document.getElementById("openSettingsBtn")?.addEventListener("click",async()=>{initDeviceFilterUI();openModal("settingsModal");await pullUsersFromCloud();await pullDeviceFilterFromCloud();renderChapterManageList();renderDhikrManageList();renderUsersList();refreshChapterSelects();refreshAudioTargetSelect();});
+  document.getElementById("openSettingsBtn")?.addEventListener("click",async()=>{initDeviceFilterUI();openModal("settingsModal");await pullUsersFromCloud();await pullDeviceFilterFromCloud();await pullRegRequestsFromCloud();renderChapterManageList();renderDhikrManageList();renderUsersList();refreshChapterSelects();refreshAudioTargetSelect();});
   document.getElementById("closeSettingsBtn")?.addEventListener("click",()=>closeModal("settingsModal"));
-  document.querySelectorAll("#settingsModal .tabs button").forEach(btn=>{btn.addEventListener("click",async()=>{const paneId=btn.dataset.pane;if(!paneId)return;document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.remove("active"));document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.remove("active"));btn.classList.add("active");document.getElementById(paneId)?.classList.add("active");if(paneId==="devicesPane"){await pullDeviceFilterFromCloud();renderDevicesList();renderCurrentDeviceSummary();}if(paneId==="usersPane"){await pullUsersFromCloud();renderUsersList();}if(paneId==="audioPane")refreshAudioTargetSelect();if(paneId==="dhikrPane")refreshChapterSelects();});});
+  document.querySelectorAll("#settingsModal .tabs button").forEach(btn=>{btn.addEventListener("click",async()=>{const paneId=btn.dataset.pane;if(!paneId)return;document.querySelectorAll("#settingsModal .tabs button").forEach(b=>b.classList.remove("active"));document.querySelectorAll("#settingsModal .pane").forEach(p=>p.classList.remove("active"));btn.classList.add("active");document.getElementById(paneId)?.classList.add("active");if(paneId==="devicesPane"){await pullDeviceFilterFromCloud();renderDevicesList();renderCurrentDeviceSummary();}if(paneId==="usersPane"){await pullUsersFromCloud();await pullRegRequestsFromCloud();renderUsersList();}if(paneId==="audioPane")refreshAudioTargetSelect();if(paneId==="dhikrPane")refreshChapterSelects();});});
   document.getElementById("saveChapterBtn")?.addEventListener("click",saveChapterAction);
   document.getElementById("cancelEditChapterBtn")?.addEventListener("click",()=>{editingChapterName=null;document.getElementById("chapterNameInput").value="";document.getElementById("chapterFormTitle").textContent="➕ إضافة تبويب جديد";document.getElementById("cancelEditChapterBtn").classList.add("hidden");});
   document.getElementById("chapterSearchInput")?.addEventListener("input",renderChapterManageList);
@@ -529,6 +743,8 @@ function bindEvents(){
   document.getElementById("dhikrSearchInput")?.addEventListener("input",renderDhikrManageList);
   document.getElementById("addUserBtn")?.addEventListener("click",addUserAction);
   document.getElementById("cancelEditUserBtn")?.addEventListener("click",resetUserForm);
+  document.getElementById("syncUsersCloudBtn")?.addEventListener("click",async()=>{const ok=await syncUsersToCloud();toast(ok?"☁️ تم رفع المستخدمين إلى Firebase":"💾 حُفظت في قائمة المزامنة (أوفلاين)");});
+  document.getElementById("pullUsersCloudBtn")?.addEventListener("click",async()=>{const ok=await pullUsersFromCloud();toast(ok?"🔄 تم تحديث المستخدمين من Firebase":"تعذّر السحب من Firebase");});
   document.getElementById("audioTargetDhikrSelect")?.addEventListener("change",updateAudioTargetPreview);
   document.getElementById("adminPlayBtn")?.addEventListener("click",()=>{const id=document.getElementById("audioTargetDhikrSelect")?.value;if(!id)return toast("اختر بطاقة أولاً");playDhikrAudio(id);});
   document.getElementById("audioFileInput")?.addEventListener("change",async e=>{const file=e.target.files?.[0],id=document.getElementById("audioTargetDhikrSelect")?.value;if(!file)return;if(!id){e.target.value="";return toast("اختر بطاقة أولاً");}try{await saveAudioBlob(id,file);updateAudioTargetPreview();renderCurrent();toast("✅ تم حفظ الملف الصوتي");}catch(err){toast("تعذّر حفظ الملف الصوتي");}e.target.value="";});
@@ -540,9 +756,11 @@ function bindEvents(){
 
 document.addEventListener("DOMContentLoaded",async()=>{
   try{const sess=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");if(sess&&sess.username){const found=users.find(u=>u.username.toLowerCase()===String(sess.username).toLowerCase());if(found)currentUser={...found};}}catch(e){}
+  loadLocalRegRequests();
   await syncPendingCloudOps(false);
   await pullUsersFromCloud();
   await pullDeviceFilterFromCloud();
+  await pullRegRequestsFromCloud();
   try{await requireDeviceAllowed();}catch(e){return;}
   syncHeaderAuth();updateStickyOffsets();registerOfflineSupport();
   await refreshAudioMeta();
